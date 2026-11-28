@@ -1,5 +1,6 @@
 import { escapeHtml } from "@/lib/email/html-escape";
 import { formatCurrency } from "@/lib/format/currency";
+import { getCustomerDisplayName } from "@/lib/format/customer-name";
 
 const DEFAULT_MESSAGES = {
   H24: "Morning, did you get those couple emails from yesterday?",
@@ -53,8 +54,8 @@ function renderOptionalLine(value) {
   return `<div style="margin:0 0 7px;">${escapeHtml(value)}</div>`;
 }
 
-function replaceSubjectVariables(subject, customerName) {
-  return String(subject || "")
+function replaceCustomerVariables(value, customerName) {
+  return String(value || "")
     .replaceAll("{{customerName}}", customerName)
     .replaceAll("{{businessName}}", customerName);
 }
@@ -79,9 +80,14 @@ export function renderFollowUpEmail({
     throw new Error("Customer information is missing.");
   }
 
-  const customerName = customer.pocName || customer.businessName || "Customer";
-
-  const businessName = customer.businessName || customer.pocName || "";
+  const customerName = getCustomerDisplayName(customer, "Customer");
+  const businessName = String(customer.businessName || "").trim();
+  const contactName = String(customer.pocName || "").trim();
+  const detailCustomerName = businessName
+    ? contactName && contactName !== businessName
+      ? contactName
+      : ""
+    : customerName;
 
   const jobType = opportunity.jobType || "";
   const address = customer.location || "";
@@ -96,10 +102,12 @@ export function renderFollowUpEmail({
   const followUpDate = formatDateTime(followUp.dueAt);
   const opportunityCreatedDate = formatDate(opportunity.createdAt);
 
-  const message =
-    customMessage?.trim() || getDefaultFollowUpMessage(followUp.eventType);
+  const message = replaceCustomerVariables(
+    customMessage?.trim() || getDefaultFollowUpMessage(followUp.eventType),
+    customerName,
+  );
 
-  const subject = replaceSubjectVariables(
+  const subject = replaceCustomerVariables(
     customSubject || `Follow up with ${customerName}`,
     customerName,
   );
@@ -203,9 +211,11 @@ export function renderFollowUpEmail({
                   : `<div style="margin-top:34px;margin-bottom:36px;"></div>`
               }
 
-              <div style="margin-bottom:3px;">
-                ${escapeHtml(customerName)}
-              </div>
+              ${
+                detailCustomerName
+                  ? `<div style="margin-bottom:3px;">${escapeHtml(detailCustomerName)}</div>`
+                  : ""
+              }
 
               ${renderOptionalLine(phone)}
               ${renderOptionalLine(email)}
@@ -267,7 +277,7 @@ export function renderFollowUpEmail({
     address,
     value,
     "",
-    customerName,
+    detailCustomerName,
     phone,
     email,
     "",

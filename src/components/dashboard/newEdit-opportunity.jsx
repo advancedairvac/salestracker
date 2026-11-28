@@ -4,6 +4,7 @@ import { useActionState, useEffect, useState } from "react";
 
 import Input from "@/components/ui/input";
 import CustomerSearch from "@/components/ui/customer-search";
+import { getCustomerDisplayName } from "@/lib/format/customer-name";
 import {
   CUSTOMER_CACHE_TTL_MS,
   getCustomersCache,
@@ -211,9 +212,10 @@ export default function NewEditOpportunity({
     setCachedDuplicateCustomer(null);
 
     const hasBusinessName = Boolean(String(customer.businessName || "").trim());
-    const businessName =
-      customer.businessName || customer.pocName || customer.name || "";
-    const pocName = hasBusinessName ? customer.pocName || "" : "";
+    const businessName = getCustomerDisplayName(customer, "");
+    const pocName = hasBusinessName
+      ? String(customer.pocName || "").trim()
+      : "";
 
     setValues((previous) => ({
       ...previous,

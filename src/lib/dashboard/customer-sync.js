@@ -1,5 +1,6 @@
 
 import { serviceTitanRequest } from "@/lib/integrations/servicetitan";
+import { getCustomerDisplayName } from "@/lib/format/customer-name";
 
 // ============================================
 // CONFIGURATION
@@ -29,17 +30,7 @@ export function clearServiceTitanCustomerCache() {
 // ============================================
 
 export function getCustomerName(customer) {
-  if (!customer) {
-    return "—";
-  }
-
-  return (
-    customer.name ||
-    customer.pocName ||
-    [customer.firstName, customer.lastName].filter(Boolean).join(" ").trim() ||
-    customer.businessName ||
-    "—"
-  );
+  return getCustomerDisplayName(customer);
 }
 
 // ============================================

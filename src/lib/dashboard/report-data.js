@@ -2,8 +2,8 @@
 import { prisma } from "@/lib/prisma";
 import { getOpportunityCustomer } from "@/lib/opportunities/opportunity-customer";
 import { getDateBounds, isWithinRange } from "@/lib/date/date-utils";
+import { getCustomerDisplayName } from "@/lib/format/customer-name";
 import { getRevenueJobsForRange } from "@/lib/dashboard/servicetitan-jobs";
-import { getCustomerName } from "@/lib/dashboard/customer-sync";
 import { getServiceTitanJobTypesByIds } from "@/lib/dashboard/servicetitan-lookups";
 import { getDashboardEstimatesForRange } from "@/lib/dashboard/servicetitan-estimates";
 
@@ -319,8 +319,7 @@ function buildSalesReport(jobs, sales, customers, jobTypes) {
       completedOn: formatDate(job.completedOn),
       customerId: normalizeId(job.customerId),
       customerName:
-        customer?.businessName ||
-        (customer ? getCustomerName(customer) : null) ||
+        getCustomerDisplayName(customer, "") ||
         job.customerName ||
         `Customer #${job.customerId}`,
       jobTypeId: job.jobTypeId || null,
@@ -355,7 +354,7 @@ function buildOpportunityReport(opportunities) {
       id: opportunity.id,
       opportunityDate: formatDate(opportunity.opportunityDate),
       customerName:
-        customer?.businessName || customer?.pocName || "Unknown Customer",
+        getCustomerDisplayName(customer, "Unknown Customer"),
       customerId: opportunity.customerId,
       jobType: opportunity.jobType,
       value: toNumber(opportunity.value),
@@ -393,8 +392,7 @@ function buildEstimateReport(estimates, opportunities, customers) {
       jobNumber: estimate.jobNumber || null,
       customerId: normalizeId(estimate.customerId),
       customerName:
-        customer?.businessName ||
-        (customer ? getCustomerName(customer) : null) ||
+        getCustomerDisplayName(customer, "") ||
         estimate.customerName ||
         `Customer #${estimate.customerId}`,
 

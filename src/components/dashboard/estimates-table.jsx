@@ -5,6 +5,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 import TablePagination from "@/components/dashboard/table-pagination";
 import { formatCurrency } from "@/lib/format/currency";
+import { getCustomerDisplayName } from "@/lib/format/customer-name";
 
 // ============================================
 // HELPERS
@@ -175,7 +176,7 @@ export default function EstimatesTable({
                   </td>
 
                   <td className="whitespace-nowrap px-4 py-2 text-xs text-black lg:text-sm">
-                    {estimate.customer?.businessName || "—"}
+                    {getCustomerDisplayName(estimate.customer)}
                   </td>
 
                   <td className="whitespace-nowrap px-4 py-2 text-xs text-black lg:text-sm">

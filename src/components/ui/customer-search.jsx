@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Input from "@/components/ui/input";
+import { getCustomerDisplayName } from "@/lib/format/customer-name";
 
 import {
   getCustomersCache,
@@ -184,8 +185,7 @@ export default function CustomerSearch({ value = "", onChange, onSelect }) {
   // CUSTOMER SELECT
   // =========================================
   function handleSelect(customer) {
-    const businessName =
-      customer.businessName || customer.pocName || customer.name || "";
+    const businessName = getCustomerDisplayName(customer, "");
 
     setSelected(true);
     setOpen(false);
@@ -207,18 +207,6 @@ export default function CustomerSearch({ value = "", onChange, onSelect }) {
     if (!hasMore || loading) return;
 
     setPage((previous) => previous + 1);
-  }
-
-  // =========================================
-  // CUSTOMER DISPLAY NAME
-  // =========================================
-  function getCustomerName(customer) {
-    return (
-      customer.businessName ||
-      customer.pocName ||
-      customer.name ||
-      "Unnamed Customer"
-    );
   }
 
   return (
@@ -256,7 +244,7 @@ export default function CustomerSearch({ value = "", onChange, onSelect }) {
                   className="flex w-full flex-col gap-1 border-b border-[#eeeeee] px-3 py-3 text-left transition-colors hover:bg-[#f7f7f7]"
                 >
                   <span className="text-xs font-semibold text-[#111111]">
-                    {getCustomerName(customer)}
+                  {getCustomerDisplayName(customer, "Unnamed Customer")}
                   </span>
 
                   <span className="text-[11px] text-[#666666]">

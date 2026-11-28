@@ -5,6 +5,7 @@ import Link from "next/link";
 import OpportunityActions from "@/components/dashboard/opportunity-actions";
 import MobileEditAction from "@/components/layout/mobile-edit-action";
 import { formatCurrency } from "@/lib/format/currency";
+import { getCustomerDisplayName } from "@/lib/format/customer-name";
 import { getOpportunityCustomer } from "@/lib/opportunities/opportunity-customer";
 
 import {
@@ -66,6 +67,8 @@ export default function OpportunityDetails({
 }) {
   const isSalesperson = role === "SALESPERSON";
   const customer = getOpportunityCustomer(opportunity);
+  const customerDisplayName = getCustomerDisplayName(customer);
+  const pocName = String(customer?.pocName || "").trim();
 
   // Admin can manage every opportunity.
   // Salesperson can manage only their assigned opportunity.
@@ -99,7 +102,7 @@ export default function OpportunityDetails({
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="space-y-1">
           <h1 className="text-lg font-bold uppercase leading-tight tracking-tight sm:text-xl">
-            {customer?.businessName || "Business Name"}
+            {customerDisplayName}
           </h1>
 
           <p className="text-sm font-medium uppercase leading-5 text-neutral-600">
@@ -127,9 +130,9 @@ export default function OpportunityDetails({
 
       {/* CUSTOMER INFORMATION */}
       <div className="mt-6 space-y-1 text-sm leading-5 text-neutral-700">
-        {customer?.pocName && (
+        {pocName && pocName !== customerDisplayName && (
           <p className="font-medium uppercase text-neutral-900">
-            {customer.pocName}
+            {pocName}
           </p>
         )}
 

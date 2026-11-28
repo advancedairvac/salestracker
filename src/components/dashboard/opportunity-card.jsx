@@ -1,6 +1,7 @@
 
 import Link from "next/link";
 import { formatCurrency } from "@/lib/format/currency";
+import { getCustomerDisplayName } from "@/lib/format/customer-name";
 import { getOpportunityCustomer } from "@/lib/opportunities/opportunity-customer";
 
 // ============================================
@@ -114,7 +115,7 @@ export default function OpportunityCard({
           </p>
 
           <p className="mt-1 truncate text-sm font-semibold text-black">
-            {customer?.pocName || "—"}
+            {getCustomerDisplayName(customer)}
           </p>
         </div>
 

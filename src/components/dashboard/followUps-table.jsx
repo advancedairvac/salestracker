@@ -1,6 +1,7 @@
 "use client";
 
 import { getOpportunityCustomer } from "@/lib/opportunities/opportunity-customer";
+import { getCustomerDisplayName } from "@/lib/format/customer-name";
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
@@ -169,10 +170,7 @@ export default function FollowUpsTable({
                 const opportunity = followUp.opportunity;
                 const customer = getOpportunityCustomer(opportunity);
 
-                const customerName =
-                  customer?.businessName?.trim() ||
-                  customer?.pocName?.trim() ||
-                  "—";
+                const customerName = getCustomerDisplayName(customer);
 
                 const jobType = opportunity?.jobType?.trim();
                 const salesman = followUp.assignedTo;
