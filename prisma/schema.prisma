@@ -126,10 +126,23 @@ model User {
   emailTemplates EmailTemplate[]
   activities    Activity[]
   assignedSales Sale[] @relation("SaleAssignedTo")
+  passwordResetToken PasswordResetToken?
 
   @@index([role])
   @@index([status])
   @@index([invitationExpiresAt])
+}
+
+model PasswordResetToken {
+  id        String   @id @default(cuid())
+  userId    String   @unique
+  tokenHash String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([expiresAt])
 }
 
 // ============================================

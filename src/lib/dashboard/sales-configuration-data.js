@@ -199,27 +199,25 @@ export async function getSalesConfigurationData(searchParams = {}) {
     (a, b) => getTimestamp(b.modifiedOn) - getTimestamp(a.modifiedOn),
   );
 
-  const allServiceTitanJobIds = sortedJobs.map((job) => String(job.id));
-  const savedSales = allServiceTitanJobIds.length
-    ? await prisma.sale.findMany({
-        where: {
-          serviceTitanJobId: { in: allServiceTitanJobIds },
-        },
+  // The ServiceTitan result can contain thousands of jobs. Passing every ID
+  // through one Prisma `in` filter can exceed the database driver's parameter
+  // limit, so read the comparatively small local assignment table once and
+  // join it to the fetched jobs in memory below.
+  const savedSales = await prisma.sale.findMany({
+    select: {
+      serviceTitanJobId: true,
+      source: true,
+      salesmanId: true,
+      autoAssigned: true,
+      commissionEstimate: true,
+      salesman: {
         select: {
-          serviceTitanJobId: true,
-          source: true,
-          salesmanId: true,
-          autoAssigned: true,
-          commissionEstimate: true,
-          salesman: {
-            select: {
-              id: true,
-              name: true,
-            },
-          },
+          id: true,
+          name: true,
         },
-      })
-    : [];
+      },
+    },
+  });
 
   const saleMap = new Map(
     savedSales.map((sale) => [String(sale.serviceTitanJobId), sale]),

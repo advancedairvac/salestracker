@@ -1,13 +1,13 @@
-import { createHash, randomBytes } from "crypto";
+import { generateSecureToken, hashSecureToken } from "@/lib/auth/secure-tokens";
 
 export const INVITATION_DURATION_HOURS = 48;
 
 export function generateInvitationToken() {
-  return randomBytes(32).toString("hex");
+  return generateSecureToken();
 }
 
 export function hashInvitationToken(token) {
-  return createHash("sha256").update(token).digest("hex");
+  return hashSecureToken(token);
 }
 
 export function getInvitationExpiry() {

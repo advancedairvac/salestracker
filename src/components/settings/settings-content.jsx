@@ -68,7 +68,7 @@ function SettingsAccordion({ title, description, children }) {
 
 function FollowUpCard({ title, description }) {
   return (
-    <div className="border border-[#e5e5e5] bg-white p-4">
+    <div className="border border-[#d5d5d5] bg-white p-4">
       <p className="text-xs font-medium uppercase text-[#777]">
         {title}
       </p>
@@ -279,7 +279,7 @@ export default function SettingsContent({ role = "ADMIN" }) {
           title="ServiceTitan Integration"
           description="Manage your ServiceTitan connection and integration preferences."
         >
-          <div className="border border-[#e5e5e5] bg-white px-4">
+          <div className="border border-[#d5d5d5] bg-white px-4">
             {["Customers", "Estimates", "Jobs"].map((item, index) => (
               <div
                 key={item}
@@ -374,7 +374,7 @@ export default function SettingsContent({ role = "ADMIN" }) {
 
             {/* CACHE INFORMATION */}
 
-            <div className="border border-[#e5e5e5] bg-[#fafafa] p-4">
+            <div className="border border-[#d5d5d5] bg-[#fafafa] p-4">
               <h4 className="text-sm font-bold text-black">
                 Cache Information
               </h4>
@@ -399,7 +399,7 @@ export default function SettingsContent({ role = "ADMIN" }) {
           title="Notifications"
           description="Manage system notifications and sales team alerts."
         >
-          <div className="border border-[#e5e5e5] bg-white p-4">
+          <div className="border border-[#d5d5d5] bg-white p-4">
             <p className="text-sm leading-relaxed text-[#777]">
               Notification preferences will be available here.
             </p>

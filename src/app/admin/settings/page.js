@@ -47,7 +47,7 @@ const adminSettings = [
 
 export default function AdminSettingsPage() {
   return (
-    <div className="flex min-h-full w-full flex-col">
+    <div className="w-full space-y-4 sm:space-y-5">
       <Breadcrumbs
         items={[
           {
@@ -75,11 +75,9 @@ export default function AdminSettingsPage() {
         </div>
       </section>
 
-      <div className="mt-auto pt-24">
-        <PageTagline>
-          Iron sharpens iron, as one man sharpens another.
-        </PageTagline>
-      </div>
+      <PageTagline>
+        Iron sharpens iron, as one man sharpens another.
+      </PageTagline>
     </div>
   );
 }

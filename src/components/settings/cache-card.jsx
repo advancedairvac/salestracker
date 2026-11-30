@@ -66,7 +66,7 @@ export default function CacheCard({
   };
 
   return (
-    <div className="border border-[#e5e5e5] bg-white p-5">
+    <div className="border border-[#d5d5d5] bg-white p-4 sm:p-[18px]">
       {/* CARD HEADER */}
 
       <div className="flex items-start justify-between gap-4">
@@ -138,7 +138,7 @@ export default function CacheCard({
           type="button"
           onClick={handleRefresh}
           disabled={!onRefresh || placeholder || isSyncing}
-          className="w-full border border-[#e5e5e5 bg-white px-4 py-2.5 text-sm font-medium text-black transition-colors hover:bg-[#f7f7f7] disabled:cursor-not-allowed disabled:opacity-50"
+          className="w-full border border-[#d5d5d5] bg-white px-4 py-2.5 text-sm font-medium text-black transition-colors hover:bg-[#f7f7f7] disabled:cursor-not-allowed disabled:opacity-50"
         >
           {isSyncing
             ? "Refreshing Cache..."
