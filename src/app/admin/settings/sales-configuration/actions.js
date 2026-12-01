@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { prisma } from "@/lib/prisma";
+import { prisma, setSaleAutoAssignmentFlag } from "@/lib/prisma";
 import { getAuthenticatedUser } from "@/lib/auth";
 
 const SALES_CONFIGURATION_PATH = "/admin/settings/sales-configuration";
@@ -84,7 +84,6 @@ export async function saveJobAssignment({
         source: normalizedSource,
         salesmanId: salesmanId || null,
         commissionEstimate: parsedCommission,
-        autoAssigned: false,
       },
 
       create: {
@@ -92,7 +91,6 @@ export async function saveJobAssignment({
         source: normalizedSource,
         salesmanId: salesmanId || null,
         commissionEstimate: parsedCommission,
-        autoAssigned: false,
       },
 
       select: {
@@ -109,6 +107,8 @@ export async function saveJobAssignment({
         },
       },
     });
+
+    await setSaleAutoAssignmentFlag(savedSale.id, false);
 
     revalidatePath(SALES_CONFIGURATION_PATH);
     revalidatePath("/admin/sales-revenue");

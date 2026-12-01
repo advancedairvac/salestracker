@@ -1,4 +1,4 @@
-import { prisma } from "@/lib/prisma";
+import { getSaleAutoAssignmentFlags, prisma } from "@/lib/prisma";
 
 import { getAllJobs } from "@/lib/integrations/servicetitan";
 import { getServiceTitanJobTypesByIds } from "@/lib/dashboard/servicetitan-lookups";
@@ -203,24 +203,36 @@ export async function getSalesConfigurationData(searchParams = {}) {
   // through one Prisma `in` filter can exceed the database driver's parameter
   // limit, so read the comparatively small local assignment table once and
   // join it to the fetched jobs in memory below.
-  const savedSales = await prisma.sale.findMany({
-    select: {
-      serviceTitanJobId: true,
-      source: true,
-      salesmanId: true,
-      autoAssigned: true,
-      commissionEstimate: true,
-      salesman: {
-        select: {
-          id: true,
-          name: true,
+  const [savedSales, autoAssignmentFlags] = await Promise.all([
+    prisma.sale.findMany({
+      select: {
+        serviceTitanJobId: true,
+        source: true,
+        salesmanId: true,
+        commissionEstimate: true,
+        salesman: {
+          select: {
+            id: true,
+            name: true,
+          },
         },
       },
-    },
-  });
+    }),
+    getSaleAutoAssignmentFlags(),
+  ]);
+
+  const autoAssignmentMap = new Map(
+    autoAssignmentFlags.map((sale) => [String(sale.serviceTitanJobId), sale.autoAssigned]),
+  );
 
   const saleMap = new Map(
-    savedSales.map((sale) => [String(sale.serviceTitanJobId), sale]),
+    savedSales.map((sale) => [
+      String(sale.serviceTitanJobId),
+      {
+        ...sale,
+        autoAssigned: Boolean(autoAssignmentMap.get(String(sale.serviceTitanJobId))),
+      },
+    ]),
   );
 
   const tabCounts = {

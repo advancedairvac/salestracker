@@ -1,4 +1,5 @@
 import { PrismaPg } from "@prisma/adapter-pg";
+import { randomUUID } from "node:crypto";
 import { PrismaClient } from "../generated/prisma/client.ts";
 
 import {
@@ -114,6 +115,71 @@ function wrapDelegate(model, delegate, { cacheReads, onWrite }) {
   });
 }
 
+function createEstimateAssignmentFallback(client) {
+  // The checked-in Prisma client can lag behind schema.prisma. Keep estimate
+  // assignment pages usable in that case; the regular generated delegate takes
+  // precedence whenever it exists.
+  const queryRaw = client.$queryRawUnsafe.bind(client);
+  const selectAssignments = async (estimateIds = null) => {
+    const values = Array.isArray(estimateIds) ? estimateIds.map(String) : null;
+    const filter = values?.length
+      ? `WHERE ea."serviceTitanEstimateId" IN (${values.map((_, index) => `$${index + 1}`).join(", ")})`
+      : "";
+    const rows = await queryRaw(
+      `SELECT ea."serviceTitanEstimateId", ea.source, ea."salesmanId", ea."commissionEstimate",\n` +
+        `       u.id AS "joinedSalesmanId", u.name AS "salesmanName"\n` +
+        `FROM "EstimateAssignment" ea\n` +
+        `LEFT JOIN "User" u ON u.id = ea."salesmanId"\n` +
+        `${filter}`,
+      ...(values?.length ? values : []),
+    );
+
+    return rows.map((row) => ({
+      serviceTitanEstimateId: row.serviceTitanEstimateId,
+      source: row.source,
+      salesmanId: row.salesmanId,
+      commissionEstimate: row.commissionEstimate,
+      salesman: row.joinedSalesmanId
+        ? { id: row.joinedSalesmanId, name: row.salesmanName }
+        : null,
+    }));
+  };
+
+  return {
+    findMany: (args = {}) =>
+      selectAssignments(args.where?.serviceTitanEstimateId?.in ?? null),
+    upsert: async ({ where, create, update }) => {
+      const estimateId = String(where.serviceTitanEstimateId);
+      const data = { ...create, ...update };
+      const [row] = await queryRaw(
+        `INSERT INTO "EstimateAssignment" (id, "serviceTitanEstimateId", source, "salesmanId", "commissionEstimate", "updatedAt")\n` +
+          `VALUES ($1, $2, $3::"LeadSource", $4, $5, CURRENT_TIMESTAMP)\n` +
+          `ON CONFLICT ("serviceTitanEstimateId") DO UPDATE SET\n` +
+          `  source = EXCLUDED.source,\n` +
+          `  "salesmanId" = EXCLUDED."salesmanId",\n` +
+          `  "commissionEstimate" = EXCLUDED."commissionEstimate",\n` +
+          `  "updatedAt" = CURRENT_TIMESTAMP\n` +
+          `RETURNING "serviceTitanEstimateId", source, "salesmanId", "commissionEstimate"`,
+        randomUUID(),
+        estimateId,
+        data.source ?? null,
+        data.salesmanId ?? null,
+        Number(data.commissionEstimate ?? 0),
+      );
+      const [salesman] = row.salesmanId
+        ? await queryRaw(`SELECT id, name FROM "User" WHERE id = $1`, row.salesmanId)
+        : [];
+
+      return {
+        source: row.source,
+        salesmanId: row.salesmanId,
+        commissionEstimate: row.commissionEstimate,
+        salesman: salesman ? { name: salesman.name } : null,
+      };
+    },
+  };
+}
+
 function wrapPrismaClient(client, { cacheReads = true, onWrite = null } = {}) {
   const delegates = new Map();
 
@@ -155,10 +221,14 @@ function wrapPrismaClient(client, { cacheReads = true, onWrite = null } = {}) {
       if (typeof property === "string" && MODEL_DELEGATES.has(property)) {
         if (!delegates.has(property)) {
           const delegate = Reflect.get(target, property, target);
+          const safeDelegate =
+            property === "estimateAssignment" && !delegate
+              ? createEstimateAssignmentFallback(target)
+              : delegate;
 
           delegates.set(
             property,
-            wrapDelegate(property[0].toUpperCase() + property.slice(1), delegate, {
+            wrapDelegate(property[0].toUpperCase() + property.slice(1), safeDelegate, {
               cacheReads,
               onWrite,
             }),
@@ -193,6 +263,21 @@ const createPrismaClient = () => {
 export const prisma =
   globalForPrisma.prismaWithReadCache ??
   wrapPrismaClient(globalForPrisma.prisma ?? createPrismaClient());
+
+export async function getSaleAutoAssignmentFlags() {
+  return prisma.$queryRawUnsafe(
+    `SELECT "serviceTitanJobId", "autoAssigned" FROM "Sale"`,
+  );
+}
+
+export async function setSaleAutoAssignmentFlag(saleId, autoAssigned) {
+  await prisma.$executeRawUnsafe(
+    `UPDATE "Sale" SET "autoAssigned" = $1, "updatedAt" = CURRENT_TIMESTAMP WHERE id = $2`,
+    Boolean(autoAssigned),
+    saleId,
+  );
+  invalidateDatabaseCache();
+}
 
 if (process.env.NODE_ENV !== "production") {
   globalForPrisma.prismaWithReadCache = prisma;

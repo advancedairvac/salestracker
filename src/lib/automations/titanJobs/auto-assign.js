@@ -1,5 +1,5 @@
 
-import { prisma } from "@/lib/prisma";
+import { prisma, setSaleAutoAssignmentFlag } from "@/lib/prisma";
 import { serviceTitanRequest } from "@/lib/integrations/servicetitan";
 import { validateJobAutoAssignment } from "./auto-assign-helpers";
 
@@ -91,7 +91,6 @@ export async function autoAssignServiceTitanJob(jobId) {
         source: opportunity.source,
         salesmanId: opportunity.assignedToId,
         commissionEstimate: 0,
-        autoAssigned: true,
       },
       select: {
         id: true,
@@ -100,6 +99,8 @@ export async function autoAssignServiceTitanJob(jobId) {
         salesmanId: true,
       },
     });
+
+    await setSaleAutoAssignmentFlag(sale.id, true);
 
     return {
       success: true,
