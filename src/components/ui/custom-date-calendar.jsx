@@ -2,7 +2,6 @@
 "use client";
 
 import { useState } from "react";
-import Input from "@/components/ui/input";
 
 const WEEK_DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
@@ -45,15 +44,6 @@ function getMonthDays(monthDate) {
       return new Date(year, month, index + 1);
     }),
   ];
-}
-
-function formatDateInput(dateString) {
-  if (!dateString) return "";
-
-  const date = parseDate(dateString);
-  if (!date) return "";
-
-  return toDateKey(date);
 }
 
 export default function CustomDateCalendar({
@@ -129,57 +119,6 @@ export default function CustomDateCalendar({
       startDate,
       endDate: dateKey,
     });
-  }
-
-  // MANUAL START DATE CHANGE
-  function handleStartDateChange(value) {
-    if (!value || value > todayKey) return;
-
-    let nextEndDate = endDate;
-
-    if (nextEndDate && value > nextEndDate) {
-      nextEndDate = "";
-    }
-
-    onDateSelect?.({
-      startDate: value,
-      endDate: nextEndDate,
-    });
-
-    const selectedDate = parseDate(value);
-
-    if (selectedDate) {
-      const selectedMonth = new Date(
-        selectedDate.getFullYear(),
-        selectedDate.getMonth(),
-        1,
-      );
-
-      setCurrentMonth(selectedMonth);
-    }
-  }
-
-  // MANUAL END DATE CHANGE
-  function handleEndDateChange(value) {
-    if (!value || value > todayKey) return;
-    if (startDate && value < startDate) return;
-
-    onDateSelect?.({
-      startDate,
-      endDate: value,
-    });
-
-    const selectedDate = parseDate(value);
-
-    if (selectedDate) {
-      const selectedMonth = new Date(
-        selectedDate.getFullYear(),
-        selectedDate.getMonth(),
-        1,
-      );
-
-      setCurrentMonth(selectedMonth);
-    }
   }
 
   // RENDER MONTH
@@ -273,36 +212,6 @@ export default function CustomDateCalendar({
   // RENDER
   return (
     <div className="w-full bg-white pt-3">
-      {/* MANUAL DATE INPUTS */}
-      <div className="mb-5 flex items-center gap-2">
-        <Input
-          variant="plain"
-          type="date"
-          value={formatDateInput(startDate)}
-          max={todayKey}
-          onChange={(event) =>
-            handleStartDateChange(event.target.value)
-          }
-          wrapperClassName="min-w-0 flex-1 !w-auto"
-          className="!h-11 !min-h-[44px] !min-w-0 !px-3 !py-0 !text-sm !text-[#555] focus:!border-black"
-        />
-
-        <span className="shrink-0 text-sm text-[#777]">→</span>
-
-        <Input
-          variant="plain"
-          type="date"
-          value={formatDateInput(endDate)}
-          min={startDate || undefined}
-          max={todayKey}
-          onChange={(event) =>
-            handleEndDateChange(event.target.value)
-          }
-          wrapperClassName="min-w-0 flex-1 !w-auto"
-          className="!h-11 !min-h-[44px] !min-w-0 !px-3 !py-0 !text-sm !text-[#555] focus:!border-black"
-        />
-      </div>
-
       {/* MONTH HEADER + NAVIGATION */}
       <div className="mb-3 flex items-center justify-between">
         <button

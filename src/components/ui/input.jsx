@@ -51,7 +51,7 @@ export default function Input({
   const controlClassName =
     variant === "plain"
       ? [
-          "w-full rounded-none border border-[#d5d5d5] bg-white",
+          "w-full min-w-0 max-w-full rounded-none border border-[#d5d5d5] bg-white",
           as === "textarea"
             ? "resize-y px-3 py-3 leading-relaxed"
             : "min-h-[44px] px-3 py-3",
@@ -62,7 +62,7 @@ export default function Input({
           className,
         ].join(" ")
       : [
-          "peer w-full rounded-none border border-[#d9d9d9] bg-white",
+          "peer w-full min-w-0 max-w-full rounded-none border border-[#d9d9d9] bg-white",
           as === "textarea"
             ? "min-h-[58px] resize-y px-3 pt-[20px] pb-2"
             : "h-[50px] px-3 pt-[15px] pb-[4px]",
@@ -125,7 +125,7 @@ export default function Input({
   }
 
   return (
-    <div className={`relative w-full ${wrapperClassName}`}>
+    <div className={`relative w-full min-w-0 max-w-full ${wrapperClassName}`}>
       {label && variant === "plain" && (
         <label
           htmlFor={inputId}

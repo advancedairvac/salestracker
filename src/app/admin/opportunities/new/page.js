@@ -86,8 +86,8 @@ export default async function NewOpportunityPage() {
         currentPage="New Opportunity"
       />
 
-      <section className="mt-5 flex w-full flex-1 flex-col items-center sm:mt-6">
-        <div className="w-full max-w-[700px]">
+      <section className="mt-5 flex w-full min-w-0 flex-1 flex-col items-center sm:mt-6">
+        <div className="w-full min-w-0 max-w-[700px]">
           <NewEditOpportunity
             user={user}
             users={users}

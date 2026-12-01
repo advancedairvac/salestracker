@@ -3,6 +3,7 @@
 import { useActionState, useEffect, useState } from "react";
 
 import Input from "@/components/ui/input";
+import DatePicker from "@/components/ui/date-picker";
 import CustomerSearch from "@/components/ui/customer-search";
 import { getCustomerDisplayName } from "@/lib/format/customer-name";
 import {
@@ -302,7 +303,7 @@ export default function NewEditOpportunity({
   ------------------------------------------------------- */
 
   return (
-    <section className="w-full max-w-[700px]">
+    <section className="w-full min-w-0 max-w-[700px]">
       {state.error && (
         <div
           role="alert"
@@ -335,7 +336,7 @@ export default function NewEditOpportunity({
       <form
         action={formAction}
         onSubmit={handleSubmit}
-        className="flex w-full flex-col gap-[9px]"
+        className="flex w-full min-w-0 flex-col gap-[9px]"
       >
         <input
           type="hidden"
@@ -366,14 +367,12 @@ export default function NewEditOpportunity({
 
         {/* OPPORTUNITY DATE */}
 
-        <Input
+        <DatePicker
           name="opportunityDate"
           label="Today's Date"
-          type="date"
           value={values.opportunityDate}
           onChange={handleChange}
           required
-          showRequiredIndicator={false}
         />
 
         {/* BUSINESS NAME / CUSTOMER SEARCH */}
@@ -492,10 +491,9 @@ export default function NewEditOpportunity({
         {/* FOLLOW-UP DATE */}
 
         {!isEdit && (
-          <Input
+          <DatePicker
             name="followUpDate"
             label="Follow-Up Date"
-            type="date"
             value={values.followUpDate}
             onChange={handleChange}
             min={values.opportunityDate}

@@ -67,7 +67,7 @@ export default async function NewOpportunityPage() {
       />
 
       {/* New Opportunity Form */}
-      <section className="mt-5 flex w-full flex-1 flex-col sm:mt-6">
+      <section className="mt-5 flex w-full min-w-0 flex-1 flex-col sm:mt-6">
         <NewEditOpportunity
           user={user}
           users={[]}

@@ -4,6 +4,7 @@
 import { useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import Input from "@/components/ui/input";
+import DatePicker from "@/components/ui/date-picker";
 
 // ============================================
 // HELPERS
@@ -560,10 +561,9 @@ export default function OpportunityActions({
 
           {isManual && showEditor && (
             <div className="mt-4 ml-14 w-full max-w-sm space-y-4">
-              <Input
+              <DatePicker
                 id="manualFollowUpDate"
                 name="manualFollowUpDate"
-                type="date"
                 label="Select Follow-up Date"
                 value={manualDate}
                 min={getEarliestFollowUpDate()}
@@ -775,10 +775,9 @@ export default function OpportunityActions({
               {/* REOPEN DATE */}
 
               {closeType === "SCHEDULE_REOPEN" && (
-                <Input
+                <DatePicker
                   id="reopenDate"
                   name="reopenDate"
-                  type="date"
                   label="Reopen Date"
                   required
                   min={getEarliestFollowUpDate()}

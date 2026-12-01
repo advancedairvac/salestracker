@@ -122,7 +122,7 @@ export default function AppShell({
           />
 
           <PageTaglineProvider value={{ tagline, setTagline }}>
-            <main className="flex flex-1 flex-col bg-white px-5 pt-4 lg:px-23 lg:pt-10">
+            <main className="flex w-full min-w-0 max-w-full flex-1 flex-col bg-white px-5 pt-4 lg:px-23 lg:pt-10">
               {children}
             </main>
 
