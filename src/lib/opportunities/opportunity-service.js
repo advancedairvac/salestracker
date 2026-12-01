@@ -234,8 +234,6 @@ export async function createOpportunityService({ user, formData }) {
   // OPPORTUNITY SETTINGS
   // ============================================
 
-  const source = assignedToId === user.id ? "SELF_GENERATED" : "COMPANY";
-
   const hasManualFollowUp = Boolean(manualFollowUpDate);
 
   const activeScheduleMode = hasManualFollowUp ? "MANUAL" : "STANDARD";
@@ -251,6 +249,16 @@ export async function createOpportunityService({ user, formData }) {
   if (titanCustomer && !values.stCustomerId) {
     return getErrorState("duplicateCustomer", values);
   }
+
+  // Existing ServiceTitan customers are company-generated. A newly entered
+  // customer is self-generated only when the creator keeps the opportunity.
+  // Admins may also be the assigned salesperson, so compare the actual owner
+  // with the creator instead of relying on the user's role.
+  const source = titanCustomer
+    ? "COMPANY"
+    : assignedToId === user.id
+      ? "SELF_GENERATED"
+      : "COMPANY";
 
   // ============================================
   // DATABASE TRANSACTION
