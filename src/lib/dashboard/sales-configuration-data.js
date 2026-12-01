@@ -8,7 +8,6 @@ import {
   getCustomerName,
 } from "@/lib/dashboard/customer-sync";
 
-import { getSalesRevenueDateRange } from "@/lib/dashboard/revenue-data";
 
 // ============================================
 // CONFIGURATION
@@ -149,17 +148,9 @@ export async function getSalesConfigurationData(searchParams = {}) {
     ? requestedTab
     : "all";
 
-  // ------------------------------------------
-  // REVENUE API DATE FILTERS
-  // ------------------------------------------
-
-  const dateRange = getSalesRevenueDateRange(searchParams);
-
-  const apiFilters = {
-    jobStatus: "Completed",
-    completedOnOrAfter: dateRange.start.toISOString(),
-    completedBefore: dateRange.endExclusive.toISOString(),
-  };
+  // Assignment configuration covers all completed jobs, independent of the
+  // dashboard/revenue date range. Pagination below controls what is displayed.
+  const apiFilters = { jobStatus: "Completed" };
 
   // ------------------------------------------
   // FETCH JOBS AND SALESPERSONS

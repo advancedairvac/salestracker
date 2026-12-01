@@ -50,7 +50,7 @@ export async function saveJobAssignment({
       const salesman = await prisma.user.findFirst({
         where: {
           id: salesmanId,
-          role: "SALESPERSON",
+          role: { in: ["ADMIN", "SALESPERSON"] },
           status: "ACTIVE",
         },
         select: {
