@@ -373,6 +373,7 @@ export default function NewEditOpportunity({
           value={values.opportunityDate}
           onChange={handleChange}
           required
+          showRequiredIndicator={false}
         />
 
         {/* BUSINESS NAME / CUSTOMER SEARCH */}
@@ -481,6 +482,7 @@ export default function NewEditOpportunity({
             }));
           }}
           required
+          showRequiredIndicator={false}
         />
 
         {/* SUBMIT CLEAN DOLLAR VALUE */}
@@ -510,6 +512,7 @@ export default function NewEditOpportunity({
             value={values.assignedToId}
             onChange={handleChange}
             required
+            showRequiredIndicator={false}
           >
             {assignmentUsers.map((item) => (
               <option key={item.id} value={item.id}>

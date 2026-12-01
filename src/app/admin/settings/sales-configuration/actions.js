@@ -37,8 +37,9 @@ export async function saveJobAssignment({
     }
 
     const allowedSources = ["SELF_GENERATED", "COMPANY"];
+    const normalizedSource = source || null;
 
-    if (!allowedSources.includes(source)) {
+    if (normalizedSource && !allowedSources.includes(normalizedSource)) {
       return {
         success: false,
         message: "Please select a valid source.",
@@ -80,7 +81,7 @@ export async function saveJobAssignment({
       },
 
       update: {
-        source,
+        source: normalizedSource,
         salesmanId: salesmanId || null,
         commissionEstimate: parsedCommission,
         autoAssigned: false,
@@ -88,7 +89,7 @@ export async function saveJobAssignment({
 
       create: {
         serviceTitanJobId: String(serviceTitanJobId),
-        source,
+        source: normalizedSource,
         salesmanId: salesmanId || null,
         commissionEstimate: parsedCommission,
         autoAssigned: false,

@@ -87,7 +87,7 @@ export default async function ProfilePage() {
       <ProfileForm user={user} />
 
       <PageTagline>
-        Iron sharpens iron, as one man sharpens another.
+        Men produce, boys consume.
       </PageTagline>
     </div>
   );

@@ -80,12 +80,81 @@ function FollowUpCard({ title, description }) {
   );
 }
 
+function CacheManagementCards({
+  customerStatus,
+  customerMetadata,
+  jobsStatus,
+  serviceTitanMetadata,
+  estimatesStatus,
+  databaseStatus,
+  databaseMetadata,
+  onCustomerRefresh,
+  onJobsRefresh,
+  onEstimatesRefresh,
+  onDatabaseRefresh,
+}) {
+  return (
+    <div className="space-y-5">
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
+        <CacheCard
+          title="Customer Cache"
+          description="Customer records stored locally for customer search and opportunity creation."
+          status={customerStatus}
+          updatedAt={customerMetadata?.updatedAt || customerMetadata?.syncedAt}
+          totalCount={customerMetadata?.totalCount}
+          syncDurationMs={customerMetadata?.syncDurationMs}
+          storage="IndexedDB"
+          onRefresh={onCustomerRefresh}
+        />
+        <CacheCard
+          title="Jobs Cache"
+          description="ServiceTitan job results used by dashboard and revenue views."
+          status={jobsStatus}
+          updatedAt={serviceTitanMetadata?.jobs?.updatedAt}
+          totalCount={serviceTitanMetadata?.jobs?.totalCount}
+          syncDurationMs={serviceTitanMetadata?.jobs?.syncDurationMs}
+          storage="Server memory"
+          onRefresh={onJobsRefresh}
+        />
+        <CacheCard
+          title="Estimates Cache"
+          description="Estimate records used by pipeline and follow-up views."
+          status={estimatesStatus}
+          updatedAt={serviceTitanMetadata?.estimates?.updatedAt}
+          totalCount={serviceTitanMetadata?.estimates?.totalCount}
+          syncDurationMs={serviceTitanMetadata?.estimates?.syncDurationMs}
+          storage="Server memory"
+          onRefresh={onEstimatesRefresh}
+        />
+        <CacheCard
+          title="PostgreSQL Cache"
+          description="Cached database reads for dashboards, lists, and reports. Writes invalidate affected cached results."
+          status={databaseStatus}
+          updatedAt={databaseMetadata?.updatedAt}
+          totalCount={databaseMetadata?.totalCount}
+          syncDurationMs={databaseMetadata?.syncDurationMs}
+          storage="Server memory"
+          onRefresh={onDatabaseRefresh}
+          actionLabel="Reset PostgreSQL Cache"
+        />
+      </div>
+      <div className="border border-[#d5d5d5] bg-[#fafafa] p-4">
+        <h4 className="text-sm font-bold text-black">Cache Information</h4>
+        <p className="mt-2 text-sm leading-relaxed text-[#777]">
+          Customer searches and revenue summaries refresh in the background. A completed refresh replaces saved data only after the full fetch succeeds; a failure keeps the last complete copy. PostgreSQL query results stay in server memory briefly and clear automatically after a database write.
+        </p>
+      </div>
+    </div>
+  );
+}
+
 // ============================================
 // SETTINGS CONTENT
 // ============================================
 
-export default function SettingsContent({ role = "ADMIN" }) {
+export default function SettingsContent({ role = "ADMIN", cacheOnly = false }) {
   const canManageCache = role === "ADMIN";
+  const canResetCache = ["ADMIN", "SALESPERSON"].includes(role);
   const [customerMetadata, setCustomerMetadata] = useState(null);
   const [customerStatus, setCustomerStatus] = useState("idle");
   const [estimatesStatus, setEstimatesStatus] = useState("idle");
@@ -117,7 +186,7 @@ export default function SettingsContent({ role = "ADMIN" }) {
   // --------------------------------------------
 
   useEffect(() => {
-    if (!canManageCache) return undefined;
+    if (!canResetCache) return undefined;
 
     let mounted = true;
 
@@ -158,7 +227,7 @@ export default function SettingsContent({ role = "ADMIN" }) {
       mounted = false;
       unsubscribeCustomer?.();
     };
-  }, [canManageCache]);
+  }, [canResetCache]);
 
   // --------------------------------------------
   // RESET CUSTOMER CACHE
@@ -225,6 +294,32 @@ export default function SettingsContent({ role = "ADMIN" }) {
       throw error;
     }
   };
+
+  const cacheManagementProps = {
+    customerStatus,
+    customerMetadata,
+    jobsStatus,
+    serviceTitanMetadata,
+    estimatesStatus,
+    databaseStatus,
+    databaseMetadata,
+    onCustomerRefresh: handleCustomerCacheReset,
+    onJobsRefresh: handleJobsCacheReset,
+    onEstimatesRefresh: handleEstimatesCacheReset,
+    onDatabaseRefresh: handleDatabaseCacheReset,
+  };
+
+  if (cacheOnly) {
+    return canResetCache ? (
+      <CacheManagementCards {...cacheManagementProps} />
+    ) : (
+      <div className="border border-[#d5d5d5] bg-white p-4">
+        <p className="text-sm text-[#555]">
+          API data refreshes automatically in the background. Cache controls are managed by an administrator.
+        </p>
+      </div>
+    );
+  }
 
   return (
     <div className="w-full space-y-3">
@@ -308,86 +403,7 @@ export default function SettingsContent({ role = "ADMIN" }) {
             title="Cache Management"
             description="View, reset, and refresh cached ServiceTitan and PostgreSQL data."
           >
-          <div className="space-y-5">
-
-            {/* CACHE CARDS */}
-
-            <div className="grid gap-3 grid-cols-1 md:grid-cols-2 xl:grid-cols-3">
-              {/* CUSTOMER CACHE */}
-
-              <CacheCard
-                title="Customer Cache"
-                description="Customer records stored locally for customer search and opportunity creation."
-                status={customerStatus}
-                updatedAt={
-                  customerMetadata?.updatedAt ||
-                  customerMetadata?.syncedAt
-                }
-                totalCount={customerMetadata?.totalCount}
-                syncDurationMs={customerMetadata?.syncDurationMs}
-                storage="IndexedDB"
-                onRefresh={handleCustomerCacheReset}
-              />
-
-              {/* JOBS CACHE */}
-
-              <CacheCard
-                title="Jobs Cache"
-                description="ServiceTitan job results used by dashboard and revenue views."
-                status={jobsStatus}
-                updatedAt={serviceTitanMetadata?.jobs?.updatedAt}
-                totalCount={serviceTitanMetadata?.jobs?.totalCount}
-                syncDurationMs={serviceTitanMetadata?.jobs?.syncDurationMs}
-                storage="Server memory"
-                onRefresh={handleJobsCacheReset}
-              />
-
-              {/* ESTIMATES CACHE */}
-
-              <CacheCard
-                title="Estimates Cache"
-                description="Estimate records used by pipeline and follow-up views."
-                status={estimatesStatus}
-                updatedAt={
-                  serviceTitanMetadata?.estimates?.updatedAt
-                }
-                totalCount={serviceTitanMetadata?.estimates?.totalCount}
-                syncDurationMs={serviceTitanMetadata?.estimates?.syncDurationMs}
-                storage="Server memory"
-                onRefresh={handleEstimatesCacheReset}
-              />
-
-              {/* POSTGRESQL CACHE */}
-
-              <CacheCard
-                title="PostgreSQL Cache"
-                description="Cached database reads for dashboards, lists, and reports. Writes invalidate affected cached results."
-                status={databaseStatus}
-                updatedAt={databaseMetadata?.updatedAt}
-                totalCount={databaseMetadata?.totalCount}
-                syncDurationMs={databaseMetadata?.syncDurationMs}
-                storage="Server memory"
-                onRefresh={handleDatabaseCacheReset}
-                actionLabel="Reset PostgreSQL Cache"
-              />
-            </div>
-
-            {/* CACHE INFORMATION */}
-
-            <div className="border border-[#d5d5d5] bg-[#fafafa] p-4">
-              <h4 className="text-sm font-bold text-black">
-                Cache Information
-              </h4>
-
-              <p className="mt-2 text-sm leading-relaxed text-[#777]">
-                Customer searches and revenue summaries refresh in the
-                background. A completed refresh replaces saved data only after
-                the full fetch succeeds; a failure keeps the last complete
-                copy. PostgreSQL query results stay in server memory briefly
-                and clear automatically after a database write.
-              </p>
-            </div>
-          </div>
+            <CacheManagementCards {...cacheManagementProps} />
           </SettingsAccordion>
         )}
 

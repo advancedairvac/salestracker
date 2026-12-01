@@ -16,6 +16,7 @@ export default function Input({
   error,
   hint,
   required = false,
+  showRequiredIndicator = true,
   className = "",
   wrapperClassName = "",
   floatLabel = false,
@@ -131,7 +132,7 @@ export default function Input({
           className="mb-2 block text-xs font-semibold uppercase tracking-wide text-[#555]"
         >
           {label}
-          {required && (
+          {required && showRequiredIndicator && (
             <span className="ml-1 text-red-600" aria-hidden="true">
               *
             </span>
@@ -158,7 +159,7 @@ export default function Input({
         >
           {label}
 
-          {required && (
+          {required && showRequiredIndicator && (
             <span className="ml-1 text-red-600" aria-hidden="true">
               *
             </span>

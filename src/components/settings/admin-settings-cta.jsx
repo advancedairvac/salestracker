@@ -3,21 +3,26 @@ import Link from "next/link";
 
 export default function AdminSettingsCta({
   title,
-  description,
+  subtitle,
   href,
   className = "",
 }) {
   return (
     <Link
       href={href}
-      className={`group block w-full border border-[#d5d5d5] bg-white p-4 transition-colors hover:border-[#777] sm:p-[18px] ${className}`}
+      className={`group flex min-h-[96px] w-full items-center justify-between gap-4 border border-[#d5d5d5] bg-white px-5 py-4 transition-colors hover:border-[#777] sm:min-h-[104px] sm:px-6 ${className}`}
     >
       {/* CARD HEADER */}
 
-      <div className="flex items-center justify-between gap-3">
-        <h2 className="text-base font-extrabold uppercase leading-tight tracking-[-0.3px] text-black sm:text-[17px]">
-          {title}
-        </h2>
+      <div className="flex w-full items-center justify-between gap-5">
+        <div className="min-w-0">
+          <h2 className="text-sm font-bold uppercase leading-tight tracking-wide text-black sm:text-base">
+            {title}
+          </h2>
+          <p className="mt-1 text-xs leading-relaxed text-[#777] sm:text-[13px]">
+            {subtitle}
+          </p>
+        </div>
 
         <svg
           viewBox="0 0 24 24"
@@ -35,19 +40,6 @@ export default function AdminSettingsCta({
         </svg>
       </div>
 
-      {/* CARD DESCRIPTION */}
-
-      <p className="mt-3 text-sm leading-relaxed text-[#777]">
-        {description}
-      </p>
-
-      {/* CARD FOOTER */}
-
-      <div className="mt-6">
-        <span className="text-[11px] font-medium uppercase tracking-wide text-[#555]">
-          Manage Settings
-        </span>
-      </div>
     </Link>
   );
 }

@@ -126,6 +126,7 @@ model User {
   emailTemplates EmailTemplate[]
   activities    Activity[]
   assignedSales Sale[] @relation("SaleAssignedTo")
+  estimateAssignments EstimateAssignment[] @relation("EstimateAssignmentAssignedTo")
   passwordResetToken PasswordResetToken?
 
   @@index([role])
@@ -454,6 +455,29 @@ model Sale {
   autoAssigned Boolean @default(false)
 
   // Commission estimate
+  commissionEstimate Decimal @default(0) @db.Decimal(12, 2)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([salesmanId])
+  @@index([source])
+}
+
+// ============================================
+// ESTIMATE ASSIGNMENT
+// Admin-managed ServiceTitan estimate attribution
+// ============================================
+
+model EstimateAssignment {
+  id String @id @default(cuid())
+
+  serviceTitanEstimateId String @unique
+
+  salesmanId String?
+  salesman   User?   @relation("EstimateAssignmentAssignedTo", fields: [salesmanId], references: [id], onDelete: SetNull)
+
+  source LeadSource?
   commissionEstimate Decimal @default(0) @db.Decimal(12, 2)
 
   createdAt DateTime @default(now())

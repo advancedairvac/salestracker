@@ -99,7 +99,15 @@ async function fetchEstimatesInRange({ start, endExclusive }) {
     `[ServiceTitan Estimates] API data fetched: ${((performance.now() - startedAt) / 1000).toFixed(2)} sec`,
   );
 
-  return [...uniqueEstimates.values()];
+  return [...uniqueEstimates.values()].sort((a, b) => {
+    const createdOnDifference =
+      new Date(b.createdOn || 0).getTime() -
+      new Date(a.createdOn || 0).getTime();
+    if (Number.isFinite(createdOnDifference) && createdOnDifference !== 0) {
+      return createdOnDifference;
+    }
+    return Number(b.id) - Number(a.id);
+  });
 }
 
 function startEstimatesRefresh(key, entry, dateRange) {

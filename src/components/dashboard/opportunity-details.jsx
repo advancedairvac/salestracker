@@ -114,7 +114,7 @@ export default function OpportunityDetails({
         {canEdit && (
           <Link
             href={editHref}
-            className="hidden h-10 items-center justify-center rounded-md border border-neutral-300 bg-white px-4 text-sm font-semibold text-neutral-800 transition-colors hover:border-black hover:bg-neutral-50 md:inline-flex"
+            className="hidden h-10 items-center justify-center border border-neutral-300 bg-white px-4 text-sm font-semibold text-neutral-800 transition-colors hover:border-black hover:bg-neutral-50 md:inline-flex"
           >
             Edit Opportunity
           </Link>

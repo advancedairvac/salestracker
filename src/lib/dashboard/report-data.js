@@ -375,19 +375,26 @@ function buildOpportunityReport(opportunities) {
 // ESTIMATE REPORT
 // ============================================
 
-function buildEstimateReport(estimates, opportunities, customers) {
+function buildEstimateReport(estimates, opportunities, customers, estimateAssignments = new Map()) {
   return estimates.map((estimate) => {
     const opportunity = matchEstimateOpportunity(
       estimate,
       opportunities,
     );
     const customer = customers.get(String(estimate.customerId));
+    const assignment = estimateAssignments.get(normalizeId(estimate.id));
+    const assignedTo = assignment
+      ? assignment.salesman
+        ? { id: assignment.salesman.id, name: assignment.salesman.name }
+        : null
+      : opportunity?.assignedTo || null;
 
     const subtotal = toNumber(estimate.subtotal);
     const tax = toNumber(estimate.tax);
 
     return {
       id: normalizeId(estimate.id),
+      serviceTitanEstimateId: estimate.number || estimate.estimateNumber || normalizeId(estimate.id),
       jobId: normalizeId(estimate.jobId),
       jobNumber: estimate.jobNumber || null,
       customerId: normalizeId(estimate.customerId),
@@ -406,11 +413,14 @@ function buildEstimateReport(estimates, opportunities, customers) {
       subtotal,
       tax,
       total: subtotal + tax,
+      value: subtotal + tax,
 
       opportunityId: opportunity?.id || null,
-      salesmanId: opportunity?.assignedToId || null,
-      salesmanName:
-        opportunity?.assignedTo?.name || "Unassigned",
+      salesmanId: assignment ? assignment.salesmanId : opportunity?.assignedToId || null,
+      salesmanName: assignedTo?.name || "Unassigned",
+      assignedTo,
+      source: assignment?.source || null,
+      commissionEstimate: toNumber(assignment?.commissionEstimate),
 
       opportunityStatus: opportunity?.status || null,
       opportunityValue: opportunity
@@ -540,7 +550,7 @@ export async function getReportData({
     normalizedReportType === "OPPORTUNITIES" ||
     normalizedReportType === "ESTIMATES";
 
-  const [jobs, estimates, opportunities] = await Promise.all([
+  const [jobs, estimates, opportunities, savedEstimateAssignments] = await Promise.all([
     needsSales
       ? fetchAllJobs(dateRange)
       : Promise.resolve([]),
@@ -552,7 +562,26 @@ export async function getReportData({
     needsOpportunities
       ? fetchOpportunities(dateRange, selectedSalesmanId)
       : Promise.resolve([]),
+
+    needsEstimates
+      ? prisma.estimateAssignment.findMany({
+          select: {
+            serviceTitanEstimateId: true,
+            source: true,
+            salesmanId: true,
+            commissionEstimate: true,
+            salesman: { select: { id: true, name: true } },
+          },
+        })
+      : Promise.resolve([]),
   ]);
+
+  const estimateAssignments = new Map(
+    savedEstimateAssignments.map((assignment) => [
+      String(assignment.serviceTitanEstimateId),
+      assignment,
+    ]),
+  );
 
   // Sales assignments are loaded for the complete job set.
   const sales = needsSales
@@ -648,13 +677,17 @@ export async function getReportData({
     ];
   }
 
-  const estimateReport = needsEstimates
+  const allEstimateReport = needsEstimates
     ? buildEstimateReport(
         estimates,
         estimateAttributionOpportunities,
-      customers,
+        customers,
+        estimateAssignments,
       )
     : [];
+  const estimateReport = selectedSalesmanId
+    ? allEstimateReport.filter((estimate) => estimate.salesmanId === selectedSalesmanId)
+    : allEstimateReport;
 
   const commissionReport =
     normalizedReportType === "ALL" ||

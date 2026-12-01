@@ -49,11 +49,6 @@ export default function JobAssignmentModal({
     setError("");
     setSuccessMessage("");
 
-    if (!source) {
-      setError("Please select a Source.");
-      return;
-    }
-
     const parsedCommission = Number(commissionEstimate);
 
     if (!Number.isFinite(parsedCommission) || parsedCommission < 0) {
@@ -164,12 +159,11 @@ export default function JobAssignmentModal({
             label="Source"
             value={source}
             onChange={(event) => setSource(event.target.value)}
-            required
             disabled={isPending}
             hideEmptyOption
             className="!h-11 !min-h-[44px] !px-3 !py-0 !text-sm"
           >
-            <option value="">Select Source</option>
+            <option value="">Unassigned</option>
             {SOURCE_OPTIONS.map((option) => (
               <option key={option.value} value={option.value}>
                 {option.label}

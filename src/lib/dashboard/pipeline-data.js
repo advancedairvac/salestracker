@@ -207,6 +207,7 @@ function getServiceTitanCustomerIds(estimates = []) {
 function formatPipelineEstimates(
   serviceTitanEstimates = [],
   serviceTitanCustomers = {},
+  assignmentMap = new Map(),
 ) {
   return serviceTitanEstimates.map((estimate) => {
     const estimateId = String(estimate.id);
@@ -214,6 +215,7 @@ function formatPipelineEstimates(
     const customer = serviceTitanCustomers[String(estimate.customerId)] || null;
 
     const customerName = getCustomerName(customer);
+    const assignment = assignmentMap.get(estimateId);
 
     const subtotal = Number(estimate.subtotal);
     const tax = Number(estimate.tax);
@@ -235,6 +237,11 @@ function formatPipelineEstimates(
       },
 
       value: Number(estimateValue) || 0,
+      assignedTo: assignment?.salesman
+        ? { id: assignment.salesman.id, name: assignment.salesman.name }
+        : null,
+      source: assignment?.source || null,
+      commissionEstimate: Number(assignment?.commissionEstimate || 0),
     };
   });
 }
@@ -265,6 +272,7 @@ async function getPaginatedPipelineEstimates({ page, pageSize }) {
     page,
     pageSize,
     includeTotal: true,
+    sort: "-CreatedOn",
   });
 
   const serviceTitanEstimates = Array.isArray(result.data) ? result.data : [];
@@ -275,9 +283,28 @@ async function getPaginatedPipelineEstimates({ page, pageSize }) {
     ? await getServiceTitanCustomersByIds(customerIds)
     : {};
 
+  const estimateIds = serviceTitanEstimates
+    .map((estimate) => String(estimate.id))
+    .filter(Boolean);
+  const assignments = estimateIds.length
+    ? await prisma.estimateAssignment.findMany({
+        where: { serviceTitanEstimateId: { in: estimateIds } },
+        select: {
+          serviceTitanEstimateId: true,
+          source: true,
+          commissionEstimate: true,
+          salesman: { select: { id: true, name: true } },
+        },
+      })
+    : [];
+  const assignmentMap = new Map(
+    assignments.map((assignment) => [String(assignment.serviceTitanEstimateId), assignment]),
+  );
+
   const estimates = formatPipelineEstimates(
     serviceTitanEstimates,
     customerResult,
+    assignmentMap,
   );
 
   const totalItems = Number(

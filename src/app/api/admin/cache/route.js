@@ -26,19 +26,19 @@ function json(data, status = 200) {
   });
 }
 
-async function authorizeAdmin() {
+async function authorizeCacheUser() {
   const user = await getAuthenticatedUser();
 
   if (!user) return json({ success: false, message: "Unauthorized." }, 401);
-  if (user.role !== "ADMIN") {
-    return json({ success: false, message: "Admin access required." }, 403);
+  if (!["ADMIN", "SALESPERSON"].includes(user.role)) {
+    return json({ success: false, message: "Access denied." }, 403);
   }
 
   return null;
 }
 
 export async function GET() {
-  const denial = await authorizeAdmin();
+  const denial = await authorizeCacheUser();
   if (denial) return denial;
 
   const serviceTitanJobs = getServiceTitanApiCacheMetadata("jobs");
@@ -87,7 +87,7 @@ export async function GET() {
 }
 
 export async function POST(request) {
-  const denial = await authorizeAdmin();
+  const denial = await authorizeCacheUser();
   if (denial) return denial;
 
   let body;

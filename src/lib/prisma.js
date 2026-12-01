@@ -19,6 +19,7 @@ const MODEL_DELEGATES = new Set([
   "emailTemplate",
   "activity",
   "sale",
+  "estimateAssignment",
 ]);
 
 const READ_OPERATIONS = new Set([

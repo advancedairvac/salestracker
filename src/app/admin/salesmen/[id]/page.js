@@ -291,20 +291,28 @@ export default async function SalesmanDetailsPage({ params, searchParams }) {
 
       {/* SALESMAN HEADER & EDIT */}
 
-      <div className="flex w-full items-start gap-4">
-        {/* LEFT SIDE */}
+      <div className="w-full md:w-3/4">
+        <div className="flex w-full items-start justify-between gap-4">
+          <div className="min-w-0 flex-1">
+            <RevenueDateFilter
+              value={{
+                startDate,
+                endDate,
+              }}
+              preset={selectedPreset}
+              basePath={`/admin/salesmen/${salesman.id}`}
+            />
+          </div>
 
-        <div className="w-full space-y-4 md:w-3/4">
-          {/* DATE FILTER */}
+          <Link
+            href={editHref}
+            className="hidden h-10 items-center justify-center border border-neutral-300 bg-white px-4 text-sm font-semibold text-neutral-800 transition-colors hover:border-black hover:bg-neutral-50 md:inline-flex"
+          >
+            Edit
+          </Link>
+        </div>
 
-          <RevenueDateFilter
-            value={{
-              startDate,
-              endDate,
-            }}
-            preset={selectedPreset}
-            basePath={`/admin/salesmen/${salesman.id}`}
-          />
+        <div className="mt-4 space-y-4">
 
           {/* SALESMAN INFORMATION */}
 
@@ -332,17 +340,6 @@ export default async function SalesmanDetailsPage({ params, searchParams }) {
               </div>
             </div>
           </section>
-        </div>
-
-        {/* RIGHT SIDE - DESKTOP ONLY */}
-
-        <div className="hidden w-1/4 justify-end pt-1 md:flex">
-          <Link
-            href={editHref}
-            className="text-sm font-medium text-[#555] hover:text-black"
-          >
-            Edit
-          </Link>
         </div>
       </div>
 

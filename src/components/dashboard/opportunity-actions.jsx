@@ -674,7 +674,7 @@ export default function OpportunityActions({
             type="button"
             disabled={statusPending}
             onClick={handleOpenCloseForm}
-            className="mt-5 flex h-10 items-center justify-center rounded-md bg-black px-5 text-sm font-semibold text-white transition-colors hover:bg-neutral-800 disabled:cursor-not-allowed disabled:opacity-50"
+            className="mt-5 flex h-10 items-center justify-center border border-black bg-black px-5 text-sm font-semibold text-white transition-colors hover:bg-[#333] disabled:cursor-not-allowed disabled:opacity-50"
           >
             Close Opportunity
           </button>
@@ -685,14 +685,14 @@ export default function OpportunityActions({
         {canManage && showCloseForm && isOpen && (
           <form
             onSubmit={handleStatusSubmit}
-            className="mt-5 max-w-lg space-y-4 rounded-md border border-neutral-200 bg-neutral-50 p-4"
+            className="mt-5 w-full max-w-[520px] space-y-5 border border-[#d5d5d5] bg-white p-5 sm:p-6"
           >
             <div>
-              <h3 className="text-sm font-semibold text-neutral-900">
+              <h3 className="text-sm font-bold uppercase tracking-wide text-[#171717]">
                 Close Opportunity
               </h3>
 
-              <p className="mt-1 text-xs leading-5 text-neutral-500">
+              <p className="mt-1 text-xs leading-5 text-[#737373]">
                 Choose how you want to close this opportunity.
               </p>
             </div>
@@ -700,7 +700,7 @@ export default function OpportunityActions({
             {/* CLOSING TYPE */}
 
             <div className="space-y-3">
-              <p className="text-sm font-medium text-neutral-700">
+              <p className="text-xs font-semibold uppercase tracking-wide text-[#555]">
                 Select closing type
               </p>
 
@@ -725,10 +725,10 @@ export default function OpportunityActions({
                 ].map((option) => (
                   <label
                     key={option.value}
-                    className={`flex cursor-pointer gap-3 rounded-md border p-3 transition-colors ${
+                    className={`flex cursor-pointer gap-3 border px-4 py-3 transition-colors ${
                       closeType === option.value
-                        ? "border-black bg-white"
-                        : "border-neutral-200 bg-white hover:border-neutral-400"
+                        ? "border-black bg-[#f8f8f8]"
+                        : "border-[#d5d5d5] bg-white hover:border-[#777]"
                     }`}
                   >
                     <input
@@ -742,15 +742,15 @@ export default function OpportunityActions({
                         setReopenDate("");
                       }}
                       disabled={statusPending}
-                      className="mt-1 accent-black"
+                      className="mt-1 h-4 w-4 shrink-0 accent-black"
                     />
 
                     <span>
-                      <span className="block text-sm font-medium text-neutral-900">
+                      <span className="block text-sm font-semibold text-[#171717]">
                         {option.label}
                       </span>
 
-                      <span className="mt-0.5 block text-xs text-neutral-500">
+                      <span className="mt-0.5 block text-xs text-[#737373]">
                         {option.description}
                       </span>
                     </span>
@@ -816,11 +816,11 @@ export default function OpportunityActions({
 
             {/* ACTION BUTTONS */}
 
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-3 border-t border-[#e5e5e5] pt-4">
               <button
                 type="submit"
                 disabled={statusPending || !closeType}
-                className="flex h-10 min-w-28 items-center justify-center gap-2 rounded-md bg-black px-4 text-sm font-semibold text-white transition-colors hover:bg-neutral-800 disabled:cursor-not-allowed disabled:opacity-50"
+                className="flex h-10 min-w-28 items-center justify-center gap-2 border border-black bg-black px-4 text-xs font-semibold uppercase tracking-wide text-white transition-colors hover:bg-[#333] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {statusPending ? (
                   <>
@@ -836,7 +836,7 @@ export default function OpportunityActions({
                 type="button"
                 disabled={statusPending}
                 onClick={handleCancelCloseForm}
-                className="h-10 rounded-md border border-neutral-300 bg-white px-4 text-sm font-medium text-neutral-700 transition-colors hover:bg-neutral-100 disabled:opacity-50"
+                className="h-10 border border-[#d5d5d5] bg-white px-4 text-xs font-semibold uppercase tracking-wide text-[#171717] transition-colors hover:border-black disabled:opacity-50"
               >
                 Cancel
               </button>

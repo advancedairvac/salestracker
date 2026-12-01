@@ -16,7 +16,7 @@ function formatSource(source) {
     return "Self-generated";
   }
 
-  if (source === "COMPANY_GENERATED") {
+  if (source === "COMPANY" || source === "COMPANY_GENERATED") {
     return "Company";
   }
 
