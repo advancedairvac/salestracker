@@ -1,15 +1,42 @@
 import { notFound, redirect } from "next/navigation";
+import { Suspense } from "react";
 
-import { prisma } from "@/lib/prisma";
 import { getAuthenticatedUser } from "@/lib/auth";
+import { getOpportunityDetails } from "@/lib/opportunities/opportunity-details-query";
 
 import Breadcrumbs from "@/components/ui/breadcrumbs";
 import OpportunityDetails from "@/components/dashboard/opportunity-details";
 import PageTagline from "@/components/ui/page-tagline";
+import OpportunityDetailsSkeleton from "@/components/ui/skeleton/opportunity-details-skeleton";
 
 export const metadata = {
   title: "Opportunity Details | Sales Tracker",
 };
+
+async function SalespersonOpportunityDetailsSection({ userId, id }) {
+  const opportunity = await getOpportunityDetails({
+    id,
+    assignedToId: userId,
+  });
+
+  if (!opportunity) {
+    notFound();
+  }
+
+  const canManage = opportunity.assignedToId === userId;
+  const schedule = opportunity.followUpSchedule?.isActive
+    ? opportunity.followUpSchedule
+    : null;
+
+  return (
+    <OpportunityDetails
+      opportunity={JSON.parse(JSON.stringify(opportunity))}
+      schedule={schedule ? JSON.parse(JSON.stringify(schedule)) : null}
+      role="SALESPERSON"
+      canManage={canManage}
+    />
+  );
+}
 
 export default async function SalespersonOpportunityDetailsPage({ params }) {
   // ============================================
@@ -32,69 +59,6 @@ export default async function SalespersonOpportunityDetailsPage({ params }) {
 
   const { id } = await params;
 
-  // ============================================
-  // FETCH OPPORTUNITY
-  // Salespersons can only view opportunities assigned to themselves.
-  // ============================================
-
-  const opportunity = await prisma.opportunity.findFirst({
-    where: {
-      id,
-      assignedToId: user.id,
-    },
-    include: {
-      customer: true,
-
-      assignedTo: {
-        select: {
-          id: true,
-          name: true,
-          role: true,
-        },
-      },
-
-      createdBy: {
-        select: {
-          id: true,
-          name: true,
-          role: true,
-        },
-      },
-
-      followUps: {
-        orderBy: [
-          {
-            dueAt: "asc",
-          },
-          {
-            createdAt: "asc",
-          },
-        ],
-      },
-    },
-  });
-
-  if (!opportunity) {
-    notFound();
-  }
-
-  const canManage = opportunity.assignedToId === user.id;
-
-  // ============================================
-  // FETCH ACTIVE FOLLOW-UP SCHEDULE
-  // ============================================
-
-  const schedule = await prisma.followUpSchedule.findFirst({
-    where: {
-      opportunityId: opportunity.id,
-      isActive: true,
-    },
-    orderBy: {
-      createdAt: "desc",
-    },
-  });
-
-  // ============================================
   // RENDER
   // ============================================
 
@@ -114,12 +78,9 @@ export default async function SalespersonOpportunityDetailsPage({ params }) {
         currentPage="Opportunity Details"
       />
 
-      <OpportunityDetails
-        opportunity={JSON.parse(JSON.stringify(opportunity))}
-        schedule={schedule ? JSON.parse(JSON.stringify(schedule)) : null}
-        role="SALESPERSON"
-        canManage={canManage}
-      />
+      <Suspense fallback={<OpportunityDetailsSkeleton />}>
+        <SalespersonOpportunityDetailsSection userId={user.id} id={id} />
+      </Suspense>
 
       <PageTagline>
         At the working man’s house hunger looks in, but dares not enter.

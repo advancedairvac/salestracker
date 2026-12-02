@@ -44,15 +44,17 @@ const icons = {
   ),
 
   hamburger: (
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12.11 9.03">
-      <title>Asset 4</title>
-      <g id="Layer_2" data-name="Layer 2">
-        <g id="Sales_Tracker" data-name="Sales Tracker">
-          <rect y="8.11" width="12.11" height="0.92" />
-          <rect width="12.11" height="0.92" />
-          <rect y="4.06" width="12.11" height="0.92" />
-        </g>
-      </g>
+    <svg
+      width="24"
+      height="28"
+      viewBox="0 0 24 28"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <title>Menu</title>
+      <path d="M0 5H24V7H0V5Z" fill="black" />
+      <path d="M0 13H24V14V15H0C0 14.7071 0 14.2286 0 14C0 13.7714 0 13.2929 0 13Z" fill="black" />
+      <path d="M0 21H24V23H0V21Z" fill="black" />
     </svg>
   ),
 

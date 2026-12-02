@@ -4,6 +4,7 @@ import { useActionState, useEffect, useState } from "react";
 
 import Input from "@/components/ui/input";
 import DatePicker from "@/components/ui/date-picker";
+import Toggle from "@/components/ui/toggle";
 import CustomerSearch from "@/components/ui/customer-search";
 import { getCustomerDisplayName } from "@/lib/format/customer-name";
 import {
@@ -16,6 +17,16 @@ const initialState = {
   error: null,
   values: {},
 };
+
+const JOB_TYPE_OPTIONS = [
+  "EQUIPMENT ONLY",
+  "INSTALL",
+  "SERVICE",
+  "PREVENTATIVE MAINTENANCE",
+  "AUTOMOTIVE",
+  "HVACR",
+  "OTHER",
+];
 
 /* -------------------------------------------------------
    HELPERS
@@ -40,24 +51,49 @@ function formatDateInput(value) {
   return `${year}-${month}-${day}`;
 }
 
+function getEarliestManualFollowUpDate() {
+  const now = new Date();
+  const todayAt730 = new Date(now);
+  todayAt730.setHours(7, 30, 0, 0);
+
+  if (todayAt730 <= now) {
+    const tomorrow = new Date(now);
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    return formatDateInput(tomorrow);
+  }
+
+  return formatDateInput(now);
+}
+
 function prepareInitialValues(today, initialValues, user) {
+  const initialJobType = String(initialValues?.jobType || "").trim();
+  const isKnownJobType = JOB_TYPE_OPTIONS.includes(initialJobType);
+
   return {
     opportunityDate: formatDateInput(initialValues?.opportunityDate || today),
     pocName: "",
     customerId: "",
     stCustomerId: "",
     businessName: "",
-    jobType: "",
     email: "",
     textMessage: "",
+    note: "",
     phone: "",
     location: "",
     value: "",
-    followUpDate: "",
+    followUpMode: "STANDARD",
     assignedToId: user?.id || "",
     ...initialValues,
     opportunityDate: formatDateInput(initialValues?.opportunityDate || today),
+    jobType: isKnownJobType ? initialJobType : initialJobType ? "OTHER" : "",
+    customJobType:
+      initialValues?.customJobType ||
+      (initialJobType && !isKnownJobType && initialJobType !== "OTHER"
+        ? initialJobType
+        : ""),
     assignedToId: initialValues?.assignedToId || user?.id || "",
+    followUpMode: initialValues?.followUpMode || "STANDARD",
+    followUpDate: formatDateInput(initialValues?.followUpDate),
   };
 }
 
@@ -244,6 +280,14 @@ export default function NewEditOpportunity({
     }));
   }
 
+  function handleFollowUpModeChange() {
+    setValues((previous) => ({
+      ...previous,
+      followUpMode:
+        previous.followUpMode === "STANDARD" ? "MANUAL" : "STANDARD",
+    }));
+  }
+
   function handleSubmit(event) {
     if (cachedTitanCustomers.length === 0) return;
 
@@ -286,6 +330,7 @@ export default function NewEditOpportunity({
     date: "Please select a valid opportunity date.",
     followUpDate: "Please select a valid follow-up date.",
     followUpDatePast: "Follow-up date must be in the future.",
+    jobType: "Please enter the other job type.",
     assignment: "Please select a valid team member.",
     create: "Unable to create opportunity. Please try again.",
     update: "Unable to update opportunity. Please try again.",
@@ -373,6 +418,7 @@ export default function NewEditOpportunity({
           value={values.opportunityDate}
           onChange={handleChange}
           required
+          showRequiredIndicator={false}
         />
 
         {/* BUSINESS NAME / CUSTOMER SEARCH */}
@@ -401,16 +447,24 @@ export default function NewEditOpportunity({
           value={values.jobType}
           onChange={handleChange}
         >
-          <option value="EQUIPMENT ONLY">EQUIPMENT ONLY</option>
-          <option value="INSTALL">INSTALL</option>
-          <option value="SERVICE">SERVICE</option>
-          <option value="PREVENTATIVE MAINTENANCE">
-            PREVENTATIVE MAINTENANCE
-          </option>
-          <option value="AUTOMOTIVE">AUTOMOTIVE</option>
-          <option value="HVACR">HVACR</option>
-          <option value="OTHER">OTHER</option>
+          {JOB_TYPE_OPTIONS.map((jobType) => (
+            <option key={jobType} value={jobType}>
+              {jobType}
+            </option>
+          ))}
         </Input>
+
+        {values.jobType === "OTHER" && (
+          <Input
+            name="customJobType"
+            label="Other Job Type"
+            value={values.customJobType}
+            onChange={handleChange}
+            placeholder="Enter job type"
+            required
+            showRequiredIndicator={false}
+          />
+        )}
 
         {/* EMAIL */}
 
@@ -422,15 +476,22 @@ export default function NewEditOpportunity({
           onChange={handleChange}
         />
 
-        {/* TEXT MESSAGE */}
+        {/* TEXT MESSAGE NUMBER */}
+
+        <Input
+          name="textMessage"
+          label="Text Message Number"
+          value={values.textMessage}
+          onChange={handleChange}
+        />
 
         <Input
           as="textarea"
-          name="textMessage"
-          label="Text Message"
-          value={values.textMessage}
+          name="note"
+          label="Note"
+          value={values.note}
           onChange={handleChange}
-          rows={2}
+          rows={3}
         />
 
         {/* PHONE NUMBER */}
@@ -488,18 +549,6 @@ export default function NewEditOpportunity({
 
         <input type="hidden" name="value" value={values.value || ""} />
 
-        {/* FOLLOW-UP DATE */}
-
-        {!isEdit && (
-          <DatePicker
-            name="followUpDate"
-            label="Follow-Up Date"
-            value={values.followUpDate}
-            onChange={handleChange}
-            min={values.opportunityDate}
-          />
-        )}
-
         {/* ASSIGNED TO */}
 
         {isAdmin ? (
@@ -521,6 +570,52 @@ export default function NewEditOpportunity({
         ) : (
           <input type="hidden" name="assignedToId" value={user.id} />
         )}
+
+        {/* FOLLOW-UP MODE */}
+
+        <input
+          type="hidden"
+          name="followUpMode"
+          value={values.followUpMode || "STANDARD"}
+        />
+        <div className="flex flex-col items-start gap-2 py-1">
+          <Toggle
+            checked={values.followUpMode === "STANDARD"}
+            onChange={handleFollowUpModeChange}
+            disabled={pending}
+            label="Standard follow-up intervals"
+          />
+          <div className="min-w-0">
+            <p className="text-xs font-semibold uppercase tracking-wide text-[#333]">
+              {values.followUpMode === "STANDARD"
+                ? "Standard Follow-up Intervals"
+                : "Manual Follow-up"}
+            </p>
+            <p className="mt-1 text-xs leading-relaxed text-[#777]">
+              {values.followUpMode === "STANDARD"
+                ? "[24HRS / 36HRS / 1WK / 2WKS / 1MNTH]"
+                : "Choose a date for the manual follow-up."}
+            </p>
+          </div>
+          {values.followUpMode === "MANUAL" && (
+            <DatePicker
+              name="followUpDate"
+              label="Select Follow-up Date"
+              value={values.followUpDate || ""}
+              min={
+                [getEarliestManualFollowUpDate(), values.opportunityDate]
+                  .filter(Boolean)
+                  .sort()
+                  .at(-1)
+              }
+              onChange={handleChange}
+              required
+              showRequiredIndicator={false}
+              disabled={pending}
+              hint="Follow-up time: 7:30 AM (Automatically set)"
+            />
+          )}
+        </div>
 
         {/* SUBMIT BUTTON */}
 

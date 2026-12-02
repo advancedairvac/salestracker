@@ -15,12 +15,15 @@ export function getFormValues(formData) {
     pocName: getFormValue(formData, "pocName"),
     businessName: getFormValue(formData, "businessName"),
     jobType: getFormValue(formData, "jobType"),
+    customJobType: getFormValue(formData, "customJobType"),
     email: getFormValue(formData, "email"),
     textMessage: getFormValue(formData, "textMessage"),
+    note: getFormValue(formData, "note"),
     phone: getFormValue(formData, "phone"),
     location: getFormValue(formData, "location"),
     value: getFormValue(formData, "value"),
     assignedToId: getFormValue(formData, "assignedToId"),
+    followUpMode: getFormValue(formData, "followUpMode") || "STANDARD",
     followUpDate: getFormValue(formData, "followUpDate"),
   };
 }

@@ -1,5 +1,6 @@
 import Breadcrumbs from "@/components/ui/breadcrumbs";
 import PageTagline from "@/components/ui/page-tagline";
+import ScrollableTable from "@/components/ui/scrollable-table";
 
 const categories = [
   {
@@ -88,11 +89,13 @@ export default function CommissionRuleContent({ role = "ADMIN" }) {
             </div>
             <p className="text-xs font-semibold uppercase tracking-wide text-[#555]">Minimum agreement value: $5,000</p>
           </div>
-          <div className="mt-4 overflow-x-auto">
+          <div className="mt-4">
+            <ScrollableTable>
             <table className="w-full min-w-[420px] border-collapse text-left">
               <thead><tr className="bg-[#f5f5f5]"><th className="border-y border-[#e5e5e5] px-3 py-3 text-xs font-bold uppercase tracking-wide text-[#555]">Agreement value</th><th className="border-y border-[#e5e5e5] px-3 py-3 text-right text-xs font-bold uppercase tracking-wide text-[#555]">Payout</th></tr></thead>
               <tbody>{agreementTiers.map((tier) => <tr key={tier.range}><td className="border-b border-[#e5e5e5] px-3 py-3 text-sm text-neutral-950">{tier.range}</td><td className="border-b border-[#e5e5e5] px-3 py-3 text-right text-sm font-bold text-neutral-950">{tier.payout}</td></tr>)}</tbody>
             </table>
+            </ScrollableTable>
           </div>
         </section>
         <section className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">

@@ -4,6 +4,7 @@ const primaryNavigation = {
     { label: "DASHBOARD", href: "/admin", type: "primary" },
     { label: "REPORT", href: "/admin/reports", type: "primary" },
     { label: "MY PROFILE", href: "/admin/profile", type: "primary" },
+    { label: "MY OPPORTUNITIES", href: "/admin/opportunities", type: "primary" },
     { label: "NEW SALESMAN", href: "/admin/salesmen/new", type: "primary" },
     {
       label: "NEW OPPORTUNITY",
@@ -22,6 +23,11 @@ const primaryNavigation = {
     {
       label: "MY PROFILE",
       href: "/salesperson/profile",
+      type: "primary",
+    },
+    {
+      label: "MY OPPORTUNITIES",
+      href: "/salesperson/opportunities",
       type: "primary",
     },
     {

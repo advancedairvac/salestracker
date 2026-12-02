@@ -62,6 +62,15 @@ export default function AppSidebar({
       return pathname === href;
     }
 
+      // The opportunity list is a parent route of both the new-opportunity
+      // form and individual opportunity pages. Keep the list link inactive
+      // on the new form so only "New Opportunity" is highlighted.
+      if (href === "/admin/opportunities" || href === "/salesperson/opportunities") {
+        if (pathname === `${href}/new` || pathname.startsWith(`${href}/new/`)) {
+          return false;
+        }
+      }
+
     return pathname === href || pathname.startsWith(`${href}/`);
   };
 

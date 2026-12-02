@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import DateSelector from "@/components/ui/date-selector";
 import Input from "@/components/ui/input";
 import SvgIcon from "@/components/icons/svg-icons";
+import ScrollableTable from "@/components/ui/scrollable-table";
 
 import { generateReportAction } from "@/app/actions/report-actions";
 import { sendReportEmailAction } from "@/app/actions/report-email-actions";
@@ -524,7 +525,7 @@ function ReportTable({ section }) {
           No {section.title.toLowerCase()} found for this date range.
         </p>
       ) : (
-        <div className="w-full overflow-x-auto">
+        <ScrollableTable>
           <table className="w-full min-w-[650px] border-collapse text-left">
             <thead>
               <tr className="border-b border-[#e5e5e5] bg-[#f8f8f8]">
@@ -563,7 +564,7 @@ function ReportTable({ section }) {
               ))}
             </tbody>
           </table>
-        </div>
+        </ScrollableTable>
       )}
     </div>
   );

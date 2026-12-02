@@ -474,6 +474,41 @@ export async function getAllJobs({
 }
 
 // ============================================
+// SERVICE TITAN TAG TYPES
+// ============================================
+
+export async function getTagTypes({
+  page = 1,
+  pageSize = 100,
+  includeTotal = true,
+  ...filters
+} = {}) {
+  return serviceTitanRequest("/settings/v2/tenant/{tenant}/tag-types", {
+    page,
+    pageSize,
+    includeTotal,
+    ...filters,
+  });
+}
+
+export async function getAllTagTypes({
+  pageSize = 100,
+  maxPages = 100,
+  ...filters
+} = {}) {
+  return fetchAllPages(
+    (page, size) =>
+      getTagTypes({
+        ...filters,
+        page,
+        pageSize: size,
+        includeTotal: true,
+      }),
+    { pageSize, maxPages },
+  );
+}
+
+// ============================================
 // JOB TYPE
 // ============================================
 

@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 import TablePagination from "@/components/dashboard/table-pagination";
+import ScrollableTable from "@/components/ui/scrollable-table";
 import { formatCurrency } from "@/lib/format/currency";
 import { getCustomerDisplayName } from "@/lib/format/customer-name";
 
@@ -134,7 +135,17 @@ export default function EstimatesTable({
 
   return (
     <section className={`w-full ${className}`}>
-      <div className="w-full overflow-x-auto">
+      <ScrollableTable
+        footer={
+          <TablePagination
+            currentPage={activePage}
+            pageSize={activePageSize}
+            totalItems={activeTotalItems}
+            onPageChange={handlePageChange}
+            onPageSizeChange={handlePageSizeChange}
+          />
+        }
+      >
         <table className="w-full min-w-[650px] border-collapse text-left">
           <thead>
             <tr className="bg-[#d9d9d9]">
@@ -208,15 +219,7 @@ export default function EstimatesTable({
             )}
           </tbody>
         </table>
-      </div>
-
-      <TablePagination
-        currentPage={activePage}
-        pageSize={activePageSize}
-        totalItems={activeTotalItems}
-        onPageChange={handlePageChange}
-        onPageSizeChange={handlePageSizeChange}
-      />
+      </ScrollableTable>
     </section>
   );
 }

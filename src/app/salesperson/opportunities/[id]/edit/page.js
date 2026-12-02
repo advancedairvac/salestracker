@@ -66,6 +66,19 @@ export default async function EditOpportunityPage({ params }) {
     },
     include: {
       customer: true,
+      followUpSchedule: {
+        select: { mode: true },
+      },
+      followUps: {
+        where: {
+          scheduleType: "MANUAL",
+          status: "PENDING",
+          dueAt: { not: null },
+        },
+        orderBy: { createdAt: "desc" },
+        take: 1,
+        select: { dueAt: true },
+      },
     },
   });
 
@@ -105,6 +118,9 @@ export default async function EditOpportunityPage({ params }) {
     location: customer?.location || "",
 
     value: Number(opportunity.value || 0),
+    note: opportunity.notes || "",
+    followUpDate: formatDateForInput(opportunity.followUps[0]?.dueAt),
+    followUpMode: opportunity.followUpSchedule?.mode || "STANDARD",
 
     // Salesperson can only keep their own assignment.
     assignedToId: user.id,

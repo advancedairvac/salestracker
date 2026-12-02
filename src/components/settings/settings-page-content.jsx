@@ -5,7 +5,7 @@ import AdminSettingsCta from "@/components/settings/admin-settings-cta";
 const ADMIN_GROUPS = [
   {
     items: [
-      { title: "Opportunity", subtitle: "Create, assign, and track opportunities.", href: "/admin/opportunities" },
+      { title: "Opportunity Management", subtitle: "View and manage opportunities across the team.", href: "/admin/settings/opportunity-management" },
       { title: "Salesman", subtitle: "Manage team members and their access.", href: "/admin/salesmen" },
       { title: "Sales", subtitle: "Assign job sources and salespeople.", href: "/admin/settings/sales-configuration" },
       { title: "Estimate", subtitle: "Assign sources and salespeople to estimates.", href: "/admin/settings/estimate-configuration" },

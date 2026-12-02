@@ -43,6 +43,7 @@ export default function DatePicker({
   min,
   max,
   required = false,
+  showRequiredIndicator = true,
   disabled = false,
   error,
   hint,
@@ -112,6 +113,8 @@ export default function DatePicker({
           value={displayDate(selectedValue)}
           readOnly
           required={required}
+          showRequiredIndicator={showRequiredIndicator}
+          floatLabel
           disabled={disabled}
           error={error}
           hint={hint}

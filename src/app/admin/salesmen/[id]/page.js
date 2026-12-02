@@ -115,20 +115,6 @@ async function SalesmanFollowUpsSection({ salesmanId }) {
 }
 
 // ============================================
-// SECTION DIVIDER
-// ============================================
-
-function SectionDivider() {
-  return (
-    <div className="flex items-center gap-0 pt-2">
-      <div className="h-[4px] w-8 rounded-full bg-black" />
-
-      <div className="h-[3px] flex-1 rounded-full bg-[#eeeeee]" />
-    </div>
-  );
-}
-
-// ============================================
 // REVENUE TABLE FALLBACK
 // ============================================
 
@@ -373,15 +359,11 @@ export default async function SalesmanDetailsPage({ params, searchParams }) {
         </Suspense>
       </section>
 
-      <SectionDivider />
-
       {/* FOLLOW-UPS */}
 
       <Suspense key={followUpsKey} fallback={<FollowUpsFallback />}>
         <SalesmanFollowUpsSection salesmanId={salesman.id} />
       </Suspense>
-
-      <SectionDivider />
 
       {/* ESTIMATES */}
 
@@ -398,8 +380,6 @@ export default async function SalesmanDetailsPage({ params, searchParams }) {
           serverPaginated={false}
         />
       </section>
-
-      <SectionDivider />
 
       {/* PAGE TAGLINE */}
 

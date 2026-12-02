@@ -148,13 +148,22 @@ export async function createOpportunityService({ user, formData }) {
   const {
     opportunityDate: opportunityDateInput,
     pocName,
-    jobType,
+    jobType: selectedJobType,
+    customJobType,
     email,
     textMessage,
+    note,
     value: valueInput,
     assignedToId: requestedAssignedToId,
+    followUpMode: requestedFollowUpMode,
     followUpDate: followUpDateInput,
   } = values;
+
+  const jobType =
+    selectedJobType === "OTHER"
+      ? String(customJobType || "").trim()
+      : selectedJobType;
+  const followUpMode = requestedFollowUpMode === "MANUAL" ? "MANUAL" : "STANDARD";
 
   // ============================================
   // REQUIRED FIELD VALIDATION
@@ -162,6 +171,14 @@ export async function createOpportunityService({ user, formData }) {
 
   if (!opportunityDateInput || !valueInput) {
     return getErrorState("required", values);
+  }
+
+  if (selectedJobType === "OTHER" && !jobType) {
+    return getErrorState("jobType", values);
+  }
+
+  if (followUpMode === "MANUAL" && !followUpDateInput) {
+    return getErrorState("followUpDate", values);
   }
 
   // ============================================
@@ -236,7 +253,7 @@ export async function createOpportunityService({ user, formData }) {
 
   const hasManualFollowUp = Boolean(manualFollowUpDate);
 
-  const activeScheduleMode = hasManualFollowUp ? "MANUAL" : "STANDARD";
+  const activeScheduleMode = hasManualFollowUp ? "MANUAL" : followUpMode;
 
   let titanCustomer;
   try {
@@ -297,6 +314,7 @@ export async function createOpportunityService({ user, formData }) {
           opportunityDate,
           jobType: jobType || null,
           textMessage: textMessage || null,
+          notes: note || null,
           value: opportunityValue,
           source,
           status: "OPEN",
@@ -339,6 +357,8 @@ export async function createOpportunityService({ user, formData }) {
               isActive: true,
               notes: "Manually scheduled CALL follow-up.",
             }];
+      } else if (activeScheduleMode === "MANUAL") {
+        followUpRecords = [];
       } else {
         followUpRecords = getStandardFollowUps(opportunityDate).map((item) => ({
             opportunityId: opportunity.id,
@@ -359,7 +379,9 @@ export async function createOpportunityService({ user, formData }) {
       // SAVE FOLLOW-UPS FOR THE ACTIVE MODE
       // ----------------------------------------
 
-      await tx.followUp.createMany({ data: followUpRecords });
+      if (followUpRecords.length > 0) {
+        await tx.followUp.createMany({ data: followUpRecords });
+      }
     }, { maxWait: 10000, timeout: 30000 });
 
     return {
@@ -416,11 +438,20 @@ export async function updateOpportunityService({ user, formData }) {
   const {
     opportunityDate: opportunityDateInput,
     pocName,
-    jobType,
+    jobType: selectedJobType,
+    customJobType,
     email,
     textMessage,
+    note,
     value: valueInput,
+    followUpDate: followUpDateInput,
   } = values;
+
+  const jobType =
+    selectedJobType === "OTHER"
+      ? String(customJobType || "").trim()
+      : selectedJobType;
+  const followUpMode = values.followUpMode === "MANUAL" ? "MANUAL" : "STANDARD";
 
   // ============================================
   // REQUIRED FIELD VALIDATION
@@ -428,6 +459,14 @@ export async function updateOpportunityService({ user, formData }) {
 
   if (!opportunityDateInput || !valueInput) {
     return getErrorState("required", errorValues);
+  }
+
+  if (selectedJobType === "OTHER" && !jobType) {
+    return getErrorState("jobType", errorValues);
+  }
+
+  if (followUpMode === "MANUAL" && !followUpDateInput) {
+    return getErrorState("followUpDate", errorValues);
   }
 
   // ============================================
@@ -456,6 +495,22 @@ export async function updateOpportunityService({ user, formData }) {
 
   if (!opportunityDate) {
     return getErrorState("date", errorValues);
+  }
+
+  const manualFollowUpDate = followUpDateInput
+    ? parseManualFollowUpDate(followUpDateInput)
+    : null;
+
+  if (followUpDateInput && !manualFollowUpDate) {
+    return getErrorState("followUpDate", errorValues);
+  }
+
+  if (manualFollowUpDate && manualFollowUpDate <= new Date()) {
+    return getErrorState("followUpDatePast", errorValues);
+  }
+
+  if (manualFollowUpDate && manualFollowUpDate < opportunityDate) {
+    return getErrorState("followUpDate", errorValues);
   }
 
   // ============================================
@@ -613,6 +668,7 @@ export async function updateOpportunityService({ user, formData }) {
           opportunityDate,
           jobType: jobType || null,
           textMessage: textMessage || null,
+          notes: note || null,
           value: opportunityValue,
           assignedToId,
 
@@ -627,58 +683,142 @@ export async function updateOpportunityService({ user, formData }) {
       }
 
       // ----------------------------------------
-      // RECALCULATE PENDING STANDARD FOLLOW-UPS
+      // UPDATE FOLLOW-UP MODE AND ACTIVE ITEMS
       // ----------------------------------------
 
-      const updatedStandardFollowUps = getStandardFollowUps(opportunityDate);
-
-      for (const item of updatedStandardFollowUps) {
-        await tx.followUp.updateMany({
-          where: {
-            opportunityId,
-            sequence: item.sequence,
-            scheduleType: "STANDARD",
-            status: "PENDING",
-          },
-
-          data: {
-            eventType: item.eventType,
-            type: item.type,
-            dueAt: item.dueAt,
-            assignedToId,
-          },
-        });
-      }
-
-      // ----------------------------------------
-      // UPDATE PENDING MANUAL FOLLOW-UP ASSIGNMENT
-      // ----------------------------------------
-
-      await tx.followUp.updateMany({
-        where: {
+      const schedule = await tx.followUpSchedule.upsert({
+        where: { opportunityId },
+        create: {
           opportunityId,
-          scheduleType: "MANUAL",
-          status: "PENDING",
+          mode: followUpMode,
+          isActive: true,
+          presentationAt: opportunityDate,
+          startedAt: new Date(),
         },
-
-        data: {
-          assignedToId,
-        },
-      });
-
-      // ----------------------------------------
-      // UPDATE FOLLOW-UP SCHEDULE PRESENTATION DATE
-      // ----------------------------------------
-
-      await tx.followUpSchedule.updateMany({
-        where: {
-          opportunityId,
-        },
-
-        data: {
+        update: {
+          mode: followUpMode,
+          isActive: true,
           presentationAt: opportunityDate,
         },
       });
+
+      if (followUpMode === "STANDARD") {
+        const standardFollowUps = getStandardFollowUps(opportunityDate);
+
+        for (const item of standardFollowUps) {
+          const existing = await tx.followUp.findUnique({
+            where: {
+              scheduleId_sequence: {
+                scheduleId: schedule.id,
+                sequence: item.sequence,
+              },
+            },
+          });
+
+          if (existing?.status === "PENDING") {
+            await tx.followUp.update({
+              where: { id: existing.id },
+              data: {
+                eventType: item.eventType,
+                type: item.type,
+                dueAt: item.dueAt,
+                assignedToId,
+                scheduleType: "STANDARD",
+                isActive: true,
+              },
+            });
+          } else if (!existing) {
+            await tx.followUp.create({
+              data: {
+                opportunityId,
+                scheduleId: schedule.id,
+                assignedToId,
+                eventType: item.eventType,
+                type: item.type,
+                sequence: item.sequence,
+                dueAt: item.dueAt,
+                status: "PENDING",
+                scheduleType: "STANDARD",
+                isActive: true,
+                notes: "Automatically scheduled standard follow-up.",
+              },
+            });
+          }
+        }
+
+        await tx.followUp.updateMany({
+          where: {
+            opportunityId,
+            scheduleId: schedule.id,
+            scheduleType: "MANUAL",
+            status: "PENDING",
+          },
+          data: { isActive: false },
+        });
+      } else {
+        await tx.followUp.updateMany({
+          where: {
+            opportunityId,
+            scheduleId: schedule.id,
+            scheduleType: "STANDARD",
+            status: "PENDING",
+          },
+          data: { isActive: false },
+        });
+
+        await tx.followUp.updateMany({
+          where: {
+            opportunityId,
+            scheduleId: schedule.id,
+            scheduleType: "MANUAL",
+            status: "PENDING",
+          },
+          data: { assignedToId, isActive: true },
+        });
+
+        const manualFollowUp = getManualFollowUp(manualFollowUpDate);
+        const existingManual = await tx.followUp.findUnique({
+          where: {
+            scheduleId_sequence: {
+              scheduleId: schedule.id,
+              sequence: manualFollowUp.sequence,
+            },
+          },
+        });
+
+        if (existingManual && existingManual.status !== "PENDING") {
+          throw new Error("MANUAL_FOLLOWUP_ALREADY_COMPLETED");
+        }
+
+        if (existingManual) {
+          await tx.followUp.update({
+            where: { id: existingManual.id },
+            data: {
+              eventType: manualFollowUp.eventType,
+              type: manualFollowUp.type,
+              dueAt: manualFollowUpDate,
+              assignedToId,
+              isActive: true,
+            },
+          });
+        } else {
+          await tx.followUp.create({
+            data: {
+              opportunityId,
+              scheduleId: schedule.id,
+              assignedToId,
+              eventType: manualFollowUp.eventType,
+              type: manualFollowUp.type,
+              sequence: manualFollowUp.sequence,
+              dueAt: manualFollowUpDate,
+              status: "PENDING",
+              scheduleType: "MANUAL",
+              isActive: true,
+              notes: "Manual CALL follow-up scheduled.",
+            },
+          });
+        }
+      }
     });
 
     return {
@@ -700,6 +840,10 @@ export async function updateOpportunityService({ user, formData }) {
     }
 
     if (error.message === "OPPORTUNITY_ALREADY_UPDATED") {
+      return getErrorState("update", errorValues);
+    }
+
+    if (error.message === "MANUAL_FOLLOWUP_ALREADY_COMPLETED") {
       return getErrorState("update", errorValues);
     }
 

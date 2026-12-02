@@ -7,6 +7,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 
 import TablePagination from "@/components/dashboard/table-pagination";
+import ScrollableTable from "@/components/ui/scrollable-table";
 import { formatCurrency } from "@/lib/format/currency";
 
 // ============================================
@@ -132,7 +133,17 @@ export default function FollowUpsTable({
 
   return (
     <section className={`w-full ${className}`}>
-      <div className="w-full overflow-x-auto">
+      <ScrollableTable
+        footer={
+          <TablePagination
+            currentPage={currentPage}
+            pageSize={pageSize}
+            totalItems={totalItems}
+            onPageChange={setCurrentPage}
+            onPageSizeChange={handlePageSizeChange}
+          />
+        }
+      >
         <table className="w-full min-w-[650px] border-collapse text-left">
           <thead>
             <tr className="bg-[#d9d9d9]">
@@ -277,17 +288,7 @@ export default function FollowUpsTable({
             )}
           </tbody>
         </table>
-      </div>
-
-      {/* PAGINATION */}
-
-      <TablePagination
-        currentPage={currentPage}
-        pageSize={pageSize}
-        totalItems={totalItems}
-        onPageChange={setCurrentPage}
-        onPageSizeChange={handlePageSizeChange}
-      />
+      </ScrollableTable>
     </section>
   );
 }

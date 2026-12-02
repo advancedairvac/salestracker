@@ -53,7 +53,7 @@ async function PipelineEstimatesSection({ requestedPage, requestedPageSize }) {
     });
 
   return (
-    <section className="w-full">
+    <section className="mt-8 w-full">
       <h2 className="mb-5 px-1 text-sm font-bold uppercase text-black sm:text-base">
         Estimates
       </h2>
@@ -66,20 +66,6 @@ async function PipelineEstimatesSection({ requestedPage, requestedPageSize }) {
         serverPaginated={isServerPaginated}
       />
     </section>
-  );
-}
-
-// ============================================
-// SECTION DIVIDER
-// ============================================
-
-function SectionDivider() {
-  return (
-    <div className="my-8 flex w-full items-center">
-      <div className="h-[4px] w-8 shrink-0 rounded-full bg-black" />
-
-      <div className="h-[4px] flex-1 rounded-full bg-[#eeeeee]" />
-    </div>
   );
 }
 
@@ -160,14 +146,12 @@ export default async function PipelinePage({ searchParams }) {
         <PipelineFollowUpsSection selectedFilter={selectedFilter} />
       </Suspense>
 
-      <SectionDivider />
-
       {/* ESTIMATES */}
 
       <Suspense
         key={estimatesKey}
         fallback={
-          <section className="w-full">
+          <section className="mt-8 w-full">
             <h2 className="mb-5 px-1 text-sm font-bold uppercase text-black sm:text-base">
               Estimates
             </h2>
@@ -181,8 +165,6 @@ export default async function PipelinePage({ searchParams }) {
           requestedPageSize={requestedPageSize}
         />
       </Suspense>
-
-      <SectionDivider />
 
       <PageTagline>Drive thy business, or it will drive thee.</PageTagline>
     </div>

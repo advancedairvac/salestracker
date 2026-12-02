@@ -5,6 +5,7 @@ import { useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import Input from "@/components/ui/input";
 import DatePicker from "@/components/ui/date-picker";
+import Toggle from "@/components/ui/toggle";
 
 // ============================================
 // HELPERS
@@ -92,32 +93,6 @@ function Spinner() {
       aria-hidden="true"
       className="inline-block h-4 w-4 animate-spin rounded-full border-2 border-current border-r-transparent"
     />
-  );
-}
-
-// ============================================
-// TOGGLE
-// ============================================
-
-function Toggle({ checked, onChange, disabled }) {
-  return (
-    <button
-      type="button"
-      role="switch"
-      aria-checked={checked}
-      aria-label="Follow-up mode"
-      disabled={disabled}
-      onClick={onChange}
-      className={`relative h-6 w-11 shrink-0 rounded-full transition-colors duration-200 ${
-        checked ? "bg-[#8dc63f]" : "bg-[#d4d4d4]"
-      } disabled:cursor-not-allowed disabled:opacity-60`}
-    >
-      <span
-        className={`absolute top-[3px] h-[18px] w-[18px] rounded-full bg-white shadow-sm transition-all duration-200 ${
-          checked ? "left-[24px]" : "left-[3px]"
-        }`}
-      />
-    </button>
   );
 }
 
@@ -506,35 +481,37 @@ export default function OpportunityActions({
 
       {isOpen && canManage ? (
         <section>
-          <div className="flex min-h-6 flex-wrap items-center gap-3">
+          <div className="flex flex-col items-start gap-2">
             <Toggle
               checked={isStandard}
               disabled={pending || statusPending}
               onChange={handleToggle}
             />
 
-            <span className="text-sm font-medium leading-5 text-neutral-800">
-              {isStandard
-                ? "Standard Follow-up intervals"
-                : "Manual Follow-up date input"}
-            </span>
-
-            {pending && (
-              <span className="ml-1 flex items-center gap-2 text-xs text-neutral-500">
-                <Spinner />
-                Saving...
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+              <span className="text-sm font-medium leading-5 text-neutral-800">
+                {isStandard
+                  ? "Standard Follow-up intervals"
+                  : "Manual Follow-up date input"}
               </span>
-            )}
+
+              {pending && (
+                <span className="flex items-center gap-2 text-xs text-neutral-500">
+                  <Spinner />
+                  Saving...
+                </span>
+              )}
+            </div>
           </div>
 
           {isStandard && (
-            <p className="mt-2 ml-14 text-xs font-medium uppercase tracking-wide text-neutral-500">
+            <p className="mt-2 text-xs font-medium uppercase tracking-wide text-neutral-500">
               [24HRS / 36HRS / 1WK / 2WKS / 1MNTH]
             </p>
           )}
 
           {isManual && savedManualDateTime && !showEditor && (
-            <div className="mt-4 ml-14 max-w-sm">
+            <div className="mt-4 max-w-sm">
               <div className="space-y-1 text-sm leading-5 text-neutral-700">
                 <p>{formatDate(savedManualDateTime)}</p>
                 <p>{formatTime(savedManualDateTime)}</p>
@@ -560,7 +537,7 @@ export default function OpportunityActions({
           {/* MANUAL FOLLOW-UP DATE */}
 
           {isManual && showEditor && (
-            <div className="mt-4 ml-14 w-full max-w-sm space-y-4">
+            <div className="mt-4 w-full max-w-sm space-y-4">
               <DatePicker
                 id="manualFollowUpDate"
                 name="manualFollowUpDate"

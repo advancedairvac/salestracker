@@ -162,6 +162,15 @@ export default function OpportunityDetails({
         </p>
       )}
 
+      {opportunity.notes && (
+        <div className="mt-3 max-w-2xl space-y-1 text-sm leading-6 text-neutral-700">
+          <p className="text-xs font-semibold uppercase tracking-wide text-neutral-500">
+            Note
+          </p>
+          <p className="whitespace-pre-wrap">{opportunity.notes}</p>
+        </div>
+      )}
+
       {/* OPPORTUNITY ACTIONS */}
       <OpportunityActions
         opportunity={opportunity}

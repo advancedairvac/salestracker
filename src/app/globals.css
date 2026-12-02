@@ -38,6 +38,46 @@ body {
   color: #ffffff;
 }
 
+.table-scroll-viewport {
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.table-scroll-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.table-overflow-indicator {
+  position: relative;
+  height: 4px;
+  margin-top: 4px;
+  background: #eeeeee;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+}
+
+.table-overflow-thumb {
+  position: absolute;
+  top: 0;
+  height: 4px;
+  background: #111111;
+  border-radius: 999px;
+  cursor: grab;
+}
+
+.table-overflow-indicator:active .table-overflow-thumb {
+  cursor: grabbing;
+}
+
+.table-overflow-divider {
+  height: 4px;
+  width: 100%;
+  margin-top: 4px;
+  background: #eeeeee;
+}
+
 /* Prevent browser autofill from changing input colors */
 input:-webkit-autofill,
 input:-webkit-autofill:hover,

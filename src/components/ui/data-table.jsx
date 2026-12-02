@@ -1,6 +1,8 @@
 
 "use client";
 
+import ScrollableTable from "@/components/ui/scrollable-table";
+
 export default function DataTable({
   columns = [],
   data = [],
@@ -14,7 +16,7 @@ export default function DataTable({
     <div
       className={`w-full overflow-hidden border border-[#d9d9d9] bg-white ${className}`}
     >
-      <div className="w-full overflow-x-auto">
+      <ScrollableTable>
         <table className="w-full min-w-[600px] border-collapse text-left">
           <thead>
             <tr className="border-b border-[#d9d9d9] bg-[#f7f7f7]">
@@ -85,7 +87,7 @@ export default function DataTable({
             )}
           </tbody>
         </table>
-      </div>
+      </ScrollableTable>
     </div>
   );
 }
