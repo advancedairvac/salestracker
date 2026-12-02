@@ -16,9 +16,9 @@ export const metadata = {
   },
   description: "Sales Tracker | Advanced Air & Vacuum",
   icons: {
-    icon: "/Favicon.jpg?v=20261203",
-    shortcut: "/Favicon.jpg?v=20261203",
-    apple: "/Favicon.jpg?v=20261203",
+    icon: "/favicon.ico?v=20261203",
+    shortcut: "/favicon.ico?v=20261203",
+    apple: "/favicon.ico?v=20261203",
   },
 };
 

@@ -3,6 +3,8 @@
 import { useState } from "react";
 
 import OpportunityCard from "@/components/dashboard/opportunity-card";
+import Input from "@/components/ui/input";
+import SvgIcon from "@/components/icons/svg-icons";
 
 const CURRENT_STATUSES = new Set(["OPEN"]);
 const PAST_STATUSES = new Set(["WON", "LOST", "SCHEDULED_TO_REOPEN"]);
@@ -46,31 +48,26 @@ export default function MyOpportunitiesList({ opportunities, role }) {
       <label htmlFor="my-opportunities-filter" className="sr-only">
         Opportunity period
       </label>
-      <div className="relative w-full md:max-w-[420px]">
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-[#555]"
+      <div className="relative w-full max-w-[700px]">
+        <SvgIcon
+          name="calendar"
+          className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-[#565656]"
           aria-hidden="true"
-        >
-          <path d="M7 3v3m10-3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13H4V6a1 1 0 0 1 1-1Z" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
-          <path d="M15.5 15.5h2m-1-1v2" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" />
-        </svg>
-        <select
+        />
+        <Input
+          as="select"
+          variant="plain"
           id="my-opportunities-filter"
+          name="opportunityPeriod"
           value={period}
           onChange={(event) => setPeriod(event.target.value)}
-          className="h-12 w-full appearance-none border border-[#d5d5d5] bg-white py-2 pl-11 pr-10 text-sm text-[#222] outline-none focus:border-[#777]"
-          style={{
-            backgroundImage:
-              "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='m1 1 5 5 5-5' stroke='%23555' stroke-width='1.2'/%3E%3C/svg%3E\")",
-            backgroundRepeat: "no-repeat",
-            backgroundPosition: "right 16px center",
-          }}
+          hideEmptyOption
+          wrapperClassName="!w-full"
+          className="!h-[48px] !min-h-[48px] !py-0 !pl-11 !pr-10 !text-xs !text-[#555] focus:!border-[#777]"
         >
           <option value="CURRENT">Current</option>
           <option value="PAST">Past</option>
-        </select>
+        </Input>
       </div>
 
       <Cards items={visibleOpportunities} role={role} />
