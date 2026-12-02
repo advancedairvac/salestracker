@@ -375,6 +375,16 @@ export async function getEstimates({
   });
 }
 
+export async function getEstimateById(id) {
+  if (id === undefined || id === null || id === "") {
+    throw new Error("An estimate ID is required.");
+  }
+
+  return serviceTitanRequest(
+    `/sales/v2/tenant/{tenant}/estimates/${encodeURIComponent(String(id))}`,
+  );
+}
+
 export async function getAllEstimates({
   pageSize = 50,
   maxPages = 10,
@@ -408,6 +418,16 @@ export async function getJobs({
     includeTotal,
     ...filters,
   });
+}
+
+export async function getJobById(id) {
+  if (id === undefined || id === null || id === "") {
+    throw new Error("A job ID is required.");
+  }
+
+  return serviceTitanRequest(
+    `/jpm/v2/tenant/{tenant}/jobs/${encodeURIComponent(String(id))}`,
+  );
 }
 
 // ============================================
