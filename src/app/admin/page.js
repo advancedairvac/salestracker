@@ -97,16 +97,6 @@ async function AdminTeamSection({
 
   return (
     <section className="mt-12 space-y-3">
-      <div className="flex items-center justify-between gap-3">
-        <h2 className="text-sm font-bold uppercase tracking-wide text-[#555]">
-          Sales Team Performance
-        </h2>
-
-        <span className="shrink-0 text-xs text-[#777]">
-          {teamData.length} Team Members
-        </span>
-      </div>
-
       {teamData.length > 0 ? (
         <div className="grid grid-cols-1 gap-3 lg:grid-cols-2 2xl:grid-cols-3">
           {sortedTeamData.map((member) => (

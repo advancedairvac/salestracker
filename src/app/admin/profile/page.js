@@ -87,7 +87,7 @@ export default async function ProfilePage() {
       <ProfileForm user={user} />
 
       <PageTagline>
-        Men produce, boys consume.
+        There's many witty men whose brains can't fill their bellies.
       </PageTagline>
     </div>
   );
