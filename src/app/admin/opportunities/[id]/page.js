@@ -2,6 +2,7 @@ import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
 
 import { getAuthenticatedUser } from "@/lib/auth";
+import { prisma } from "@/lib/prisma";
 import { getOpportunityDetails } from "@/lib/opportunities/opportunity-details-query";
 
 import Breadcrumbs from "@/components/ui/breadcrumbs";
@@ -44,12 +45,36 @@ export default async function OpportunityDetailsPage({ params }) {
   }
 
   const { id } = await params;
+  const opportunityOwner = await prisma.opportunity.findUnique({
+    where: { id },
+    select: {
+      assignedToId: true,
+      assignedTo: { select: { name: true } },
+    },
+  });
+
+  if (!opportunityOwner) {
+    notFound();
+  }
+
+  const isOwnOpportunity = opportunityOwner.assignedToId === user.id;
+  const opportunityListLabel = isOwnOpportunity
+    ? "My Opportunity"
+    : `${opportunityOwner.assignedTo?.name || "Unassigned"} Opportunity`;
 
   return (
     <div className="space-y-4 sm:space-y-5">
       {/* Breadcrumb */}
       <Breadcrumbs
-        items={[{ label: "Sales Tracker", href: "/admin" }]}
+        items={[
+          { label: "Sales Tracker", href: "/admin" },
+          {
+            label: opportunityListLabel,
+            href: isOwnOpportunity
+              ? "/admin/opportunities"
+              : "/admin/settings/opportunity-management",
+          },
+        ]}
         currentPage="Opportunity Details"
       />
 

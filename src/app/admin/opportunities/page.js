@@ -33,7 +33,11 @@ export default async function OpportunitiesPage() {
       </Suspense>
 
       <PageTagline>
-        Iron sharpens iron, as one man sharpens another.
+        There’s many witty men
+        <br />
+        whose brains can’t fill
+        <br />
+        their bellies.
       </PageTagline>
     </div>
   );

@@ -114,6 +114,33 @@ function formatDollarValue(value) {
     : formattedInteger;
 }
 
+function formatUsPhoneNumber(value) {
+  const rawValue = String(value || "");
+  let digits = rawValue.replace(/\D/g, "");
+
+  if (digits.length === 11 && digits.startsWith("1")) {
+    digits = digits.slice(1);
+  }
+
+  if (digits.length > 10) {
+    return rawValue;
+  }
+
+  if (digits.length <= 3) {
+    return digits ? `(${digits}` : "";
+  }
+
+  const areaCode = digits.slice(0, 3);
+  const exchange = digits.slice(3, 6);
+  const lineNumber = digits.slice(6);
+
+  if (digits.length <= 6) {
+    return `(${areaCode}) ${exchange}`;
+  }
+
+  return `(${areaCode}) ${exchange}-${lineNumber}`;
+}
+
 /* -------------------------------------------------------
    NEW / EDIT OPPORTUNITY FORM
 ------------------------------------------------------- */
@@ -501,7 +528,7 @@ export default function NewEditOpportunity({
           label="Phone Number (If Different)"
           type="tel"
           inputMode="tel"
-          value={values.phone}
+          value={formatUsPhoneNumber(values.phone)}
           onChange={(event) => {
             const value = event.target.value;
 

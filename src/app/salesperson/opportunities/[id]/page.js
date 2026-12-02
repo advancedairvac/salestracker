@@ -71,7 +71,7 @@ export default async function SalespersonOpportunityDetailsPage({ params }) {
             href: "/salesperson",
           },
           {
-            label: "Opportunities",
+            label: "My Opportunity",
             href: "/salesperson/opportunities",
           },
         ]}
