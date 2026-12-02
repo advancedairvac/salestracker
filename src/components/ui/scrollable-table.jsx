@@ -141,7 +141,6 @@ export default function ScrollableTable({ children, className = "", footer = nul
       >
         {children}
       </div>
-      {footer}
       {hasOverflow ? (
         <div
           ref={trackRef}
@@ -164,9 +163,11 @@ export default function ScrollableTable({ children, className = "", footer = nul
             style={{ left: `${thumbLeft}px`, width: `${thumbWidth}px` }}
           />
         </div>
-      ) : (
+      ) : null}
+      {footer}
+      {!hasOverflow ? (
         <div aria-hidden="true" className="table-overflow-divider" />
-      )}
+      ) : null}
     </>
   );
 }
