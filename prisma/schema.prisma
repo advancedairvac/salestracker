@@ -195,6 +195,7 @@ model Opportunity {
   opportunityDate DateTime
   jobType         String?
   textMessage     String?
+  noteToSelf      String?  @db.Text
   value           Decimal? @db.Decimal(12, 2)
 
   // Source and status

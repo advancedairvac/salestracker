@@ -33,9 +33,14 @@ function getValidatedSalesmanValues(values) {
   const name = values?.name?.trim();
   const email = values?.email?.trim().toLowerCase();
   const title = values?.title?.trim() || null;
+  const role = String(values?.role || "SALESPERSON").toUpperCase();
 
   if (!name || !email) {
     return { error: "required" };
+  }
+
+  if (!["ADMIN", "SALESPERSON"].includes(role)) {
+    return { error: "role" };
   }
 
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
@@ -58,6 +63,7 @@ function getValidatedSalesmanValues(values) {
     name,
     email,
     title,
+    role,
     monthlyGoal,
     quarterlyGoal,
     annualGoal,
@@ -145,7 +151,7 @@ export async function createSalesman(values) {
     return { error: validated.error };
   }
 
-  const { name, email, title, monthlyGoal, quarterlyGoal, annualGoal } =
+  const { name, email, title, role, monthlyGoal, quarterlyGoal, annualGoal } =
     validated;
 
   try {
@@ -168,7 +174,7 @@ export async function createSalesman(values) {
         monthlyGoal,
         quarterlyGoal,
         annualGoal,
-        role: "SALESPERSON",
+        role,
         status: "INVITED",
       },
       select: {
@@ -195,7 +201,7 @@ export async function createSalesman(values) {
 
     return {
       success: true,
-      message: "Salesman created and invitation email sent successfully.",
+      message: "User created and invitation email sent successfully.",
     };
   } catch (error) {
     console.error("Create salesman failed:", error);
@@ -226,7 +232,7 @@ export async function resendSalesmanInvitation(salesmanId) {
     const salesman = await prisma.user.findFirst({
       where: {
         id: salesmanId,
-        role: "SALESPERSON",
+        role: { in: ["ADMIN", "SALESPERSON"] },
         status: "INVITED",
       },
       select: {
@@ -290,23 +296,12 @@ export async function updateSalesman(values) {
     return { error: validated.error };
   }
 
-  const { name, email, title, monthlyGoal, quarterlyGoal, annualGoal } =
+  const { name, email, title, role, monthlyGoal, quarterlyGoal, annualGoal } =
     validated;
 
   try {
-    // Admin can edit their own profile or a salesperson.
-    // An admin cannot edit another admin's profile.
     const existingSalesman = await prisma.user.findFirst({
-      where: {
-        id: salesmanId,
-        OR: [
-          { role: "SALESPERSON" },
-          {
-            role: "ADMIN",
-            id: admin.id,
-          },
-        ],
-      },
+      where: { id: salesmanId },
       select: {
         id: true,
         name: true,
@@ -320,6 +315,20 @@ export async function updateSalesman(values) {
 
     if (!existingSalesman) {
       return { error: "not-found" };
+    }
+
+    if (
+      existingSalesman.role === "ADMIN" &&
+      existingSalesman.status === "ACTIVE" &&
+      role !== "ADMIN"
+    ) {
+      const activeAdminCount = await prisma.user.count({
+        where: { role: "ADMIN", status: "ACTIVE" },
+      });
+
+      if (activeAdminCount <= 1) {
+        return { error: "last-admin" };
+      }
     }
 
     const existingUser = await prisma.user.findFirst({
@@ -339,7 +348,6 @@ export async function updateSalesman(values) {
     }
 
     const isPendingInvitation =
-      existingSalesman.role === "SALESPERSON" &&
       existingSalesman.status === "INVITED" &&
       (!existingSalesman.username || !existingSalesman.passwordHash);
 
@@ -353,6 +361,7 @@ export async function updateSalesman(values) {
         name,
         email,
         title,
+        role,
         monthlyGoal,
         quarterlyGoal,
         annualGoal,
@@ -393,7 +402,10 @@ export async function updateSalesman(values) {
 
     return {
       success: true,
-      redirectTo: `/admin/salesmen/${salesmanId}`,
+      redirectTo:
+        role === "SALESPERSON" && salesmanId === admin.id
+          ? "/salesperson"
+          : `/admin/salesmen/${salesmanId}`,
       message: "Profile updated successfully.",
     };
   } catch (error) {

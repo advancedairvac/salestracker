@@ -19,6 +19,7 @@ export function getFormValues(formData) {
     email: getFormValue(formData, "email"),
     textMessage: getFormValue(formData, "textMessage"),
     note: getFormValue(formData, "note"),
+    noteToSelf: getFormValue(formData, "noteToSelf"),
     phone: getFormValue(formData, "phone"),
     location: getFormValue(formData, "location"),
     value: getFormValue(formData, "value"),

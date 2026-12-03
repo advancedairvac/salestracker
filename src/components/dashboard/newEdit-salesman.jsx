@@ -8,6 +8,7 @@ import Input from "@/components/ui/input";
 const EMPTY_VALUES = {
   name: "",
   title: "",
+  role: "SALESPERSON",
   email: "",
   monthlyGoal: "",
   quarterlyGoal: "",
@@ -49,9 +50,11 @@ const ERROR_MESSAGES = {
   permission: "You do not have permission to perform this action.",
   required: "Please complete all required fields.",
   email: "Please enter a valid email address.",
+  role: "Please select a valid account role.",
+  "last-admin": "At least one active admin account must remain.",
   goal: "Please enter valid sales goals.",
   "duplicate-email": "A user with this email address already exists.",
-  create: "Unable to create the salesman. Please try again.",
+  create: "Unable to create the account. Please try again.",
   update: "Unable to update the profile. Please try again.",
   "invitation-email":
     "The profile was saved, but the invitation email could not be sent. Please try again.",
@@ -351,6 +354,20 @@ export default function NewEditSalesman({
           value={values.title}
           onChange={handleChange}
         />
+
+        {/* ROLE */}
+
+        <Input
+          as="select"
+          name="role"
+          label="Role"
+          value={values.role}
+          onChange={handleChange}
+          required
+        >
+          <option value="SALESPERSON">Salesperson</option>
+          <option value="ADMIN">Admin</option>
+        </Input>
 
         {/* EMAIL */}
 

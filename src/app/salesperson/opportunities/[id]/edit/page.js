@@ -119,6 +119,7 @@ export default async function EditOpportunityPage({ params }) {
 
     value: Number(opportunity.value || 0),
     note: opportunity.notes || "",
+    noteToSelf: opportunity.noteToSelf || "",
     followUpDate: formatDateForInput(opportunity.followUps[0]?.dueAt),
     followUpMode: opportunity.followUpSchedule?.mode || "STANDARD",
 

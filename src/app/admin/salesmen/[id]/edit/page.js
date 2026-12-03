@@ -35,19 +35,8 @@ export default async function EditSalesmanPage({ params }) {
     notFound();
   }
 
-  // Admin can edit their own profile or any salesperson.
-  // Another admin's profile is not editable here.
   const salesman = await prisma.user.findFirst({
-    where: {
-      id: salesmanId,
-      OR: [
-        { role: "SALESPERSON" },
-        {
-          role: "ADMIN",
-          id: user.id,
-        },
-      ],
-    },
+    where: { id: salesmanId },
     select: {
       id: true,
       name: true,
@@ -72,7 +61,6 @@ export default async function EditSalesmanPage({ params }) {
   const isRegistered = Boolean(salesman.username && salesman.passwordHash);
 
   const isPendingRegistration =
-    isSalesperson &&
     salesman.status === "INVITED" &&
     (!salesman.username || !salesman.passwordHash);
 
@@ -87,6 +75,7 @@ export default async function EditSalesmanPage({ params }) {
   const initialValues = {
     name: salesman.name || "",
     title: salesman.title || "",
+    role: salesman.role,
     email: salesman.email || "",
     monthlyGoal: salesman.monthlyGoal?.toString() ?? "",
     quarterlyGoal: salesman.quarterlyGoal?.toString() ?? "",

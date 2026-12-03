@@ -78,6 +78,7 @@ function prepareInitialValues(today, initialValues, user) {
     email: "",
     textMessage: "",
     note: "",
+    noteToSelf: "",
     phone: "",
     location: "",
     value: "",
@@ -517,6 +518,15 @@ export default function NewEditOpportunity({
           name="note"
           label="Note"
           value={values.note}
+          onChange={handleChange}
+          rows={3}
+        />
+
+        <Input
+          as="textarea"
+          name="noteToSelf"
+          label="Note to Self"
+          value={values.noteToSelf}
           onChange={handleChange}
           rows={3}
         />

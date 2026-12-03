@@ -153,6 +153,7 @@ export async function createOpportunityService({ user, formData }) {
     email,
     textMessage,
     note,
+    noteToSelf,
     value: valueInput,
     assignedToId: requestedAssignedToId,
     followUpMode: requestedFollowUpMode,
@@ -315,6 +316,7 @@ export async function createOpportunityService({ user, formData }) {
           jobType: jobType || null,
           textMessage: textMessage || null,
           notes: note || null,
+          noteToSelf: noteToSelf || null,
           value: opportunityValue,
           source,
           status: "OPEN",
@@ -443,6 +445,7 @@ export async function updateOpportunityService({ user, formData }) {
     email,
     textMessage,
     note,
+    noteToSelf,
     value: valueInput,
     followUpDate: followUpDateInput,
   } = values;
@@ -669,6 +672,7 @@ export async function updateOpportunityService({ user, formData }) {
           jobType: jobType || null,
           textMessage: textMessage || null,
           notes: note || null,
+          noteToSelf: noteToSelf || null,
           value: opportunityValue,
           assignedToId,
 

@@ -90,7 +90,6 @@ export function renderFollowUpEmail({
     : customerName;
 
   const jobType = opportunity.jobType || "";
-  const address = customer.location || "";
   const phone = customer.phone || "";
   const email = customer.email || "";
   const value = formatCurrency(opportunity.value, {
@@ -103,7 +102,9 @@ export function renderFollowUpEmail({
   const opportunityCreatedDate = formatDate(opportunity.createdAt);
 
   const message = replaceCustomerVariables(
-    customMessage?.trim() || getDefaultFollowUpMessage(followUp.eventType),
+    opportunity.noteToSelf?.trim() ||
+      customMessage?.trim() ||
+      getDefaultFollowUpMessage(followUp.eventType),
     customerName,
   );
 
@@ -120,16 +121,18 @@ export function renderFollowUpEmail({
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light only" />
+  <meta name="supported-color-schemes" content="light only" />
   <title>${escapeHtml(subject)}</title>
 </head>
 
 <body style="
   margin:0;
   padding:0;
-  background:#ffffff;
-  font-family:Montserrat,sans-serif;
-  color:#111111;
-">
+  background-color:#ffffff !important;
+  font-family:Arial,Helvetica,sans-serif;
+  color:#111111 !important;
+" bgcolor="#ffffff">
 
   <table
     role="presentation"
@@ -137,7 +140,8 @@ export function renderFollowUpEmail({
     cellpadding="0"
     cellspacing="0"
     border="0"
-    style="background:#ffffff;"
+    style="background-color:#ffffff !important;color:#111111 !important;"
+    bgcolor="#ffffff"
   >
     <tr>
       <td align="left" style="padding:0;">
@@ -151,9 +155,10 @@ export function renderFollowUpEmail({
           style="
             max-width:700px;
             width:100%;
-            background:#ffffff;
+            background-color:#ffffff !important;
             margin:0;
           "
+          bgcolor="#ffffff"
         >
 
           <tr>
@@ -168,6 +173,7 @@ export function renderFollowUpEmail({
               font-size:23px;
               line-height:30px;
               font-weight:400;
+              color:#111111 !important;
             ">
               Follow up with ${escapeHtml(customerName)}
             </td>
@@ -185,6 +191,8 @@ export function renderFollowUpEmail({
               font-size:16px;
               line-height:21px;
               text-align:left;
+              font-weight:400;
+              color:#111111 !important;
             ">
 
               ${
@@ -194,15 +202,14 @@ export function renderFollowUpEmail({
               }
 
               ${renderOptionalLine(jobType)}
-              ${renderOptionalLine(address)}
 
               ${
                 value
                   ? `<div style="margin-top:34px;margin-bottom:36px;">
                       <span style="
                         display:inline-block;
-                        background:#000000;
-                        color:#ffffff;
+                        background-color:#000000 !important;
+                        color:#ffffff !important;
                         padding:3px 5px;
                         font-size:17px;
                         font-weight:800;
@@ -236,6 +243,8 @@ export function renderFollowUpEmail({
                 margin-top:25px;
                 font-size:17px;
                 line-height:25px;
+                font-weight:400;
+                color:#111111 !important;
               ">
                 ${messageHtml}
               </div>
@@ -274,7 +283,6 @@ export function renderFollowUpEmail({
     "",
     businessName,
     jobType,
-    address,
     value,
     "",
     detailCustomerName,

@@ -39,6 +39,7 @@ export type SaleMinAggregateOutputType = {
   serviceTitanJobId: string | null
   salesmanId: string | null
   source: $Enums.LeadSource | null
+  autoAssigned: boolean | null
   commissionEstimate: runtime.Decimal | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -49,6 +50,7 @@ export type SaleMaxAggregateOutputType = {
   serviceTitanJobId: string | null
   salesmanId: string | null
   source: $Enums.LeadSource | null
+  autoAssigned: boolean | null
   commissionEstimate: runtime.Decimal | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -59,6 +61,7 @@ export type SaleCountAggregateOutputType = {
   serviceTitanJobId: number
   salesmanId: number
   source: number
+  autoAssigned: number
   commissionEstimate: number
   createdAt: number
   updatedAt: number
@@ -79,6 +82,7 @@ export type SaleMinAggregateInputType = {
   serviceTitanJobId?: true
   salesmanId?: true
   source?: true
+  autoAssigned?: true
   commissionEstimate?: true
   createdAt?: true
   updatedAt?: true
@@ -89,6 +93,7 @@ export type SaleMaxAggregateInputType = {
   serviceTitanJobId?: true
   salesmanId?: true
   source?: true
+  autoAssigned?: true
   commissionEstimate?: true
   createdAt?: true
   updatedAt?: true
@@ -99,6 +104,7 @@ export type SaleCountAggregateInputType = {
   serviceTitanJobId?: true
   salesmanId?: true
   source?: true
+  autoAssigned?: true
   commissionEstimate?: true
   createdAt?: true
   updatedAt?: true
@@ -196,6 +202,7 @@ export type SaleGroupByOutputType = {
   serviceTitanJobId: string
   salesmanId: string | null
   source: $Enums.LeadSource | null
+  autoAssigned: boolean
   commissionEstimate: runtime.Decimal
   createdAt: Date
   updatedAt: Date
@@ -229,6 +236,7 @@ export type SaleWhereInput = {
   serviceTitanJobId?: Prisma.StringFilter<"Sale"> | string
   salesmanId?: Prisma.StringNullableFilter<"Sale"> | string | null
   source?: Prisma.EnumLeadSourceNullableFilter<"Sale"> | $Enums.LeadSource | null
+  autoAssigned?: Prisma.BoolFilter<"Sale"> | boolean
   commissionEstimate?: Prisma.DecimalFilter<"Sale"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFilter<"Sale"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Sale"> | Date | string
@@ -240,6 +248,7 @@ export type SaleOrderByWithRelationInput = {
   serviceTitanJobId?: Prisma.SortOrder
   salesmanId?: Prisma.SortOrderInput | Prisma.SortOrder
   source?: Prisma.SortOrderInput | Prisma.SortOrder
+  autoAssigned?: Prisma.SortOrder
   commissionEstimate?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -254,6 +263,7 @@ export type SaleWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.SaleWhereInput | Prisma.SaleWhereInput[]
   salesmanId?: Prisma.StringNullableFilter<"Sale"> | string | null
   source?: Prisma.EnumLeadSourceNullableFilter<"Sale"> | $Enums.LeadSource | null
+  autoAssigned?: Prisma.BoolFilter<"Sale"> | boolean
   commissionEstimate?: Prisma.DecimalFilter<"Sale"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFilter<"Sale"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Sale"> | Date | string
@@ -265,6 +275,7 @@ export type SaleOrderByWithAggregationInput = {
   serviceTitanJobId?: Prisma.SortOrder
   salesmanId?: Prisma.SortOrderInput | Prisma.SortOrder
   source?: Prisma.SortOrderInput | Prisma.SortOrder
+  autoAssigned?: Prisma.SortOrder
   commissionEstimate?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -283,6 +294,7 @@ export type SaleScalarWhereWithAggregatesInput = {
   serviceTitanJobId?: Prisma.StringWithAggregatesFilter<"Sale"> | string
   salesmanId?: Prisma.StringNullableWithAggregatesFilter<"Sale"> | string | null
   source?: Prisma.EnumLeadSourceNullableWithAggregatesFilter<"Sale"> | $Enums.LeadSource | null
+  autoAssigned?: Prisma.BoolWithAggregatesFilter<"Sale"> | boolean
   commissionEstimate?: Prisma.DecimalWithAggregatesFilter<"Sale"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Sale"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Sale"> | Date | string
@@ -292,6 +304,7 @@ export type SaleCreateInput = {
   id?: string
   serviceTitanJobId: string
   source?: $Enums.LeadSource | null
+  autoAssigned?: boolean
   commissionEstimate?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -303,6 +316,7 @@ export type SaleUncheckedCreateInput = {
   serviceTitanJobId: string
   salesmanId?: string | null
   source?: $Enums.LeadSource | null
+  autoAssigned?: boolean
   commissionEstimate?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -312,6 +326,7 @@ export type SaleUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   serviceTitanJobId?: Prisma.StringFieldUpdateOperationsInput | string
   source?: Prisma.NullableEnumLeadSourceFieldUpdateOperationsInput | $Enums.LeadSource | null
+  autoAssigned?: Prisma.BoolFieldUpdateOperationsInput | boolean
   commissionEstimate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -323,6 +338,7 @@ export type SaleUncheckedUpdateInput = {
   serviceTitanJobId?: Prisma.StringFieldUpdateOperationsInput | string
   salesmanId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   source?: Prisma.NullableEnumLeadSourceFieldUpdateOperationsInput | $Enums.LeadSource | null
+  autoAssigned?: Prisma.BoolFieldUpdateOperationsInput | boolean
   commissionEstimate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -333,6 +349,7 @@ export type SaleCreateManyInput = {
   serviceTitanJobId: string
   salesmanId?: string | null
   source?: $Enums.LeadSource | null
+  autoAssigned?: boolean
   commissionEstimate?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -342,6 +359,7 @@ export type SaleUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   serviceTitanJobId?: Prisma.StringFieldUpdateOperationsInput | string
   source?: Prisma.NullableEnumLeadSourceFieldUpdateOperationsInput | $Enums.LeadSource | null
+  autoAssigned?: Prisma.BoolFieldUpdateOperationsInput | boolean
   commissionEstimate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -352,6 +370,7 @@ export type SaleUncheckedUpdateManyInput = {
   serviceTitanJobId?: Prisma.StringFieldUpdateOperationsInput | string
   salesmanId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   source?: Prisma.NullableEnumLeadSourceFieldUpdateOperationsInput | $Enums.LeadSource | null
+  autoAssigned?: Prisma.BoolFieldUpdateOperationsInput | boolean
   commissionEstimate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -372,6 +391,7 @@ export type SaleCountOrderByAggregateInput = {
   serviceTitanJobId?: Prisma.SortOrder
   salesmanId?: Prisma.SortOrder
   source?: Prisma.SortOrder
+  autoAssigned?: Prisma.SortOrder
   commissionEstimate?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -386,6 +406,7 @@ export type SaleMaxOrderByAggregateInput = {
   serviceTitanJobId?: Prisma.SortOrder
   salesmanId?: Prisma.SortOrder
   source?: Prisma.SortOrder
+  autoAssigned?: Prisma.SortOrder
   commissionEstimate?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -396,6 +417,7 @@ export type SaleMinOrderByAggregateInput = {
   serviceTitanJobId?: Prisma.SortOrder
   salesmanId?: Prisma.SortOrder
   source?: Prisma.SortOrder
+  autoAssigned?: Prisma.SortOrder
   commissionEstimate?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -463,6 +485,7 @@ export type SaleCreateWithoutSalesmanInput = {
   id?: string
   serviceTitanJobId: string
   source?: $Enums.LeadSource | null
+  autoAssigned?: boolean
   commissionEstimate?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -472,6 +495,7 @@ export type SaleUncheckedCreateWithoutSalesmanInput = {
   id?: string
   serviceTitanJobId: string
   source?: $Enums.LeadSource | null
+  autoAssigned?: boolean
   commissionEstimate?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -511,6 +535,7 @@ export type SaleScalarWhereInput = {
   serviceTitanJobId?: Prisma.StringFilter<"Sale"> | string
   salesmanId?: Prisma.StringNullableFilter<"Sale"> | string | null
   source?: Prisma.EnumLeadSourceNullableFilter<"Sale"> | $Enums.LeadSource | null
+  autoAssigned?: Prisma.BoolFilter<"Sale"> | boolean
   commissionEstimate?: Prisma.DecimalFilter<"Sale"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFilter<"Sale"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Sale"> | Date | string
@@ -520,6 +545,7 @@ export type SaleCreateManySalesmanInput = {
   id?: string
   serviceTitanJobId: string
   source?: $Enums.LeadSource | null
+  autoAssigned?: boolean
   commissionEstimate?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -529,6 +555,7 @@ export type SaleUpdateWithoutSalesmanInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   serviceTitanJobId?: Prisma.StringFieldUpdateOperationsInput | string
   source?: Prisma.NullableEnumLeadSourceFieldUpdateOperationsInput | $Enums.LeadSource | null
+  autoAssigned?: Prisma.BoolFieldUpdateOperationsInput | boolean
   commissionEstimate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -538,6 +565,7 @@ export type SaleUncheckedUpdateWithoutSalesmanInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   serviceTitanJobId?: Prisma.StringFieldUpdateOperationsInput | string
   source?: Prisma.NullableEnumLeadSourceFieldUpdateOperationsInput | $Enums.LeadSource | null
+  autoAssigned?: Prisma.BoolFieldUpdateOperationsInput | boolean
   commissionEstimate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -547,6 +575,7 @@ export type SaleUncheckedUpdateManyWithoutSalesmanInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   serviceTitanJobId?: Prisma.StringFieldUpdateOperationsInput | string
   source?: Prisma.NullableEnumLeadSourceFieldUpdateOperationsInput | $Enums.LeadSource | null
+  autoAssigned?: Prisma.BoolFieldUpdateOperationsInput | boolean
   commissionEstimate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -559,6 +588,7 @@ export type SaleSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   serviceTitanJobId?: boolean
   salesmanId?: boolean
   source?: boolean
+  autoAssigned?: boolean
   commissionEstimate?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -570,6 +600,7 @@ export type SaleSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   serviceTitanJobId?: boolean
   salesmanId?: boolean
   source?: boolean
+  autoAssigned?: boolean
   commissionEstimate?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -581,6 +612,7 @@ export type SaleSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   serviceTitanJobId?: boolean
   salesmanId?: boolean
   source?: boolean
+  autoAssigned?: boolean
   commissionEstimate?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -592,12 +624,13 @@ export type SaleSelectScalar = {
   serviceTitanJobId?: boolean
   salesmanId?: boolean
   source?: boolean
+  autoAssigned?: boolean
   commissionEstimate?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type SaleOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "serviceTitanJobId" | "salesmanId" | "source" | "commissionEstimate" | "createdAt" | "updatedAt", ExtArgs["result"]["sale"]>
+export type SaleOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "serviceTitanJobId" | "salesmanId" | "source" | "autoAssigned" | "commissionEstimate" | "createdAt" | "updatedAt", ExtArgs["result"]["sale"]>
 export type SaleInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   salesman?: boolean | Prisma.Sale$salesmanArgs<ExtArgs>
 }
@@ -618,6 +651,7 @@ export type $SalePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     serviceTitanJobId: string
     salesmanId: string | null
     source: $Enums.LeadSource | null
+    autoAssigned: boolean
     commissionEstimate: runtime.Decimal
     createdAt: Date
     updatedAt: Date
@@ -1049,6 +1083,7 @@ export interface SaleFieldRefs {
   readonly serviceTitanJobId: Prisma.FieldRef<"Sale", 'String'>
   readonly salesmanId: Prisma.FieldRef<"Sale", 'String'>
   readonly source: Prisma.FieldRef<"Sale", 'LeadSource'>
+  readonly autoAssigned: Prisma.FieldRef<"Sale", 'Boolean'>
   readonly commissionEstimate: Prisma.FieldRef<"Sale", 'Decimal'>
   readonly createdAt: Prisma.FieldRef<"Sale", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Sale", 'DateTime'>

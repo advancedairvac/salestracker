@@ -36,7 +36,7 @@ export default async function RegisterPage({ searchParams }) {
           invitationExpiresAt: {
             gt: new Date(),
           },
-          role: "SALESPERSON",
+          role: { in: ["ADMIN", "SALESPERSON"] },
           status: "INVITED",
           passwordHash: null,
           username: null,

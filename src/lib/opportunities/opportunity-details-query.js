@@ -11,6 +11,7 @@ const opportunityDetailsSelect = {
   jobType: true,
   textMessage: true,
   notes: true,
+  noteToSelf: true,
   titanJobId: true,
   value: true,
   customer: {

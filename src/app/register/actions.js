@@ -63,7 +63,7 @@ export async function completeSalesmanRegistration(values) {
         invitationExpiresAt: {
           gt: new Date(),
         },
-        role: "SALESPERSON",
+        role: { in: ["ADMIN", "SALESPERSON"] },
         status: "INVITED",
         passwordHash: null,
         username: null,
@@ -112,7 +112,7 @@ export async function completeSalesmanRegistration(values) {
         invitationExpiresAt: {
           gt: new Date(),
         },
-        role: "SALESPERSON",
+        role: { in: ["ADMIN", "SALESPERSON"] },
         status: "INVITED",
         passwordHash: null,
         username: null,
