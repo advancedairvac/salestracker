@@ -248,6 +248,7 @@ export default async function SalesmanDetailsPage({ params, searchParams }) {
   // ============================================
 
   const editHref = `/admin/salesmen/${salesman.id}/edit`;
+  const isMyProfile = salesman.id === user.id;
 
   // ============================================
   // RENDER
@@ -262,24 +263,20 @@ export default async function SalesmanDetailsPage({ params, searchParams }) {
       {/* BREADCRUMBS */}
 
       <Breadcrumbs
-        items={[
-          {
-            label: "Sales Tracker",
-            href: "/admin",
-          },
-          {
-            label: "Dashboard",
-            href: "/admin",
-          },
-        ]}
-        currentPage={salesman.name}
+        items={isMyProfile
+          ? [{ label: "Sales Tracker", href: "/admin" }]
+          : [
+              { label: "Sales Tracker", href: "/admin" },
+              { label: "Dashboard", href: "/admin" },
+            ]}
+        currentPage={isMyProfile ? "My Profile" : salesman.name}
       />
 
       {/* SALESMAN HEADER & EDIT */}
 
-      <div className="w-full md:w-3/4">
-        <div className="flex w-full items-start justify-between gap-4">
-          <div className="min-w-0 flex-1">
+      <div className="w-full">
+        <div className="grid w-full grid-cols-1 items-start gap-4 md:grid-cols-4 md:gap-0">
+          <div className="min-w-0 md:col-span-2">
             <RevenueDateFilter
               value={{
                 startDate,
@@ -287,18 +284,21 @@ export default async function SalesmanDetailsPage({ params, searchParams }) {
               }}
               preset={selectedPreset}
               basePath={`/admin/salesmen/${salesman.id}`}
+              fullWidth
             />
           </div>
 
-          <Link
-            href={editHref}
-            className="hidden h-10 items-center justify-center border border-neutral-300 bg-white px-4 text-sm font-semibold text-neutral-800 transition-colors hover:border-black hover:bg-neutral-50 md:inline-flex"
-          >
-            Edit
-          </Link>
+          <div className="hidden md:col-start-3 md:mr-12 md:flex md:justify-end">
+            <Link
+              href={editHref}
+              className="h-10 items-center justify-center border border-neutral-300 bg-white px-4 text-sm font-semibold text-neutral-800 transition-colors hover:border-black hover:bg-neutral-50 md:inline-flex"
+            >
+              Edit
+            </Link>
+          </div>
         </div>
 
-        <div className="mt-4 space-y-4">
+        <div className="mt-4 w-full space-y-4 md:w-3/4">
 
           {/* SALESMAN INFORMATION */}
 

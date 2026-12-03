@@ -1,4 +1,5 @@
-import { prisma } from "@/lib/prisma";
+import { prisma, setSaleAutoAssignmentFlag } from "@/lib/prisma";
+import { getAuthenticatedUser } from "@/lib/auth";
 
 import { getRevenueJobsForRange } from "@/lib/dashboard/servicetitan-jobs";
 
@@ -26,6 +27,8 @@ import { getDashboardTeamMembers } from "@/lib/dashboard/dashboard-data";
 // ============================================
 
 const ALLOWED_PAGE_SIZES = [10, 20, 50, 100];
+const MARKETPLACE_CUSTOMER_IDS = new Set(["148316600", "146894883"]);
+const marketplaceAssignmentPromises = new Map();
 
 // ============================================
 // QUERY HELPERS
@@ -211,19 +214,75 @@ function buildPagination({ requestedPage, pageSize, totalItems }) {
 // GET COMPLETED JOBS MATCHING DATE RANGE
 // ============================================
 
-async function getMatchingCompletedRevenueJobs({ start, endExclusive }) {
+async function ensureMarketplaceJobsAssignedToAdmin(jobs, salesmanId = null) {
+  const currentUser = await getAuthenticatedUser();
+  if (
+    currentUser?.role !== "ADMIN" ||
+    currentUser.status !== "ACTIVE" ||
+    (salesmanId && salesmanId !== currentUser.id)
+  ) {
+    return;
+  }
+
+  const matchingJobs = jobs.filter((job) =>
+    MARKETPLACE_CUSTOMER_IDS.has(String(job.customerId || "")),
+  );
+  if (!matchingJobs.length) return;
+
+  // Summary and table sections load concurrently. Share in-flight upserts so
+  // historical marketplace jobs are reconciled only once per view.
+  const jobIds = matchingJobs.map((job) => String(job.id)).sort();
+  const assignmentKey = `${currentUser.id}:${jobIds.join(",")}`;
+  const inFlight = marketplaceAssignmentPromises.get(assignmentKey);
+  if (inFlight) {
+    await inFlight;
+    return;
+  }
+
+  const assignmentPromise = Promise.all(
+    matchingJobs.map(async (job) => {
+      const sale = await prisma.sale.upsert({
+        where: { serviceTitanJobId: String(job.id) },
+        update: {
+          salesmanId: currentUser.id,
+        },
+        create: {
+          serviceTitanJobId: String(job.id),
+          salesmanId: currentUser.id,
+        },
+        select: { id: true },
+      });
+      await setSaleAutoAssignmentFlag(sale.id, true);
+    }),
+  );
+  marketplaceAssignmentPromises.set(assignmentKey, assignmentPromise);
+
+  try {
+    await assignmentPromise;
+  } finally {
+    marketplaceAssignmentPromises.delete(assignmentKey);
+  }
+}
+
+async function getMatchingCompletedRevenueJobs({
+  start,
+  endExclusive,
+  salesmanId = null,
+}) {
   const revenueJobs = await getRevenueJobsForRange({
     start,
     endExclusive,
   });
 
-  return sortRevenueJobs(
+  const matchingJobs = sortRevenueJobs(
     revenueJobs.filter(
       (job) =>
         isCompletedJob(job) &&
         isWithinRange(job.completedOn, start, endExclusive),
     ),
   );
+  await ensureMarketplaceJobsAssignedToAdmin(matchingJobs, salesmanId);
+  return matchingJobs;
 }
 
 // ============================================
@@ -244,21 +303,16 @@ export async function getSalesRevenueSummaryData({
 
   // Reuse the shared ServiceTitan date-range result.
   const [revenueJobs, teamMembers] = await Promise.all([
-    getRevenueJobsForRange({
+    getMatchingCompletedRevenueJobs({
       start,
       endExclusive,
+      salesmanId,
     }),
 
     getDashboardTeamMembers(),
   ]);
 
-  const matchingJobs = revenueJobs.filter(
-    (job) =>
-      isCompletedJob(job) &&
-      isWithinRange(job.completedOn, start, endExclusive),
-  );
-
-  const sortedJobs = sortRevenueJobs(matchingJobs);
+  const sortedJobs = revenueJobs;
 
   // ------------------------------------------
   // FETCH ASSIGNMENTS ONLY ONCE
@@ -352,6 +406,7 @@ export async function getSalesRevenueTableData({
   const sortedJobs = await getMatchingCompletedRevenueJobs({
     start,
     endExclusive,
+    salesmanId,
   });
 
   let filteredJobs = sortedJobs;

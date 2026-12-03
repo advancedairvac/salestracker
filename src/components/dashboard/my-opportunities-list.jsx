@@ -1,9 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import OpportunityCard from "@/components/dashboard/opportunity-card";
-import Input from "@/components/ui/input";
 import SvgIcon from "@/components/icons/svg-icons";
 
 const CURRENT_STATUSES = new Set(["OPEN"]);
@@ -39,35 +38,90 @@ function Cards({ items, role }) {
 
 export default function MyOpportunitiesList({ opportunities, role }) {
   const [period, setPeriod] = useState("CURRENT");
+  const [isFilterOpen, setIsFilterOpen] = useState(false);
+  const filterRef = useRef(null);
+
+  useEffect(() => {
+    function handleOutsideClick(event) {
+      if (filterRef.current && !filterRef.current.contains(event.target)) {
+        setIsFilterOpen(false);
+      }
+    }
+
+    function handleEscape(event) {
+      if (event.key === "Escape") setIsFilterOpen(false);
+    }
+
+    document.addEventListener("mousedown", handleOutsideClick);
+    document.addEventListener("keydown", handleEscape);
+
+    return () => {
+      document.removeEventListener("mousedown", handleOutsideClick);
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, []);
+
   const visibleOpportunities = opportunities.filter((item) =>
     (period === "CURRENT" ? CURRENT_STATUSES : PAST_STATUSES).has(item.status),
   );
 
   return (
     <section className="space-y-3">
-      <label htmlFor="my-opportunities-filter" className="sr-only">
-        Opportunity period
-      </label>
-      <div className="relative w-full max-w-[700px]">
-        <SvgIcon
-          name="calendar"
-          className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-[#565656]"
-          aria-hidden="true"
-        />
-        <Input
-          as="select"
-          variant="plain"
-          id="my-opportunities-filter"
-          name="opportunityPeriod"
-          value={period}
-          onChange={(event) => setPeriod(event.target.value)}
-          hideEmptyOption
-          wrapperClassName="!w-full"
-          className="!h-[48px] !min-h-[48px] !py-0 !pl-11 !pr-10 !text-xs !text-[#555] focus:!border-[#777]"
-        >
-          <option value="CURRENT">Current</option>
-          <option value="PAST">Past</option>
-        </Input>
+      <div
+        ref={filterRef}
+        className="relative z-30 w-full md:w-[calc((100%_-_1rem)/2)] xl:w-[calc((100%_-_2rem)/3)]"
+      >
+        <div className="relative border border-[#d5d5d5] bg-white">
+          <button
+            type="button"
+            onClick={() => setIsFilterOpen((open) => !open)}
+            aria-expanded={isFilterOpen}
+            aria-haspopup="true"
+            aria-label="Filter opportunities by period"
+            className="flex min-h-[72px] w-full items-center gap-5 px-5 text-left transition-colors hover:bg-[#fafafa] sm:px-6"
+          >
+            <SvgIcon
+              name="calendar"
+              className="h-[30px] w-[30px] shrink-0 text-[#565656]"
+              aria-hidden="true"
+            />
+            <span className="min-w-0 flex-1 text-sm font-medium text-[#555] sm:text-base">
+              {period === "CURRENT" ? "Current" : "Past"}
+            </span>
+            <SvgIcon
+              name="chevronDown"
+              className={`h-6 w-6 shrink-0 text-[#555] transition-transform duration-200 ${isFilterOpen ? "rotate-180" : ""}`}
+              aria-hidden="true"
+            />
+          </button>
+        </div>
+
+        {isFilterOpen && (
+          <div className="absolute left-0 right-0 top-full z-50 border border-t-0 border-[#d5d5d5] bg-white shadow-md">
+            <div
+              aria-label="Opportunity period options"
+              className="flex max-h-[min(75vh,700px)] flex-col overflow-y-auto overscroll-contain px-5 pb-4 pt-1 sm:px-6"
+            >
+              {[
+                { value: "CURRENT", label: "Current" },
+                { value: "PAST", label: "Past" },
+              ].map((option) => (
+                <button
+                  key={option.value}
+                  type="button"
+                  aria-pressed={period === option.value}
+                  onClick={() => {
+                    setPeriod(option.value);
+                    setIsFilterOpen(false);
+                  }}
+                  className={`min-h-[40px] w-fit text-left text-sm font-medium text-[#555] transition-colors hover:text-black sm:text-base ${period === option.value ? "font-semibold text-black" : ""}`}
+                >
+                  {option.label}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
 
       <Cards items={visibleOpportunities} role={role} />

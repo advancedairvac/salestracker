@@ -106,13 +106,13 @@ export default function OpportunityCard({
     return (
       <Link href={detailsHref} className={cardClass}>
         <div className="flex min-w-0 items-center justify-between gap-3">
-          <h3 className="truncate text-[15px] font-extrabold uppercase leading-tight tracking-[-0.2px] text-black md:text-base lg:text-[17px]">
+          <h3 className="truncate text-[19px] font-extrabold uppercase leading-tight tracking-[-0.4px] text-black sm:text-xl">
             {getCustomerDisplayName(customer)}
           </h3>
           <Chevron />
         </div>
-        <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] font-semibold uppercase text-[#333] md:mt-6 md:gap-x-4 md:text-xs">
-          <span>{compactValue}</span>
+        <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs uppercase text-[#333] sm:text-sm">
+          <span className="text-sm font-extrabold text-black sm:text-[15px]">{compactValue}</span>
           <span className="max-w-[30%] truncate">
             {opportunity.jobType || "—"}
           </span>

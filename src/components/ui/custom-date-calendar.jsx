@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const WEEK_DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
@@ -21,6 +21,38 @@ function parseDate(dateString) {
   if (!year || !month || !day) return null;
 
   return new Date(year, month - 1, day);
+}
+
+function parseManualDate(value) {
+  const match = value.trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if (!match) return "";
+
+  const month = Number(match[1]);
+  const day = Number(match[2]);
+  const year = Number(match[3]);
+  if (year < 1000 || month < 1 || month > 12 || day < 1 || day > 31) {
+    return "";
+  }
+
+  const date = new Date(year, month - 1, day);
+  if (
+    date.getFullYear() !== year ||
+    date.getMonth() !== month - 1 ||
+    date.getDate() !== day
+  ) {
+    return "";
+  }
+
+  return toDateKey(date);
+}
+
+function formatManualDate(dateKey) {
+  const date = parseDate(dateKey);
+  if (!date) return "";
+
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${month}/${day}/${date.getFullYear()}`;
 }
 
 function getMonthName(date) {
@@ -65,6 +97,15 @@ export default function CustomDateCalendar({
   const [currentMonth, setCurrentMonth] = useState(
     new Date(initialMonth.getFullYear(), initialMonth.getMonth(), 1),
   );
+  const [editingDateField, setEditingDateField] = useState(null);
+  const isDateEntryVisible = editingDateField !== null;
+  const [startDateInput, setStartDateInput] = useState(() => formatManualDate(startDate));
+  const [endDateInput, setEndDateInput] = useState(() => formatManualDate(endDate));
+
+  useEffect(() => {
+    setStartDateInput(formatManualDate(startDate));
+    setEndDateInput(formatManualDate(endDate));
+  }, [startDate, endDate]);
 
   // CURRENT MONTH LIMIT
   const maxMonth = new Date(today.getFullYear(), today.getMonth(), 1);
@@ -93,6 +134,36 @@ export default function CustomDateCalendar({
     setCurrentMonth(nextMonth);
   }
 
+  function handleManualDateChange(field, value) {
+    if (field === "startDate") setStartDateInput(value);
+    else setEndDateInput(value);
+
+    if (!value.trim()) {
+      onDateSelect?.({
+        startDate: field === "startDate" ? "" : startDate,
+        endDate: field === "endDate" ? "" : endDate,
+      });
+      return;
+    }
+
+    const dateKey = parseManualDate(value);
+    if (!dateKey || dateKey > todayKey) return;
+
+    onDateSelect?.({
+      startDate: field === "startDate" ? dateKey : startDate,
+      endDate: field === "endDate" ? dateKey : endDate,
+    });
+
+    const date = parseDate(dateKey);
+    setCurrentMonth(
+      new Date(
+        date.getFullYear(),
+        date.getMonth() + (field === "startDate" ? 1 : 0),
+        1,
+      ),
+    );
+  }
+
   // DATE SELECTION
   function handleDateClick(date) {
     if (!date) return;
@@ -111,6 +182,7 @@ export default function CustomDateCalendar({
         startDate: dateKey,
         endDate: "",
       });
+      setEditingDateField(null);
 
       return;
     }
@@ -119,6 +191,7 @@ export default function CustomDateCalendar({
       startDate,
       endDate: dateKey,
     });
+    setEditingDateField(null);
   }
 
   // RENDER MONTH
@@ -210,6 +283,13 @@ export default function CustomDateCalendar({
   }
 
   // RENDER
+  const manualStartKey = parseManualDate(startDateInput);
+  const manualEndKey = parseManualDate(endDateInput);
+  const manualRangeIsValid =
+    Boolean(manualStartKey && manualEndKey) &&
+    manualStartKey <= manualEndKey &&
+    manualEndKey <= todayKey;
+
   return (
     <div className="w-full bg-white pt-3">
       {/* MONTH HEADER + NAVIGATION */}
@@ -224,17 +304,47 @@ export default function CustomDateCalendar({
         </button>
 
         <div className="grid flex-1 grid-cols-2">
-          {months.map((month, index) => (
-            <div
-              key={`${month.getFullYear()}-${month.getMonth()}`}
-              className={[
-                "text-center text-sm font-semibold text-black",
-                index === 1 ? "border-l border-[#e5e5e5]" : "",
-              ].join(" ")}
-            >
-              {getMonthName(month)}
-            </div>
-          ))}
+          {months.map((month, index) => {
+            const dateField = index === 0 ? "startDate" : "endDate";
+            const dateValue = index === 0 ? startDateInput : endDateInput;
+
+            return (
+              <div
+                key={`${month.getFullYear()}-${month.getMonth()}`}
+                className={[
+                  "min-w-0 text-center text-sm font-semibold text-black",
+                  index === 1 ? "border-l border-[#e5e5e5]" : "",
+                ].join(" ")}
+              >
+                {isDateEntryVisible ? (
+                  <div className="px-1">
+                    <input
+                      autoFocus={dateField === editingDateField}
+                      type="text"
+                      inputMode="numeric"
+                      maxLength={10}
+                      placeholder="MM/DD/YYYY"
+                      aria-label={`${index === 0 ? "Start" : "End"} date in MM/DD/YYYY format`}
+                      value={dateValue}
+                      onChange={(event) =>
+                        handleManualDateChange(dateField, event.target.value)
+                      }
+                      className="mt-1 w-full border border-[#d5d5d5] px-1 py-1.5 text-[10px] font-normal text-[#222] outline-none placeholder:text-[#999] focus:border-black sm:px-2 sm:text-xs"
+                    />
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setEditingDateField(dateField)}
+                    aria-label={`Edit date range; calendar month is ${getMonthName(month)}`}
+                    className="px-1 py-1 hover:underline"
+                  >
+                    {getMonthName(month)}
+                  </button>
+                )}
+              </div>
+            );
+          })}
         </div>
 
         <button
@@ -269,7 +379,8 @@ export default function CustomDateCalendar({
             !startDate ||
             !endDate ||
             startDate > endDate ||
-            endDate > todayKey
+            endDate > todayKey ||
+            !manualRangeIsValid
           }
           onClick={onApply}
           className="bg-[#222] px-5 py-2 text-xs font-medium text-white transition hover:bg-[#333] disabled:cursor-not-allowed disabled:opacity-40"

@@ -26,7 +26,7 @@ const SALESPERSON_PAGES = [
   { label: "Documentation", href: "/salesperson/settings/documentation" },
 ];
 
-export default function MobileSearchPanel({ open, role = "salesperson", onClose }) {
+export default function MobileSearchPanel({ open, role = "salesperson", user = null, onClose }) {
   const [query, setQuery] = useState("");
   const inputRef = useRef(null);
   const isAdmin = String(role).toLowerCase() === "admin";
@@ -37,7 +37,7 @@ export default function MobileSearchPanel({ open, role = "salesperson", onClose 
         ? [
             { label: "Dashboard", href: "/admin" },
             { label: "Report", href: "/admin/reports" },
-            { label: "My Profile", href: "/admin/profile" },
+            { label: "My Profile", href: user?.id ? `/admin/salesmen/${user.id}` : "/admin/profile" },
             { label: "My Opportunities", href: "/admin/opportunities" },
             { label: "New Salesman", href: "/admin/salesmen/new" },
             { label: "New Opportunity", href: "/admin/opportunities/new" },
@@ -45,13 +45,13 @@ export default function MobileSearchPanel({ open, role = "salesperson", onClose 
         : [
             { label: "Dashboard", href: "/salesperson" },
             { label: "Report", href: "/salesperson/reports" },
-            { label: "My Profile", href: "/salesperson/profile" },
+            { label: "My Profile", href: user?.id ? `/salesperson/salesmen/${user.id}` : "/salesperson/profile" },
             { label: "My Opportunities", href: "/salesperson/opportunities" },
             { label: "New Opportunity", href: "/salesperson/opportunities/new" },
           ]),
       ...(isAdmin ? ADMIN_PAGES : SALESPERSON_PAGES),
     ],
-    [isAdmin],
+    [isAdmin, user?.id],
   );
 
   const results = query.trim()

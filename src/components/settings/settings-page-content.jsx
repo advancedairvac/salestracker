@@ -1,6 +1,11 @@
+import { redirect } from "next/navigation";
+import { prisma } from "@/lib/prisma";
+import { getAuthenticatedUser } from "@/lib/auth";
+
 import Breadcrumbs from "@/components/ui/breadcrumbs";
 import PageTagline from "@/components/ui/page-tagline";
 import AdminSettingsCta from "@/components/settings/admin-settings-cta";
+import ProfileForm from "@/components/profile/profile-form";
 
 const ADMIN_GROUPS = [
   {
@@ -34,11 +39,49 @@ const SALESPERSON_GROUPS = [
   },
 ];
 
-export default function SettingsPageContent({ role = "ADMIN" }) {
+export default async function SettingsPageContent({ role = "ADMIN" }) {
+  const authenticatedUser = await getAuthenticatedUser();
+  const homeHref = role === "ADMIN" ? "/admin" : "/salesperson";
+
+  if (!authenticatedUser) redirect("/login");
+  if (authenticatedUser.role !== role) redirect(homeHref);
+
+  const databaseUser = await prisma.user.findUnique({
+    where: { id: authenticatedUser.id },
+    select: {
+      id: true,
+      name: true,
+      username: true,
+      email: true,
+      title: true,
+      role: true,
+      status: true,
+      monthlyGoal: true,
+      quarterlyGoal: true,
+      annualGoal: true,
+      createdAt: true,
+    },
+  });
+
+  if (!databaseUser || databaseUser.status !== "ACTIVE") redirect("/login");
+
+  const profile = {
+    id: databaseUser.id,
+    name: databaseUser.name,
+    username: databaseUser.username,
+    email: databaseUser.email,
+    title: databaseUser.title || "",
+    role: databaseUser.role,
+    status: databaseUser.status,
+    monthlyGoal: databaseUser.monthlyGoal?.toString() || "0",
+    quarterlyGoal: databaseUser.quarterlyGoal?.toString() || "0",
+    annualGoal: databaseUser.annualGoal?.toString() || "0",
+    createdAt: databaseUser.createdAt.toISOString(),
+  };
+
   const isAdmin = role === "ADMIN";
   const groups = isAdmin ? ADMIN_GROUPS : SALESPERSON_GROUPS;
   const items = groups.flatMap((group) => group.items);
-  const homeHref = isAdmin ? "/admin" : "/salesperson";
 
   return (
     <div className="flex min-h-full w-full flex-col space-y-5">
@@ -47,10 +90,31 @@ export default function SettingsPageContent({ role = "ADMIN" }) {
         currentPage="Settings"
       />
 
-      <section className="grid w-full grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
-        {items.map((item) => (
-          <AdminSettingsCta key={item.href} title={item.title} subtitle={item.subtitle} href={item.href} />
-        ))}
+      <section className="space-y-4">
+        <div className="space-y-1">
+          <h1 className="text-2xl font-extrabold uppercase tracking-tight text-black sm:text-3xl">
+            My Profile
+          </h1>
+          <p className="text-sm text-[#777]">
+            View and manage your personal information and account details.
+          </p>
+        </div>
+
+        <ProfileForm user={profile} />
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-lg font-bold uppercase text-black">Management Tools</h2>
+        <div className="grid w-full grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+          {items.map((item) => (
+            <AdminSettingsCta
+              key={item.href}
+              title={item.title}
+              subtitle={item.subtitle}
+              href={item.href}
+            />
+          ))}
+        </div>
       </section>
 
       <div className="mt-auto pt-12">

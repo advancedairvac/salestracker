@@ -18,7 +18,7 @@ export default function AppSidebar({
   const normalizedRole = String(role).toLowerCase();
   const isAdmin = normalizedRole === "admin";
 
-  const items = getNavigation(role);
+  const items = getNavigation(role, user?.id);
 
   const primaryItems = items.filter((item) => item.type === "primary");
   const secondaryItems = items.filter((item) => item.type === "secondary");

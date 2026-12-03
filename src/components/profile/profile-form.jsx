@@ -5,7 +5,6 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 
 import Input from "@/components/ui/input";
-import { formatCurrency } from "@/lib/format/currency";
 
 function getInitials(name = "") {
   return name
@@ -54,20 +53,6 @@ function FormField({
       autoCapitalize="none"
       spellCheck={false}
     />
-  );
-}
-
-function GoalItem({ label, value }) {
-  return (
-    <div className="border border-[#dedede] bg-white p-4">
-      <p className="text-[11px] font-semibold uppercase tracking-wide text-[#888]">
-        {label}
-      </p>
-
-      <p className="mt-2 text-xl font-bold tracking-tight text-black">
-        {formatCurrency(value, { maximumFractionDigits: 0 })}
-      </p>
-    </div>
   );
 }
 
@@ -470,35 +455,6 @@ export default function ProfileForm({ user }) {
         </div>
       )}
 
-      {/* Sales Goals - Read Only */}
-      <section className="space-y-3">
-        <div>
-          <h2 className="text-sm font-bold uppercase tracking-wide text-[#555]">
-            Sales Goals
-          </h2>
-
-          <p className="mt-1 text-xs text-[#888]">
-            Your assigned production goals.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-          <GoalItem
-            label="Monthly Goal"
-            value={user.monthlyGoal}
-          />
-
-          <GoalItem
-            label="Quarterly Goal"
-            value={user.quarterlyGoal}
-          />
-
-          <GoalItem
-            label="Annual Goal"
-            value={user.annualGoal}
-          />
-        </div>
-      </section>
     </div>
   );
 }

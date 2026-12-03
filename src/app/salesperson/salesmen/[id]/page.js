@@ -262,17 +262,8 @@ export default async function MySalesOverviewPage({ params, searchParams }) {
       {/* BREADCRUMBS */}
 
       <Breadcrumbs
-        items={[
-          {
-            label: "Sales Tracker",
-            href: "/salesperson",
-          },
-          {
-            label: "Dashboard",
-            href: "/salesperson",
-          },
-        ]}
-        currentPage={salesman.name}
+        items={[{ label: "Sales Tracker", href: "/salesperson" }]}
+        currentPage="My Profile"
       />
 
       {/* SALESPERSON HEADER */}

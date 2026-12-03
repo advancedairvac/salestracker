@@ -123,7 +123,12 @@ export default function AppHeader({
         </button>
       </div>
 
-      <MobileSearchPanel open={searchOpen} role={role} onClose={closeSearch} />
+      <MobileSearchPanel
+        open={searchOpen}
+        role={role}
+        user={user}
+        onClose={closeSearch}
+      />
     </header>
   );
 }

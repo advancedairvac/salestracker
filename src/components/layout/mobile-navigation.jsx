@@ -8,6 +8,7 @@ export default function MobileNavigation({
   open,
   onClose,
   role = "salesperson",
+  user = null,
   onLogout,
 }) {
   useEffect(() => {
@@ -92,6 +93,7 @@ export default function MobileNavigation({
         <AppSidebar
           mobile
           role={role}
+          user={user}
           onNavigate={onClose}
           onLogout={handleLogout}
         />

@@ -3,9 +3,12 @@ const primaryNavigation = {
   admin: [
     { label: "DASHBOARD", href: "/admin", type: "primary" },
     { label: "REPORT", href: "/admin/reports", type: "primary" },
-    { label: "MY PROFILE", href: "/admin/profile", type: "primary" },
+    {
+      label: "MY PROFILE",
+      href: "/admin/profile",
+      type: "primary",
+    },
     { label: "MY OPPORTUNITIES", href: "/admin/opportunities", type: "primary" },
-    { label: "NEW SALESMAN", href: "/admin/salesmen/new", type: "primary" },
     {
       label: "NEW OPPORTUNITY",
       href: "/admin/opportunities/new",
@@ -53,11 +56,20 @@ const techTrackerLink = {
 // NAVIGATION CONFIGURATION
 // ============================================
 
-export function getNavigation(role = "salesperson") {
+export function getNavigation(role = "salesperson", userId = null) {
   const normalizedRole =
     String(role).toLowerCase() === "admin" ? "admin" : "salesperson";
 
   const secondaryItems = [
+    ...(normalizedRole === "admin"
+      ? [
+          {
+            label: "New Salesman",
+            href: "/admin/salesmen/new",
+            type: "secondary",
+          },
+        ]
+      : []),
     {
       label: "Settings",
       href:
@@ -77,5 +89,17 @@ export function getNavigation(role = "salesperson") {
     },
   ];
 
-  return [...primaryNavigation[normalizedRole], ...secondaryItems];
+  const profileHref = userId
+    ? normalizedRole === "admin"
+      ? `/admin/salesmen/${userId}`
+      : `/salesperson/salesmen/${userId}`
+    : normalizedRole === "admin"
+      ? "/admin/profile"
+      : "/salesperson/profile";
+
+  const primaryItems = primaryNavigation[normalizedRole].map((item) =>
+    item.label === "MY PROFILE" ? { ...item, href: profileHref } : item,
+  );
+
+  return [...primaryItems, ...secondaryItems];
 }

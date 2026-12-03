@@ -12,6 +12,7 @@ export default function RevenueDateFilter({
   value,
   preset = "MTD",
   basePath = "/admin/sales-revenue",
+  fullWidth = false,
 }) {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -50,6 +51,11 @@ export default function RevenueDateFilter({
   // ============================================
 
   return (
-    <DateSelector value={value} preset={preset} onChange={handleDateChange} />
+    <DateSelector
+      value={value}
+      preset={preset}
+      onChange={handleDateChange}
+      fullWidth={fullWidth}
+    />
   );
 }

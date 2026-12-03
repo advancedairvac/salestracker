@@ -1,4 +1,9 @@
-import { getSaleAutoAssignmentFlags, prisma } from "@/lib/prisma";
+import {
+  getSaleAutoAssignmentFlags,
+  prisma,
+  setSaleAutoAssignmentFlag,
+} from "@/lib/prisma";
+import { getAuthenticatedUser } from "@/lib/auth";
 
 import { getAllJobs } from "@/lib/integrations/servicetitan";
 import { getServiceTitanJobTypesByIds } from "@/lib/dashboard/servicetitan-lookups";
@@ -16,6 +21,7 @@ import {
 const SERVICE_TITAN_PAGE_SIZE = 500;
 const MAX_SERVICE_TITAN_PAGES = 1000;
 const ALLOWED_PAGE_SIZES = [9, 18, 27, 36];
+const MARKETPLACE_CUSTOMER_IDS = new Set(["148316600", "146894883"]);
 
 // ============================================
 // PAGINATION HELPERS
@@ -148,9 +154,9 @@ export async function getSalesConfigurationData(searchParams = {}) {
     ? requestedTab
     : "all";
 
-  // Assignment configuration covers all completed jobs, independent of the
+  // Assignment configuration covers the full job history, independent of the
   // dashboard/revenue date range. Pagination below controls what is displayed.
-  const apiFilters = { jobStatus: "Completed" };
+  const apiFilters = {};
 
   // ------------------------------------------
   // FETCH JOBS AND SALESPERSONS
@@ -181,6 +187,33 @@ export async function getSalesConfigurationData(searchParams = {}) {
   ]);
 
   const serviceTitanJobs = Array.isArray(jobsResult) ? jobsResult : [];
+
+  // Attribute all Shopify and E-commerce / eBay customer jobs to the active
+  // admin. Existing source and commission values are intentionally preserved;
+  // new Sale rows use the schema defaults (no source, zero commission).
+  const currentUser = await getAuthenticatedUser();
+  if (currentUser?.role === "ADMIN" && currentUser.status === "ACTIVE") {
+    const marketplaceJobs = serviceTitanJobs.filter((job) =>
+      MARKETPLACE_CUSTOMER_IDS.has(String(job.customerId || "")),
+    );
+
+    await Promise.all(
+      marketplaceJobs.map(async (job) => {
+        const sale = await prisma.sale.upsert({
+          where: { serviceTitanJobId: String(job.id) },
+          update: {
+            salesmanId: currentUser.id,
+          },
+          create: {
+            serviceTitanJobId: String(job.id),
+            salesmanId: currentUser.id,
+          },
+          select: { id: true },
+        });
+        await setSaleAutoAssignmentFlag(sale.id, true);
+      }),
+    );
+  }
 
   // ------------------------------------------
   // SORT BY MODIFIED DATE
