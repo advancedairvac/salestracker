@@ -44,7 +44,6 @@ export type OpportunityMinAggregateOutputType = {
   opportunityDate: Date | null
   jobType: string | null
   textMessage: string | null
-  noteToSelf: string | null
   value: runtime.Decimal | null
   source: $Enums.LeadSource | null
   status: $Enums.OpportunityStatus | null
@@ -68,7 +67,6 @@ export type OpportunityMaxAggregateOutputType = {
   opportunityDate: Date | null
   jobType: string | null
   textMessage: string | null
-  noteToSelf: string | null
   value: runtime.Decimal | null
   source: $Enums.LeadSource | null
   status: $Enums.OpportunityStatus | null
@@ -93,7 +91,6 @@ export type OpportunityCountAggregateOutputType = {
   opportunityDate: number
   jobType: number
   textMessage: number
-  noteToSelf: number
   value: number
   source: number
   status: number
@@ -127,7 +124,6 @@ export type OpportunityMinAggregateInputType = {
   opportunityDate?: true
   jobType?: true
   textMessage?: true
-  noteToSelf?: true
   value?: true
   source?: true
   status?: true
@@ -151,7 +147,6 @@ export type OpportunityMaxAggregateInputType = {
   opportunityDate?: true
   jobType?: true
   textMessage?: true
-  noteToSelf?: true
   value?: true
   source?: true
   status?: true
@@ -176,7 +171,6 @@ export type OpportunityCountAggregateInputType = {
   opportunityDate?: true
   jobType?: true
   textMessage?: true
-  noteToSelf?: true
   value?: true
   source?: true
   status?: true
@@ -288,7 +282,6 @@ export type OpportunityGroupByOutputType = {
   opportunityDate: Date
   jobType: string | null
   textMessage: string | null
-  noteToSelf: string | null
   value: runtime.Decimal | null
   source: $Enums.LeadSource
   status: $Enums.OpportunityStatus
@@ -336,7 +329,6 @@ export type OpportunityWhereInput = {
   opportunityDate?: Prisma.DateTimeFilter<"Opportunity"> | Date | string
   jobType?: Prisma.StringNullableFilter<"Opportunity"> | string | null
   textMessage?: Prisma.StringNullableFilter<"Opportunity"> | string | null
-  noteToSelf?: Prisma.StringNullableFilter<"Opportunity"> | string | null
   value?: Prisma.DecimalNullableFilter<"Opportunity"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   source?: Prisma.EnumLeadSourceFilter<"Opportunity"> | $Enums.LeadSource
   status?: Prisma.EnumOpportunityStatusFilter<"Opportunity"> | $Enums.OpportunityStatus
@@ -368,7 +360,6 @@ export type OpportunityOrderByWithRelationInput = {
   opportunityDate?: Prisma.SortOrder
   jobType?: Prisma.SortOrderInput | Prisma.SortOrder
   textMessage?: Prisma.SortOrderInput | Prisma.SortOrder
-  noteToSelf?: Prisma.SortOrderInput | Prisma.SortOrder
   value?: Prisma.SortOrderInput | Prisma.SortOrder
   source?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -403,7 +394,6 @@ export type OpportunityWhereUniqueInput = Prisma.AtLeast<{
   opportunityDate?: Prisma.DateTimeFilter<"Opportunity"> | Date | string
   jobType?: Prisma.StringNullableFilter<"Opportunity"> | string | null
   textMessage?: Prisma.StringNullableFilter<"Opportunity"> | string | null
-  noteToSelf?: Prisma.StringNullableFilter<"Opportunity"> | string | null
   value?: Prisma.DecimalNullableFilter<"Opportunity"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   source?: Prisma.EnumLeadSourceFilter<"Opportunity"> | $Enums.LeadSource
   status?: Prisma.EnumOpportunityStatusFilter<"Opportunity"> | $Enums.OpportunityStatus
@@ -435,7 +425,6 @@ export type OpportunityOrderByWithAggregationInput = {
   opportunityDate?: Prisma.SortOrder
   jobType?: Prisma.SortOrderInput | Prisma.SortOrder
   textMessage?: Prisma.SortOrderInput | Prisma.SortOrder
-  noteToSelf?: Prisma.SortOrderInput | Prisma.SortOrder
   value?: Prisma.SortOrderInput | Prisma.SortOrder
   source?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -468,7 +457,6 @@ export type OpportunityScalarWhereWithAggregatesInput = {
   opportunityDate?: Prisma.DateTimeWithAggregatesFilter<"Opportunity"> | Date | string
   jobType?: Prisma.StringNullableWithAggregatesFilter<"Opportunity"> | string | null
   textMessage?: Prisma.StringNullableWithAggregatesFilter<"Opportunity"> | string | null
-  noteToSelf?: Prisma.StringNullableWithAggregatesFilter<"Opportunity"> | string | null
   value?: Prisma.DecimalNullableWithAggregatesFilter<"Opportunity"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   source?: Prisma.EnumLeadSourceWithAggregatesFilter<"Opportunity"> | $Enums.LeadSource
   status?: Prisma.EnumOpportunityStatusWithAggregatesFilter<"Opportunity"> | $Enums.OpportunityStatus
@@ -492,7 +480,6 @@ export type OpportunityCreateInput = {
   opportunityDate: Date | string
   jobType?: string | null
   textMessage?: string | null
-  noteToSelf?: string | null
   value?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   source?: $Enums.LeadSource
   status?: $Enums.OpportunityStatus
@@ -521,7 +508,6 @@ export type OpportunityUncheckedCreateInput = {
   opportunityDate: Date | string
   jobType?: string | null
   textMessage?: string | null
-  noteToSelf?: string | null
   value?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   source?: $Enums.LeadSource
   status?: $Enums.OpportunityStatus
@@ -548,7 +534,6 @@ export type OpportunityUpdateInput = {
   opportunityDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   jobType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   textMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  noteToSelf?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   value?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   source?: Prisma.EnumLeadSourceFieldUpdateOperationsInput | $Enums.LeadSource
   status?: Prisma.EnumOpportunityStatusFieldUpdateOperationsInput | $Enums.OpportunityStatus
@@ -577,7 +562,6 @@ export type OpportunityUncheckedUpdateInput = {
   opportunityDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   jobType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   textMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  noteToSelf?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   value?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   source?: Prisma.EnumLeadSourceFieldUpdateOperationsInput | $Enums.LeadSource
   status?: Prisma.EnumOpportunityStatusFieldUpdateOperationsInput | $Enums.OpportunityStatus
@@ -605,7 +589,6 @@ export type OpportunityCreateManyInput = {
   opportunityDate: Date | string
   jobType?: string | null
   textMessage?: string | null
-  noteToSelf?: string | null
   value?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   source?: $Enums.LeadSource
   status?: $Enums.OpportunityStatus
@@ -629,7 +612,6 @@ export type OpportunityUpdateManyMutationInput = {
   opportunityDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   jobType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   textMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  noteToSelf?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   value?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   source?: Prisma.EnumLeadSourceFieldUpdateOperationsInput | $Enums.LeadSource
   status?: Prisma.EnumOpportunityStatusFieldUpdateOperationsInput | $Enums.OpportunityStatus
@@ -651,7 +633,6 @@ export type OpportunityUncheckedUpdateManyInput = {
   opportunityDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   jobType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   textMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  noteToSelf?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   value?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   source?: Prisma.EnumLeadSourceFieldUpdateOperationsInput | $Enums.LeadSource
   status?: Prisma.EnumOpportunityStatusFieldUpdateOperationsInput | $Enums.OpportunityStatus
@@ -686,7 +667,6 @@ export type OpportunityCountOrderByAggregateInput = {
   opportunityDate?: Prisma.SortOrder
   jobType?: Prisma.SortOrder
   textMessage?: Prisma.SortOrder
-  noteToSelf?: Prisma.SortOrder
   value?: Prisma.SortOrder
   source?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -714,7 +694,6 @@ export type OpportunityMaxOrderByAggregateInput = {
   opportunityDate?: Prisma.SortOrder
   jobType?: Prisma.SortOrder
   textMessage?: Prisma.SortOrder
-  noteToSelf?: Prisma.SortOrder
   value?: Prisma.SortOrder
   source?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -738,7 +717,6 @@ export type OpportunityMinOrderByAggregateInput = {
   opportunityDate?: Prisma.SortOrder
   jobType?: Prisma.SortOrder
   textMessage?: Prisma.SortOrder
-  noteToSelf?: Prisma.SortOrder
   value?: Prisma.SortOrder
   source?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -993,7 +971,6 @@ export type OpportunityCreateWithoutAssignedToInput = {
   opportunityDate: Date | string
   jobType?: string | null
   textMessage?: string | null
-  noteToSelf?: string | null
   value?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   source?: $Enums.LeadSource
   status?: $Enums.OpportunityStatus
@@ -1021,7 +998,6 @@ export type OpportunityUncheckedCreateWithoutAssignedToInput = {
   opportunityDate: Date | string
   jobType?: string | null
   textMessage?: string | null
-  noteToSelf?: string | null
   value?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   source?: $Enums.LeadSource
   status?: $Enums.OpportunityStatus
@@ -1057,7 +1033,6 @@ export type OpportunityCreateWithoutCreatedByInput = {
   opportunityDate: Date | string
   jobType?: string | null
   textMessage?: string | null
-  noteToSelf?: string | null
   value?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   source?: $Enums.LeadSource
   status?: $Enums.OpportunityStatus
@@ -1085,7 +1060,6 @@ export type OpportunityUncheckedCreateWithoutCreatedByInput = {
   opportunityDate: Date | string
   jobType?: string | null
   textMessage?: string | null
-  noteToSelf?: string | null
   value?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   source?: $Enums.LeadSource
   status?: $Enums.OpportunityStatus
@@ -1121,7 +1095,6 @@ export type OpportunityCreateWithoutClosedByInput = {
   opportunityDate: Date | string
   jobType?: string | null
   textMessage?: string | null
-  noteToSelf?: string | null
   value?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   source?: $Enums.LeadSource
   status?: $Enums.OpportunityStatus
@@ -1149,7 +1122,6 @@ export type OpportunityUncheckedCreateWithoutClosedByInput = {
   opportunityDate: Date | string
   jobType?: string | null
   textMessage?: string | null
-  noteToSelf?: string | null
   value?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   source?: $Enums.LeadSource
   status?: $Enums.OpportunityStatus
@@ -1205,7 +1177,6 @@ export type OpportunityScalarWhereInput = {
   opportunityDate?: Prisma.DateTimeFilter<"Opportunity"> | Date | string
   jobType?: Prisma.StringNullableFilter<"Opportunity"> | string | null
   textMessage?: Prisma.StringNullableFilter<"Opportunity"> | string | null
-  noteToSelf?: Prisma.StringNullableFilter<"Opportunity"> | string | null
   value?: Prisma.DecimalNullableFilter<"Opportunity"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   source?: Prisma.EnumLeadSourceFilter<"Opportunity"> | $Enums.LeadSource
   status?: Prisma.EnumOpportunityStatusFilter<"Opportunity"> | $Enums.OpportunityStatus
@@ -1261,7 +1232,6 @@ export type OpportunityCreateWithoutCustomerInput = {
   opportunityDate: Date | string
   jobType?: string | null
   textMessage?: string | null
-  noteToSelf?: string | null
   value?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   source?: $Enums.LeadSource
   status?: $Enums.OpportunityStatus
@@ -1288,7 +1258,6 @@ export type OpportunityUncheckedCreateWithoutCustomerInput = {
   opportunityDate: Date | string
   jobType?: string | null
   textMessage?: string | null
-  noteToSelf?: string | null
   value?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   source?: $Enums.LeadSource
   status?: $Enums.OpportunityStatus
@@ -1341,7 +1310,6 @@ export type OpportunityCreateWithoutFollowUpScheduleInput = {
   opportunityDate: Date | string
   jobType?: string | null
   textMessage?: string | null
-  noteToSelf?: string | null
   value?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   source?: $Enums.LeadSource
   status?: $Enums.OpportunityStatus
@@ -1369,7 +1337,6 @@ export type OpportunityUncheckedCreateWithoutFollowUpScheduleInput = {
   opportunityDate: Date | string
   jobType?: string | null
   textMessage?: string | null
-  noteToSelf?: string | null
   value?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   source?: $Enums.LeadSource
   status?: $Enums.OpportunityStatus
@@ -1411,7 +1378,6 @@ export type OpportunityUpdateWithoutFollowUpScheduleInput = {
   opportunityDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   jobType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   textMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  noteToSelf?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   value?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   source?: Prisma.EnumLeadSourceFieldUpdateOperationsInput | $Enums.LeadSource
   status?: Prisma.EnumOpportunityStatusFieldUpdateOperationsInput | $Enums.OpportunityStatus
@@ -1439,7 +1405,6 @@ export type OpportunityUncheckedUpdateWithoutFollowUpScheduleInput = {
   opportunityDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   jobType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   textMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  noteToSelf?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   value?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   source?: Prisma.EnumLeadSourceFieldUpdateOperationsInput | $Enums.LeadSource
   status?: Prisma.EnumOpportunityStatusFieldUpdateOperationsInput | $Enums.OpportunityStatus
@@ -1465,7 +1430,6 @@ export type OpportunityCreateWithoutFollowUpsInput = {
   opportunityDate: Date | string
   jobType?: string | null
   textMessage?: string | null
-  noteToSelf?: string | null
   value?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   source?: $Enums.LeadSource
   status?: $Enums.OpportunityStatus
@@ -1493,7 +1457,6 @@ export type OpportunityUncheckedCreateWithoutFollowUpsInput = {
   opportunityDate: Date | string
   jobType?: string | null
   textMessage?: string | null
-  noteToSelf?: string | null
   value?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   source?: $Enums.LeadSource
   status?: $Enums.OpportunityStatus
@@ -1535,7 +1498,6 @@ export type OpportunityUpdateWithoutFollowUpsInput = {
   opportunityDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   jobType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   textMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  noteToSelf?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   value?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   source?: Prisma.EnumLeadSourceFieldUpdateOperationsInput | $Enums.LeadSource
   status?: Prisma.EnumOpportunityStatusFieldUpdateOperationsInput | $Enums.OpportunityStatus
@@ -1563,7 +1525,6 @@ export type OpportunityUncheckedUpdateWithoutFollowUpsInput = {
   opportunityDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   jobType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   textMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  noteToSelf?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   value?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   source?: Prisma.EnumLeadSourceFieldUpdateOperationsInput | $Enums.LeadSource
   status?: Prisma.EnumOpportunityStatusFieldUpdateOperationsInput | $Enums.OpportunityStatus
@@ -1589,7 +1550,6 @@ export type OpportunityCreateWithoutActivitiesInput = {
   opportunityDate: Date | string
   jobType?: string | null
   textMessage?: string | null
-  noteToSelf?: string | null
   value?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   source?: $Enums.LeadSource
   status?: $Enums.OpportunityStatus
@@ -1617,7 +1577,6 @@ export type OpportunityUncheckedCreateWithoutActivitiesInput = {
   opportunityDate: Date | string
   jobType?: string | null
   textMessage?: string | null
-  noteToSelf?: string | null
   value?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   source?: $Enums.LeadSource
   status?: $Enums.OpportunityStatus
@@ -1659,7 +1618,6 @@ export type OpportunityUpdateWithoutActivitiesInput = {
   opportunityDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   jobType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   textMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  noteToSelf?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   value?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   source?: Prisma.EnumLeadSourceFieldUpdateOperationsInput | $Enums.LeadSource
   status?: Prisma.EnumOpportunityStatusFieldUpdateOperationsInput | $Enums.OpportunityStatus
@@ -1687,7 +1645,6 @@ export type OpportunityUncheckedUpdateWithoutActivitiesInput = {
   opportunityDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   jobType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   textMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  noteToSelf?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   value?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   source?: Prisma.EnumLeadSourceFieldUpdateOperationsInput | $Enums.LeadSource
   status?: Prisma.EnumOpportunityStatusFieldUpdateOperationsInput | $Enums.OpportunityStatus
@@ -1714,7 +1671,6 @@ export type OpportunityCreateManyAssignedToInput = {
   opportunityDate: Date | string
   jobType?: string | null
   textMessage?: string | null
-  noteToSelf?: string | null
   value?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   source?: $Enums.LeadSource
   status?: $Enums.OpportunityStatus
@@ -1738,7 +1694,6 @@ export type OpportunityCreateManyCreatedByInput = {
   opportunityDate: Date | string
   jobType?: string | null
   textMessage?: string | null
-  noteToSelf?: string | null
   value?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   source?: $Enums.LeadSource
   status?: $Enums.OpportunityStatus
@@ -1762,7 +1717,6 @@ export type OpportunityCreateManyClosedByInput = {
   opportunityDate: Date | string
   jobType?: string | null
   textMessage?: string | null
-  noteToSelf?: string | null
   value?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   source?: $Enums.LeadSource
   status?: $Enums.OpportunityStatus
@@ -1785,7 +1739,6 @@ export type OpportunityUpdateWithoutAssignedToInput = {
   opportunityDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   jobType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   textMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  noteToSelf?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   value?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   source?: Prisma.EnumLeadSourceFieldUpdateOperationsInput | $Enums.LeadSource
   status?: Prisma.EnumOpportunityStatusFieldUpdateOperationsInput | $Enums.OpportunityStatus
@@ -1813,7 +1766,6 @@ export type OpportunityUncheckedUpdateWithoutAssignedToInput = {
   opportunityDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   jobType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   textMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  noteToSelf?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   value?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   source?: Prisma.EnumLeadSourceFieldUpdateOperationsInput | $Enums.LeadSource
   status?: Prisma.EnumOpportunityStatusFieldUpdateOperationsInput | $Enums.OpportunityStatus
@@ -1840,7 +1792,6 @@ export type OpportunityUncheckedUpdateManyWithoutAssignedToInput = {
   opportunityDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   jobType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   textMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  noteToSelf?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   value?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   source?: Prisma.EnumLeadSourceFieldUpdateOperationsInput | $Enums.LeadSource
   status?: Prisma.EnumOpportunityStatusFieldUpdateOperationsInput | $Enums.OpportunityStatus
@@ -1863,7 +1814,6 @@ export type OpportunityUpdateWithoutCreatedByInput = {
   opportunityDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   jobType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   textMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  noteToSelf?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   value?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   source?: Prisma.EnumLeadSourceFieldUpdateOperationsInput | $Enums.LeadSource
   status?: Prisma.EnumOpportunityStatusFieldUpdateOperationsInput | $Enums.OpportunityStatus
@@ -1891,7 +1841,6 @@ export type OpportunityUncheckedUpdateWithoutCreatedByInput = {
   opportunityDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   jobType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   textMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  noteToSelf?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   value?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   source?: Prisma.EnumLeadSourceFieldUpdateOperationsInput | $Enums.LeadSource
   status?: Prisma.EnumOpportunityStatusFieldUpdateOperationsInput | $Enums.OpportunityStatus
@@ -1918,7 +1867,6 @@ export type OpportunityUncheckedUpdateManyWithoutCreatedByInput = {
   opportunityDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   jobType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   textMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  noteToSelf?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   value?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   source?: Prisma.EnumLeadSourceFieldUpdateOperationsInput | $Enums.LeadSource
   status?: Prisma.EnumOpportunityStatusFieldUpdateOperationsInput | $Enums.OpportunityStatus
@@ -1941,7 +1889,6 @@ export type OpportunityUpdateWithoutClosedByInput = {
   opportunityDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   jobType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   textMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  noteToSelf?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   value?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   source?: Prisma.EnumLeadSourceFieldUpdateOperationsInput | $Enums.LeadSource
   status?: Prisma.EnumOpportunityStatusFieldUpdateOperationsInput | $Enums.OpportunityStatus
@@ -1969,7 +1916,6 @@ export type OpportunityUncheckedUpdateWithoutClosedByInput = {
   opportunityDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   jobType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   textMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  noteToSelf?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   value?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   source?: Prisma.EnumLeadSourceFieldUpdateOperationsInput | $Enums.LeadSource
   status?: Prisma.EnumOpportunityStatusFieldUpdateOperationsInput | $Enums.OpportunityStatus
@@ -1996,7 +1942,6 @@ export type OpportunityUncheckedUpdateManyWithoutClosedByInput = {
   opportunityDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   jobType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   textMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  noteToSelf?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   value?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   source?: Prisma.EnumLeadSourceFieldUpdateOperationsInput | $Enums.LeadSource
   status?: Prisma.EnumOpportunityStatusFieldUpdateOperationsInput | $Enums.OpportunityStatus
@@ -2019,7 +1964,6 @@ export type OpportunityCreateManyCustomerInput = {
   opportunityDate: Date | string
   jobType?: string | null
   textMessage?: string | null
-  noteToSelf?: string | null
   value?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   source?: $Enums.LeadSource
   status?: $Enums.OpportunityStatus
@@ -2043,7 +1987,6 @@ export type OpportunityUpdateWithoutCustomerInput = {
   opportunityDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   jobType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   textMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  noteToSelf?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   value?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   source?: Prisma.EnumLeadSourceFieldUpdateOperationsInput | $Enums.LeadSource
   status?: Prisma.EnumOpportunityStatusFieldUpdateOperationsInput | $Enums.OpportunityStatus
@@ -2070,7 +2013,6 @@ export type OpportunityUncheckedUpdateWithoutCustomerInput = {
   opportunityDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   jobType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   textMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  noteToSelf?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   value?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   source?: Prisma.EnumLeadSourceFieldUpdateOperationsInput | $Enums.LeadSource
   status?: Prisma.EnumOpportunityStatusFieldUpdateOperationsInput | $Enums.OpportunityStatus
@@ -2097,7 +2039,6 @@ export type OpportunityUncheckedUpdateManyWithoutCustomerInput = {
   opportunityDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   jobType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   textMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  noteToSelf?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   value?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   source?: Prisma.EnumLeadSourceFieldUpdateOperationsInput | $Enums.LeadSource
   status?: Prisma.EnumOpportunityStatusFieldUpdateOperationsInput | $Enums.OpportunityStatus
@@ -2162,7 +2103,6 @@ export type OpportunitySelect<ExtArgs extends runtime.Types.Extensions.InternalA
   opportunityDate?: boolean
   jobType?: boolean
   textMessage?: boolean
-  noteToSelf?: boolean
   value?: boolean
   source?: boolean
   status?: boolean
@@ -2195,7 +2135,6 @@ export type OpportunitySelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
   opportunityDate?: boolean
   jobType?: boolean
   textMessage?: boolean
-  noteToSelf?: boolean
   value?: boolean
   source?: boolean
   status?: boolean
@@ -2224,7 +2163,6 @@ export type OpportunitySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
   opportunityDate?: boolean
   jobType?: boolean
   textMessage?: boolean
-  noteToSelf?: boolean
   value?: boolean
   source?: boolean
   status?: boolean
@@ -2253,7 +2191,6 @@ export type OpportunitySelectScalar = {
   opportunityDate?: boolean
   jobType?: boolean
   textMessage?: boolean
-  noteToSelf?: boolean
   value?: boolean
   source?: boolean
   status?: boolean
@@ -2267,7 +2204,7 @@ export type OpportunitySelectScalar = {
   updatedAt?: boolean
 }
 
-export type OpportunityOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "titanEstimateId" | "titanJobId" | "customerId" | "customerSource" | "localCustomerId" | "customerSnapshot" | "opportunityDate" | "jobType" | "textMessage" | "noteToSelf" | "value" | "source" | "status" | "assignedToId" | "createdById" | "closedById" | "notes" | "closedAt" | "reopenAt" | "createdAt" | "updatedAt", ExtArgs["result"]["opportunity"]>
+export type OpportunityOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "titanEstimateId" | "titanJobId" | "customerId" | "customerSource" | "localCustomerId" | "customerSnapshot" | "opportunityDate" | "jobType" | "textMessage" | "value" | "source" | "status" | "assignedToId" | "createdById" | "closedById" | "notes" | "closedAt" | "reopenAt" | "createdAt" | "updatedAt", ExtArgs["result"]["opportunity"]>
 export type OpportunityInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   customer?: boolean | Prisma.Opportunity$customerArgs<ExtArgs>
   assignedTo?: boolean | Prisma.Opportunity$assignedToArgs<ExtArgs>
@@ -2313,7 +2250,6 @@ export type $OpportunityPayload<ExtArgs extends runtime.Types.Extensions.Interna
     opportunityDate: Date
     jobType: string | null
     textMessage: string | null
-    noteToSelf: string | null
     value: runtime.Decimal | null
     source: $Enums.LeadSource
     status: $Enums.OpportunityStatus
@@ -2765,7 +2701,6 @@ export interface OpportunityFieldRefs {
   readonly opportunityDate: Prisma.FieldRef<"Opportunity", 'DateTime'>
   readonly jobType: Prisma.FieldRef<"Opportunity", 'String'>
   readonly textMessage: Prisma.FieldRef<"Opportunity", 'String'>
-  readonly noteToSelf: Prisma.FieldRef<"Opportunity", 'String'>
   readonly value: Prisma.FieldRef<"Opportunity", 'Decimal'>
   readonly source: Prisma.FieldRef<"Opportunity", 'LeadSource'>
   readonly status: Prisma.FieldRef<"Opportunity", 'OpportunityStatus'>

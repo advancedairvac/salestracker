@@ -327,8 +327,6 @@ export type UserWhereInput = {
   emailTemplates?: Prisma.EmailTemplateListRelationFilter
   activities?: Prisma.ActivityListRelationFilter
   assignedSales?: Prisma.SaleListRelationFilter
-  estimateAssignments?: Prisma.EstimateAssignmentListRelationFilter
-  passwordResetToken?: Prisma.XOR<Prisma.PasswordResetTokenNullableScalarRelationFilter, Prisma.PasswordResetTokenWhereInput> | null
 }
 
 export type UserOrderByWithRelationInput = {
@@ -356,8 +354,6 @@ export type UserOrderByWithRelationInput = {
   emailTemplates?: Prisma.EmailTemplateOrderByRelationAggregateInput
   activities?: Prisma.ActivityOrderByRelationAggregateInput
   assignedSales?: Prisma.SaleOrderByRelationAggregateInput
-  estimateAssignments?: Prisma.EstimateAssignmentOrderByRelationAggregateInput
-  passwordResetToken?: Prisma.PasswordResetTokenOrderByWithRelationInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -388,8 +384,6 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   emailTemplates?: Prisma.EmailTemplateListRelationFilter
   activities?: Prisma.ActivityListRelationFilter
   assignedSales?: Prisma.SaleListRelationFilter
-  estimateAssignments?: Prisma.EstimateAssignmentListRelationFilter
-  passwordResetToken?: Prisma.XOR<Prisma.PasswordResetTokenNullableScalarRelationFilter, Prisma.PasswordResetTokenWhereInput> | null
 }, "id" | "username" | "email" | "invitationTokenHash">
 
 export type UserOrderByWithAggregationInput = {
@@ -465,8 +459,6 @@ export type UserCreateInput = {
   emailTemplates?: Prisma.EmailTemplateCreateNestedManyWithoutUserInput
   activities?: Prisma.ActivityCreateNestedManyWithoutUserInput
   assignedSales?: Prisma.SaleCreateNestedManyWithoutSalesmanInput
-  estimateAssignments?: Prisma.EstimateAssignmentCreateNestedManyWithoutSalesmanInput
-  passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -494,8 +486,6 @@ export type UserUncheckedCreateInput = {
   emailTemplates?: Prisma.EmailTemplateUncheckedCreateNestedManyWithoutUserInput
   activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutUserInput
   assignedSales?: Prisma.SaleUncheckedCreateNestedManyWithoutSalesmanInput
-  estimateAssignments?: Prisma.EstimateAssignmentUncheckedCreateNestedManyWithoutSalesmanInput
-  passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -523,8 +513,6 @@ export type UserUpdateInput = {
   emailTemplates?: Prisma.EmailTemplateUpdateManyWithoutUserNestedInput
   activities?: Prisma.ActivityUpdateManyWithoutUserNestedInput
   assignedSales?: Prisma.SaleUpdateManyWithoutSalesmanNestedInput
-  estimateAssignments?: Prisma.EstimateAssignmentUpdateManyWithoutSalesmanNestedInput
-  passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -552,8 +540,6 @@ export type UserUncheckedUpdateInput = {
   emailTemplates?: Prisma.EmailTemplateUncheckedUpdateManyWithoutUserNestedInput
   activities?: Prisma.ActivityUncheckedUpdateManyWithoutUserNestedInput
   assignedSales?: Prisma.SaleUncheckedUpdateManyWithoutSalesmanNestedInput
-  estimateAssignments?: Prisma.EstimateAssignmentUncheckedUpdateManyWithoutSalesmanNestedInput
-  passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -688,14 +674,14 @@ export type UserSumOrderByAggregateInput = {
   annualGoal?: Prisma.SortOrder
 }
 
-export type UserScalarRelationFilter = {
-  is?: Prisma.UserWhereInput
-  isNot?: Prisma.UserWhereInput
-}
-
 export type UserNullableScalarRelationFilter = {
   is?: Prisma.UserWhereInput | null
   isNot?: Prisma.UserWhereInput | null
+}
+
+export type UserScalarRelationFilter = {
+  is?: Prisma.UserWhereInput
+  isNot?: Prisma.UserWhereInput
 }
 
 export type StringFieldUpdateOperationsInput = {
@@ -728,20 +714,6 @@ export type NullableDateTimeFieldUpdateOperationsInput = {
 
 export type DateTimeFieldUpdateOperationsInput = {
   set?: Date | string
-}
-
-export type UserCreateNestedOneWithoutPasswordResetTokenInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutPasswordResetTokenInput, Prisma.UserUncheckedCreateWithoutPasswordResetTokenInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPasswordResetTokenInput
-  connect?: Prisma.UserWhereUniqueInput
-}
-
-export type UserUpdateOneRequiredWithoutPasswordResetTokenNestedInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutPasswordResetTokenInput, Prisma.UserUncheckedCreateWithoutPasswordResetTokenInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPasswordResetTokenInput
-  upsert?: Prisma.UserUpsertWithoutPasswordResetTokenInput
-  connect?: Prisma.UserWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutPasswordResetTokenInput, Prisma.UserUpdateWithoutPasswordResetTokenInput>, Prisma.UserUncheckedUpdateWithoutPasswordResetTokenInput>
 }
 
 export type UserCreateNestedOneWithoutAssignedOpportunitiesInput = {
@@ -852,150 +824,6 @@ export type UserUpdateOneWithoutAssignedSalesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAssignedSalesInput, Prisma.UserUpdateWithoutAssignedSalesInput>, Prisma.UserUncheckedUpdateWithoutAssignedSalesInput>
 }
 
-export type UserCreateNestedOneWithoutEstimateAssignmentsInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutEstimateAssignmentsInput, Prisma.UserUncheckedCreateWithoutEstimateAssignmentsInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutEstimateAssignmentsInput
-  connect?: Prisma.UserWhereUniqueInput
-}
-
-export type UserUpdateOneWithoutEstimateAssignmentsNestedInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutEstimateAssignmentsInput, Prisma.UserUncheckedCreateWithoutEstimateAssignmentsInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutEstimateAssignmentsInput
-  upsert?: Prisma.UserUpsertWithoutEstimateAssignmentsInput
-  disconnect?: Prisma.UserWhereInput | boolean
-  delete?: Prisma.UserWhereInput | boolean
-  connect?: Prisma.UserWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutEstimateAssignmentsInput, Prisma.UserUpdateWithoutEstimateAssignmentsInput>, Prisma.UserUncheckedUpdateWithoutEstimateAssignmentsInput>
-}
-
-export type UserCreateWithoutPasswordResetTokenInput = {
-  id?: string
-  name: string
-  username?: string | null
-  email: string
-  passwordHash?: string | null
-  title?: string | null
-  monthlyGoal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  quarterlyGoal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  annualGoal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  role?: $Enums.UserRole
-  status?: $Enums.UserStatus
-  invitationTokenHash?: string | null
-  invitationExpiresAt?: Date | string | null
-  invitedAt?: Date | string | null
-  acceptedAt?: Date | string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  assignedOpportunities?: Prisma.OpportunityCreateNestedManyWithoutAssignedToInput
-  createdOpportunities?: Prisma.OpportunityCreateNestedManyWithoutCreatedByInput
-  closedOpportunities?: Prisma.OpportunityCreateNestedManyWithoutClosedByInput
-  assignedFollowUps?: Prisma.FollowUpCreateNestedManyWithoutAssignedToInput
-  emailTemplates?: Prisma.EmailTemplateCreateNestedManyWithoutUserInput
-  activities?: Prisma.ActivityCreateNestedManyWithoutUserInput
-  assignedSales?: Prisma.SaleCreateNestedManyWithoutSalesmanInput
-  estimateAssignments?: Prisma.EstimateAssignmentCreateNestedManyWithoutSalesmanInput
-}
-
-export type UserUncheckedCreateWithoutPasswordResetTokenInput = {
-  id?: string
-  name: string
-  username?: string | null
-  email: string
-  passwordHash?: string | null
-  title?: string | null
-  monthlyGoal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  quarterlyGoal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  annualGoal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  role?: $Enums.UserRole
-  status?: $Enums.UserStatus
-  invitationTokenHash?: string | null
-  invitationExpiresAt?: Date | string | null
-  invitedAt?: Date | string | null
-  acceptedAt?: Date | string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  assignedOpportunities?: Prisma.OpportunityUncheckedCreateNestedManyWithoutAssignedToInput
-  createdOpportunities?: Prisma.OpportunityUncheckedCreateNestedManyWithoutCreatedByInput
-  closedOpportunities?: Prisma.OpportunityUncheckedCreateNestedManyWithoutClosedByInput
-  assignedFollowUps?: Prisma.FollowUpUncheckedCreateNestedManyWithoutAssignedToInput
-  emailTemplates?: Prisma.EmailTemplateUncheckedCreateNestedManyWithoutUserInput
-  activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutUserInput
-  assignedSales?: Prisma.SaleUncheckedCreateNestedManyWithoutSalesmanInput
-  estimateAssignments?: Prisma.EstimateAssignmentUncheckedCreateNestedManyWithoutSalesmanInput
-}
-
-export type UserCreateOrConnectWithoutPasswordResetTokenInput = {
-  where: Prisma.UserWhereUniqueInput
-  create: Prisma.XOR<Prisma.UserCreateWithoutPasswordResetTokenInput, Prisma.UserUncheckedCreateWithoutPasswordResetTokenInput>
-}
-
-export type UserUpsertWithoutPasswordResetTokenInput = {
-  update: Prisma.XOR<Prisma.UserUpdateWithoutPasswordResetTokenInput, Prisma.UserUncheckedUpdateWithoutPasswordResetTokenInput>
-  create: Prisma.XOR<Prisma.UserCreateWithoutPasswordResetTokenInput, Prisma.UserUncheckedCreateWithoutPasswordResetTokenInput>
-  where?: Prisma.UserWhereInput
-}
-
-export type UserUpdateToOneWithWhereWithoutPasswordResetTokenInput = {
-  where?: Prisma.UserWhereInput
-  data: Prisma.XOR<Prisma.UserUpdateWithoutPasswordResetTokenInput, Prisma.UserUncheckedUpdateWithoutPasswordResetTokenInput>
-}
-
-export type UserUpdateWithoutPasswordResetTokenInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  monthlyGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  quarterlyGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  annualGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
-  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
-  invitationTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  invitationExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  invitedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  assignedOpportunities?: Prisma.OpportunityUpdateManyWithoutAssignedToNestedInput
-  createdOpportunities?: Prisma.OpportunityUpdateManyWithoutCreatedByNestedInput
-  closedOpportunities?: Prisma.OpportunityUpdateManyWithoutClosedByNestedInput
-  assignedFollowUps?: Prisma.FollowUpUpdateManyWithoutAssignedToNestedInput
-  emailTemplates?: Prisma.EmailTemplateUpdateManyWithoutUserNestedInput
-  activities?: Prisma.ActivityUpdateManyWithoutUserNestedInput
-  assignedSales?: Prisma.SaleUpdateManyWithoutSalesmanNestedInput
-  estimateAssignments?: Prisma.EstimateAssignmentUpdateManyWithoutSalesmanNestedInput
-}
-
-export type UserUncheckedUpdateWithoutPasswordResetTokenInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  monthlyGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  quarterlyGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  annualGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
-  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
-  invitationTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  invitationExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  invitedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  assignedOpportunities?: Prisma.OpportunityUncheckedUpdateManyWithoutAssignedToNestedInput
-  createdOpportunities?: Prisma.OpportunityUncheckedUpdateManyWithoutCreatedByNestedInput
-  closedOpportunities?: Prisma.OpportunityUncheckedUpdateManyWithoutClosedByNestedInput
-  assignedFollowUps?: Prisma.FollowUpUncheckedUpdateManyWithoutAssignedToNestedInput
-  emailTemplates?: Prisma.EmailTemplateUncheckedUpdateManyWithoutUserNestedInput
-  activities?: Prisma.ActivityUncheckedUpdateManyWithoutUserNestedInput
-  assignedSales?: Prisma.SaleUncheckedUpdateManyWithoutSalesmanNestedInput
-  estimateAssignments?: Prisma.EstimateAssignmentUncheckedUpdateManyWithoutSalesmanNestedInput
-}
-
 export type UserCreateWithoutAssignedOpportunitiesInput = {
   id?: string
   name: string
@@ -1020,8 +848,6 @@ export type UserCreateWithoutAssignedOpportunitiesInput = {
   emailTemplates?: Prisma.EmailTemplateCreateNestedManyWithoutUserInput
   activities?: Prisma.ActivityCreateNestedManyWithoutUserInput
   assignedSales?: Prisma.SaleCreateNestedManyWithoutSalesmanInput
-  estimateAssignments?: Prisma.EstimateAssignmentCreateNestedManyWithoutSalesmanInput
-  passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAssignedOpportunitiesInput = {
@@ -1048,8 +874,6 @@ export type UserUncheckedCreateWithoutAssignedOpportunitiesInput = {
   emailTemplates?: Prisma.EmailTemplateUncheckedCreateNestedManyWithoutUserInput
   activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutUserInput
   assignedSales?: Prisma.SaleUncheckedCreateNestedManyWithoutSalesmanInput
-  estimateAssignments?: Prisma.EstimateAssignmentUncheckedCreateNestedManyWithoutSalesmanInput
-  passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAssignedOpportunitiesInput = {
@@ -1081,8 +905,6 @@ export type UserCreateWithoutCreatedOpportunitiesInput = {
   emailTemplates?: Prisma.EmailTemplateCreateNestedManyWithoutUserInput
   activities?: Prisma.ActivityCreateNestedManyWithoutUserInput
   assignedSales?: Prisma.SaleCreateNestedManyWithoutSalesmanInput
-  estimateAssignments?: Prisma.EstimateAssignmentCreateNestedManyWithoutSalesmanInput
-  passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutCreatedOpportunitiesInput = {
@@ -1109,8 +931,6 @@ export type UserUncheckedCreateWithoutCreatedOpportunitiesInput = {
   emailTemplates?: Prisma.EmailTemplateUncheckedCreateNestedManyWithoutUserInput
   activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutUserInput
   assignedSales?: Prisma.SaleUncheckedCreateNestedManyWithoutSalesmanInput
-  estimateAssignments?: Prisma.EstimateAssignmentUncheckedCreateNestedManyWithoutSalesmanInput
-  passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutCreatedOpportunitiesInput = {
@@ -1142,8 +962,6 @@ export type UserCreateWithoutClosedOpportunitiesInput = {
   emailTemplates?: Prisma.EmailTemplateCreateNestedManyWithoutUserInput
   activities?: Prisma.ActivityCreateNestedManyWithoutUserInput
   assignedSales?: Prisma.SaleCreateNestedManyWithoutSalesmanInput
-  estimateAssignments?: Prisma.EstimateAssignmentCreateNestedManyWithoutSalesmanInput
-  passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutClosedOpportunitiesInput = {
@@ -1170,8 +988,6 @@ export type UserUncheckedCreateWithoutClosedOpportunitiesInput = {
   emailTemplates?: Prisma.EmailTemplateUncheckedCreateNestedManyWithoutUserInput
   activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutUserInput
   assignedSales?: Prisma.SaleUncheckedCreateNestedManyWithoutSalesmanInput
-  estimateAssignments?: Prisma.EstimateAssignmentUncheckedCreateNestedManyWithoutSalesmanInput
-  passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutClosedOpportunitiesInput = {
@@ -1214,8 +1030,6 @@ export type UserUpdateWithoutAssignedOpportunitiesInput = {
   emailTemplates?: Prisma.EmailTemplateUpdateManyWithoutUserNestedInput
   activities?: Prisma.ActivityUpdateManyWithoutUserNestedInput
   assignedSales?: Prisma.SaleUpdateManyWithoutSalesmanNestedInput
-  estimateAssignments?: Prisma.EstimateAssignmentUpdateManyWithoutSalesmanNestedInput
-  passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAssignedOpportunitiesInput = {
@@ -1242,8 +1056,6 @@ export type UserUncheckedUpdateWithoutAssignedOpportunitiesInput = {
   emailTemplates?: Prisma.EmailTemplateUncheckedUpdateManyWithoutUserNestedInput
   activities?: Prisma.ActivityUncheckedUpdateManyWithoutUserNestedInput
   assignedSales?: Prisma.SaleUncheckedUpdateManyWithoutSalesmanNestedInput
-  estimateAssignments?: Prisma.EstimateAssignmentUncheckedUpdateManyWithoutSalesmanNestedInput
-  passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserUpsertWithoutCreatedOpportunitiesInput = {
@@ -1281,8 +1093,6 @@ export type UserUpdateWithoutCreatedOpportunitiesInput = {
   emailTemplates?: Prisma.EmailTemplateUpdateManyWithoutUserNestedInput
   activities?: Prisma.ActivityUpdateManyWithoutUserNestedInput
   assignedSales?: Prisma.SaleUpdateManyWithoutSalesmanNestedInput
-  estimateAssignments?: Prisma.EstimateAssignmentUpdateManyWithoutSalesmanNestedInput
-  passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedOpportunitiesInput = {
@@ -1309,8 +1119,6 @@ export type UserUncheckedUpdateWithoutCreatedOpportunitiesInput = {
   emailTemplates?: Prisma.EmailTemplateUncheckedUpdateManyWithoutUserNestedInput
   activities?: Prisma.ActivityUncheckedUpdateManyWithoutUserNestedInput
   assignedSales?: Prisma.SaleUncheckedUpdateManyWithoutSalesmanNestedInput
-  estimateAssignments?: Prisma.EstimateAssignmentUncheckedUpdateManyWithoutSalesmanNestedInput
-  passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserUpsertWithoutClosedOpportunitiesInput = {
@@ -1348,8 +1156,6 @@ export type UserUpdateWithoutClosedOpportunitiesInput = {
   emailTemplates?: Prisma.EmailTemplateUpdateManyWithoutUserNestedInput
   activities?: Prisma.ActivityUpdateManyWithoutUserNestedInput
   assignedSales?: Prisma.SaleUpdateManyWithoutSalesmanNestedInput
-  estimateAssignments?: Prisma.EstimateAssignmentUpdateManyWithoutSalesmanNestedInput
-  passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutClosedOpportunitiesInput = {
@@ -1376,8 +1182,6 @@ export type UserUncheckedUpdateWithoutClosedOpportunitiesInput = {
   emailTemplates?: Prisma.EmailTemplateUncheckedUpdateManyWithoutUserNestedInput
   activities?: Prisma.ActivityUncheckedUpdateManyWithoutUserNestedInput
   assignedSales?: Prisma.SaleUncheckedUpdateManyWithoutSalesmanNestedInput
-  estimateAssignments?: Prisma.EstimateAssignmentUncheckedUpdateManyWithoutSalesmanNestedInput
-  passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAssignedFollowUpsInput = {
@@ -1404,8 +1208,6 @@ export type UserCreateWithoutAssignedFollowUpsInput = {
   emailTemplates?: Prisma.EmailTemplateCreateNestedManyWithoutUserInput
   activities?: Prisma.ActivityCreateNestedManyWithoutUserInput
   assignedSales?: Prisma.SaleCreateNestedManyWithoutSalesmanInput
-  estimateAssignments?: Prisma.EstimateAssignmentCreateNestedManyWithoutSalesmanInput
-  passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAssignedFollowUpsInput = {
@@ -1432,8 +1234,6 @@ export type UserUncheckedCreateWithoutAssignedFollowUpsInput = {
   emailTemplates?: Prisma.EmailTemplateUncheckedCreateNestedManyWithoutUserInput
   activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutUserInput
   assignedSales?: Prisma.SaleUncheckedCreateNestedManyWithoutSalesmanInput
-  estimateAssignments?: Prisma.EstimateAssignmentUncheckedCreateNestedManyWithoutSalesmanInput
-  passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAssignedFollowUpsInput = {
@@ -1476,8 +1276,6 @@ export type UserUpdateWithoutAssignedFollowUpsInput = {
   emailTemplates?: Prisma.EmailTemplateUpdateManyWithoutUserNestedInput
   activities?: Prisma.ActivityUpdateManyWithoutUserNestedInput
   assignedSales?: Prisma.SaleUpdateManyWithoutSalesmanNestedInput
-  estimateAssignments?: Prisma.EstimateAssignmentUpdateManyWithoutSalesmanNestedInput
-  passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAssignedFollowUpsInput = {
@@ -1504,8 +1302,6 @@ export type UserUncheckedUpdateWithoutAssignedFollowUpsInput = {
   emailTemplates?: Prisma.EmailTemplateUncheckedUpdateManyWithoutUserNestedInput
   activities?: Prisma.ActivityUncheckedUpdateManyWithoutUserNestedInput
   assignedSales?: Prisma.SaleUncheckedUpdateManyWithoutSalesmanNestedInput
-  estimateAssignments?: Prisma.EstimateAssignmentUncheckedUpdateManyWithoutSalesmanNestedInput
-  passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutEmailTemplatesInput = {
@@ -1532,8 +1328,6 @@ export type UserCreateWithoutEmailTemplatesInput = {
   assignedFollowUps?: Prisma.FollowUpCreateNestedManyWithoutAssignedToInput
   activities?: Prisma.ActivityCreateNestedManyWithoutUserInput
   assignedSales?: Prisma.SaleCreateNestedManyWithoutSalesmanInput
-  estimateAssignments?: Prisma.EstimateAssignmentCreateNestedManyWithoutSalesmanInput
-  passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutEmailTemplatesInput = {
@@ -1560,8 +1354,6 @@ export type UserUncheckedCreateWithoutEmailTemplatesInput = {
   assignedFollowUps?: Prisma.FollowUpUncheckedCreateNestedManyWithoutAssignedToInput
   activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutUserInput
   assignedSales?: Prisma.SaleUncheckedCreateNestedManyWithoutSalesmanInput
-  estimateAssignments?: Prisma.EstimateAssignmentUncheckedCreateNestedManyWithoutSalesmanInput
-  passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutEmailTemplatesInput = {
@@ -1604,8 +1396,6 @@ export type UserUpdateWithoutEmailTemplatesInput = {
   assignedFollowUps?: Prisma.FollowUpUpdateManyWithoutAssignedToNestedInput
   activities?: Prisma.ActivityUpdateManyWithoutUserNestedInput
   assignedSales?: Prisma.SaleUpdateManyWithoutSalesmanNestedInput
-  estimateAssignments?: Prisma.EstimateAssignmentUpdateManyWithoutSalesmanNestedInput
-  passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutEmailTemplatesInput = {
@@ -1632,8 +1422,6 @@ export type UserUncheckedUpdateWithoutEmailTemplatesInput = {
   assignedFollowUps?: Prisma.FollowUpUncheckedUpdateManyWithoutAssignedToNestedInput
   activities?: Prisma.ActivityUncheckedUpdateManyWithoutUserNestedInput
   assignedSales?: Prisma.SaleUncheckedUpdateManyWithoutSalesmanNestedInput
-  estimateAssignments?: Prisma.EstimateAssignmentUncheckedUpdateManyWithoutSalesmanNestedInput
-  passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutActivitiesInput = {
@@ -1660,8 +1448,6 @@ export type UserCreateWithoutActivitiesInput = {
   assignedFollowUps?: Prisma.FollowUpCreateNestedManyWithoutAssignedToInput
   emailTemplates?: Prisma.EmailTemplateCreateNestedManyWithoutUserInput
   assignedSales?: Prisma.SaleCreateNestedManyWithoutSalesmanInput
-  estimateAssignments?: Prisma.EstimateAssignmentCreateNestedManyWithoutSalesmanInput
-  passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutActivitiesInput = {
@@ -1688,8 +1474,6 @@ export type UserUncheckedCreateWithoutActivitiesInput = {
   assignedFollowUps?: Prisma.FollowUpUncheckedCreateNestedManyWithoutAssignedToInput
   emailTemplates?: Prisma.EmailTemplateUncheckedCreateNestedManyWithoutUserInput
   assignedSales?: Prisma.SaleUncheckedCreateNestedManyWithoutSalesmanInput
-  estimateAssignments?: Prisma.EstimateAssignmentUncheckedCreateNestedManyWithoutSalesmanInput
-  passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutActivitiesInput = {
@@ -1732,8 +1516,6 @@ export type UserUpdateWithoutActivitiesInput = {
   assignedFollowUps?: Prisma.FollowUpUpdateManyWithoutAssignedToNestedInput
   emailTemplates?: Prisma.EmailTemplateUpdateManyWithoutUserNestedInput
   assignedSales?: Prisma.SaleUpdateManyWithoutSalesmanNestedInput
-  estimateAssignments?: Prisma.EstimateAssignmentUpdateManyWithoutSalesmanNestedInput
-  passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutActivitiesInput = {
@@ -1760,8 +1542,6 @@ export type UserUncheckedUpdateWithoutActivitiesInput = {
   assignedFollowUps?: Prisma.FollowUpUncheckedUpdateManyWithoutAssignedToNestedInput
   emailTemplates?: Prisma.EmailTemplateUncheckedUpdateManyWithoutUserNestedInput
   assignedSales?: Prisma.SaleUncheckedUpdateManyWithoutSalesmanNestedInput
-  estimateAssignments?: Prisma.EstimateAssignmentUncheckedUpdateManyWithoutSalesmanNestedInput
-  passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAssignedSalesInput = {
@@ -1788,8 +1568,6 @@ export type UserCreateWithoutAssignedSalesInput = {
   assignedFollowUps?: Prisma.FollowUpCreateNestedManyWithoutAssignedToInput
   emailTemplates?: Prisma.EmailTemplateCreateNestedManyWithoutUserInput
   activities?: Prisma.ActivityCreateNestedManyWithoutUserInput
-  estimateAssignments?: Prisma.EstimateAssignmentCreateNestedManyWithoutSalesmanInput
-  passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAssignedSalesInput = {
@@ -1816,8 +1594,6 @@ export type UserUncheckedCreateWithoutAssignedSalesInput = {
   assignedFollowUps?: Prisma.FollowUpUncheckedCreateNestedManyWithoutAssignedToInput
   emailTemplates?: Prisma.EmailTemplateUncheckedCreateNestedManyWithoutUserInput
   activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutUserInput
-  estimateAssignments?: Prisma.EstimateAssignmentUncheckedCreateNestedManyWithoutSalesmanInput
-  passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAssignedSalesInput = {
@@ -1860,8 +1636,6 @@ export type UserUpdateWithoutAssignedSalesInput = {
   assignedFollowUps?: Prisma.FollowUpUpdateManyWithoutAssignedToNestedInput
   emailTemplates?: Prisma.EmailTemplateUpdateManyWithoutUserNestedInput
   activities?: Prisma.ActivityUpdateManyWithoutUserNestedInput
-  estimateAssignments?: Prisma.EstimateAssignmentUpdateManyWithoutSalesmanNestedInput
-  passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAssignedSalesInput = {
@@ -1888,136 +1662,6 @@ export type UserUncheckedUpdateWithoutAssignedSalesInput = {
   assignedFollowUps?: Prisma.FollowUpUncheckedUpdateManyWithoutAssignedToNestedInput
   emailTemplates?: Prisma.EmailTemplateUncheckedUpdateManyWithoutUserNestedInput
   activities?: Prisma.ActivityUncheckedUpdateManyWithoutUserNestedInput
-  estimateAssignments?: Prisma.EstimateAssignmentUncheckedUpdateManyWithoutSalesmanNestedInput
-  passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
-}
-
-export type UserCreateWithoutEstimateAssignmentsInput = {
-  id?: string
-  name: string
-  username?: string | null
-  email: string
-  passwordHash?: string | null
-  title?: string | null
-  monthlyGoal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  quarterlyGoal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  annualGoal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  role?: $Enums.UserRole
-  status?: $Enums.UserStatus
-  invitationTokenHash?: string | null
-  invitationExpiresAt?: Date | string | null
-  invitedAt?: Date | string | null
-  acceptedAt?: Date | string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  assignedOpportunities?: Prisma.OpportunityCreateNestedManyWithoutAssignedToInput
-  createdOpportunities?: Prisma.OpportunityCreateNestedManyWithoutCreatedByInput
-  closedOpportunities?: Prisma.OpportunityCreateNestedManyWithoutClosedByInput
-  assignedFollowUps?: Prisma.FollowUpCreateNestedManyWithoutAssignedToInput
-  emailTemplates?: Prisma.EmailTemplateCreateNestedManyWithoutUserInput
-  activities?: Prisma.ActivityCreateNestedManyWithoutUserInput
-  assignedSales?: Prisma.SaleCreateNestedManyWithoutSalesmanInput
-  passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
-}
-
-export type UserUncheckedCreateWithoutEstimateAssignmentsInput = {
-  id?: string
-  name: string
-  username?: string | null
-  email: string
-  passwordHash?: string | null
-  title?: string | null
-  monthlyGoal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  quarterlyGoal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  annualGoal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  role?: $Enums.UserRole
-  status?: $Enums.UserStatus
-  invitationTokenHash?: string | null
-  invitationExpiresAt?: Date | string | null
-  invitedAt?: Date | string | null
-  acceptedAt?: Date | string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  assignedOpportunities?: Prisma.OpportunityUncheckedCreateNestedManyWithoutAssignedToInput
-  createdOpportunities?: Prisma.OpportunityUncheckedCreateNestedManyWithoutCreatedByInput
-  closedOpportunities?: Prisma.OpportunityUncheckedCreateNestedManyWithoutClosedByInput
-  assignedFollowUps?: Prisma.FollowUpUncheckedCreateNestedManyWithoutAssignedToInput
-  emailTemplates?: Prisma.EmailTemplateUncheckedCreateNestedManyWithoutUserInput
-  activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutUserInput
-  assignedSales?: Prisma.SaleUncheckedCreateNestedManyWithoutSalesmanInput
-  passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
-}
-
-export type UserCreateOrConnectWithoutEstimateAssignmentsInput = {
-  where: Prisma.UserWhereUniqueInput
-  create: Prisma.XOR<Prisma.UserCreateWithoutEstimateAssignmentsInput, Prisma.UserUncheckedCreateWithoutEstimateAssignmentsInput>
-}
-
-export type UserUpsertWithoutEstimateAssignmentsInput = {
-  update: Prisma.XOR<Prisma.UserUpdateWithoutEstimateAssignmentsInput, Prisma.UserUncheckedUpdateWithoutEstimateAssignmentsInput>
-  create: Prisma.XOR<Prisma.UserCreateWithoutEstimateAssignmentsInput, Prisma.UserUncheckedCreateWithoutEstimateAssignmentsInput>
-  where?: Prisma.UserWhereInput
-}
-
-export type UserUpdateToOneWithWhereWithoutEstimateAssignmentsInput = {
-  where?: Prisma.UserWhereInput
-  data: Prisma.XOR<Prisma.UserUpdateWithoutEstimateAssignmentsInput, Prisma.UserUncheckedUpdateWithoutEstimateAssignmentsInput>
-}
-
-export type UserUpdateWithoutEstimateAssignmentsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  monthlyGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  quarterlyGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  annualGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
-  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
-  invitationTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  invitationExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  invitedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  assignedOpportunities?: Prisma.OpportunityUpdateManyWithoutAssignedToNestedInput
-  createdOpportunities?: Prisma.OpportunityUpdateManyWithoutCreatedByNestedInput
-  closedOpportunities?: Prisma.OpportunityUpdateManyWithoutClosedByNestedInput
-  assignedFollowUps?: Prisma.FollowUpUpdateManyWithoutAssignedToNestedInput
-  emailTemplates?: Prisma.EmailTemplateUpdateManyWithoutUserNestedInput
-  activities?: Prisma.ActivityUpdateManyWithoutUserNestedInput
-  assignedSales?: Prisma.SaleUpdateManyWithoutSalesmanNestedInput
-  passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
-}
-
-export type UserUncheckedUpdateWithoutEstimateAssignmentsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  monthlyGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  quarterlyGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  annualGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
-  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
-  invitationTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  invitationExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  invitedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  assignedOpportunities?: Prisma.OpportunityUncheckedUpdateManyWithoutAssignedToNestedInput
-  createdOpportunities?: Prisma.OpportunityUncheckedUpdateManyWithoutCreatedByNestedInput
-  closedOpportunities?: Prisma.OpportunityUncheckedUpdateManyWithoutClosedByNestedInput
-  assignedFollowUps?: Prisma.FollowUpUncheckedUpdateManyWithoutAssignedToNestedInput
-  emailTemplates?: Prisma.EmailTemplateUncheckedUpdateManyWithoutUserNestedInput
-  activities?: Prisma.ActivityUncheckedUpdateManyWithoutUserNestedInput
-  assignedSales?: Prisma.SaleUncheckedUpdateManyWithoutSalesmanNestedInput
-  passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
 }
 
 
@@ -2033,7 +1677,6 @@ export type UserCountOutputType = {
   emailTemplates: number
   activities: number
   assignedSales: number
-  estimateAssignments: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2044,7 +1687,6 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   emailTemplates?: boolean | UserCountOutputTypeCountEmailTemplatesArgs
   activities?: boolean | UserCountOutputTypeCountActivitiesArgs
   assignedSales?: boolean | UserCountOutputTypeCountAssignedSalesArgs
-  estimateAssignments?: boolean | UserCountOutputTypeCountEstimateAssignmentsArgs
 }
 
 /**
@@ -2106,13 +1748,6 @@ export type UserCountOutputTypeCountAssignedSalesArgs<ExtArgs extends runtime.Ty
   where?: Prisma.SaleWhereInput
 }
 
-/**
- * UserCountOutputType without action
- */
-export type UserCountOutputTypeCountEstimateAssignmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.EstimateAssignmentWhereInput
-}
-
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -2139,8 +1774,6 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   emailTemplates?: boolean | Prisma.User$emailTemplatesArgs<ExtArgs>
   activities?: boolean | Prisma.User$activitiesArgs<ExtArgs>
   assignedSales?: boolean | Prisma.User$assignedSalesArgs<ExtArgs>
-  estimateAssignments?: boolean | Prisma.User$estimateAssignmentsArgs<ExtArgs>
-  passwordResetToken?: boolean | Prisma.User$passwordResetTokenArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -2213,8 +1846,6 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   emailTemplates?: boolean | Prisma.User$emailTemplatesArgs<ExtArgs>
   activities?: boolean | Prisma.User$activitiesArgs<ExtArgs>
   assignedSales?: boolean | Prisma.User$assignedSalesArgs<ExtArgs>
-  estimateAssignments?: boolean | Prisma.User$estimateAssignmentsArgs<ExtArgs>
-  passwordResetToken?: boolean | Prisma.User$passwordResetTokenArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -2230,8 +1861,6 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     emailTemplates: Prisma.$EmailTemplatePayload<ExtArgs>[]
     activities: Prisma.$ActivityPayload<ExtArgs>[]
     assignedSales: Prisma.$SalePayload<ExtArgs>[]
-    estimateAssignments: Prisma.$EstimateAssignmentPayload<ExtArgs>[]
-    passwordResetToken: Prisma.$PasswordResetTokenPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2652,8 +2281,6 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   emailTemplates<T extends Prisma.User$emailTemplatesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$emailTemplatesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EmailTemplatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   activities<T extends Prisma.User$activitiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$activitiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ActivityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   assignedSales<T extends Prisma.User$assignedSalesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$assignedSalesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SalePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  estimateAssignments<T extends Prisma.User$estimateAssignmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$estimateAssignmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EstimateAssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  passwordResetToken<T extends Prisma.User$passwordResetTokenArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$passwordResetTokenArgs<ExtArgs>>): Prisma.Prisma__PasswordResetTokenClient<runtime.Types.Result.GetResult<Prisma.$PasswordResetTokenPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3258,49 +2885,6 @@ export type User$assignedSalesArgs<ExtArgs extends runtime.Types.Extensions.Inte
   take?: number
   skip?: number
   distinct?: Prisma.SaleScalarFieldEnum | Prisma.SaleScalarFieldEnum[]
-}
-
-/**
- * User.estimateAssignments
- */
-export type User$estimateAssignmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the EstimateAssignment
-   */
-  select?: Prisma.EstimateAssignmentSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the EstimateAssignment
-   */
-  omit?: Prisma.EstimateAssignmentOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.EstimateAssignmentInclude<ExtArgs> | null
-  where?: Prisma.EstimateAssignmentWhereInput
-  orderBy?: Prisma.EstimateAssignmentOrderByWithRelationInput | Prisma.EstimateAssignmentOrderByWithRelationInput[]
-  cursor?: Prisma.EstimateAssignmentWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.EstimateAssignmentScalarFieldEnum | Prisma.EstimateAssignmentScalarFieldEnum[]
-}
-
-/**
- * User.passwordResetToken
- */
-export type User$passwordResetTokenArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the PasswordResetToken
-   */
-  select?: Prisma.PasswordResetTokenSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the PasswordResetToken
-   */
-  omit?: Prisma.PasswordResetTokenOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.PasswordResetTokenInclude<ExtArgs> | null
-  where?: Prisma.PasswordResetTokenWhereInput
 }
 
 /**

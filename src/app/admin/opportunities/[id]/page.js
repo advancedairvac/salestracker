@@ -59,7 +59,7 @@ export default async function OpportunityDetailsPage({ params }) {
 
   const isOwnOpportunity = opportunityOwner.assignedToId === user.id;
   const opportunityListLabel = isOwnOpportunity
-    ? "My Opportunity"
+    ? "My Opportunities"
     : `${opportunityOwner.assignedTo?.name || "Unassigned"} Opportunity`;
 
   return (

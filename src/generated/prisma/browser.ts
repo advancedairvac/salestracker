@@ -23,11 +23,6 @@ export * from './enums.ts';
  */
 export type User = Prisma.UserModel
 /**
- * Model PasswordResetToken
- * 
- */
-export type PasswordResetToken = Prisma.PasswordResetTokenModel
-/**
  * Model Customer
  * 
  */
@@ -67,8 +62,3 @@ export type Activity = Prisma.ActivityModel
  * 
  */
 export type Sale = Prisma.SaleModel
-/**
- * Model EstimateAssignment
- * 
- */
-export type EstimateAssignment = Prisma.EstimateAssignmentModel
