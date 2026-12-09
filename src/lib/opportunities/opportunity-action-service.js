@@ -453,10 +453,18 @@ export async function updateFollowUpModeService({
             };
           }
 
-          if (existingManual.status !== "PENDING") {
-            throw new Error(
-              "The existing manual follow-up is no longer pending. A new manual follow-up cannot be created in this schedule.",
-            );
+          // A completed manual reminder can be used again when switching back
+          // to Manual, but only while its saved date is still in the future.
+          // Otherwise ask for a fresh date instead of reactivating a past one.
+          if (
+            existingManual.status !== "PENDING" &&
+            existingManual.dueAt <= new Date()
+          ) {
+            return {
+              needsDate: true,
+              nextFollowUpAt: null,
+              manualDateTime: null,
+            };
           }
 
           // Deactivate pending standard follow-ups.
@@ -482,7 +490,15 @@ export async function updateFollowUpModeService({
               type: "CALL",
               sequence: 6,
               assignedToId: opportunity.assignedToId,
+              status: "PENDING",
               isActive: true,
+              completedAt: null,
+              notificationSentAt: null,
+              nextRetryAt: null,
+              lastNotificationError: null,
+              ...(existingManual.status !== "PENDING"
+                ? { maxAttempts: existingManual.notificationAttempts + 3 }
+                : {}),
             },
           });
         }
@@ -506,12 +522,6 @@ export async function updateFollowUpModeService({
           });
 
           if (existingManual) {
-            if (existingManual.status !== "PENDING") {
-              throw new Error(
-                "The existing manual follow-up is no longer pending. A new manual follow-up cannot be created in this schedule.",
-              );
-            }
-
             await tx.followUp.update({
               where: {
                 id: existingManual.id,
@@ -522,7 +532,15 @@ export async function updateFollowUpModeService({
                 sequence: 6,
                 dueAt: manualFollowUpDate,
                 assignedToId: opportunity.assignedToId,
+                status: "PENDING",
                 isActive: true,
+                completedAt: null,
+                notificationSentAt: null,
+                nextRetryAt: null,
+                lastNotificationError: null,
+                ...(existingManual.status !== "PENDING"
+                  ? { maxAttempts: existingManual.notificationAttempts + 3 }
+                  : {}),
                 notes: "Manual CALL follow-up scheduled.",
               },
             });
