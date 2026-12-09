@@ -1,6 +1,6 @@
 
 export const metadata = {
-  title: "Salesman Management | Sales Tracker",
+  title: "Salesman Management",
 };
 
 export default function SalesmanManagementPage() {

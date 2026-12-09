@@ -4,7 +4,7 @@ import EstimateCardsList from "@/components/settings/estimate-configuration/esti
 import { getEstimateConfigurationData } from "@/lib/dashboard/estimate-configuration-data";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Estimate Configuration | Sales Tracker" };
+export const metadata = { title: "Estimate Configuration" };
 
 async function EstimateConfigurationSection({ searchParams }) {
   try {

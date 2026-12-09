@@ -28,9 +28,13 @@ import MobileEditAction from "@/components/layout/mobile-edit-action";
 import SummarySkeleton from "@/components/ui/skeleton/summary-skeleton";
 import TableSkeleton from "@/components/ui/skeleton/table-skeleton";
 
-export const metadata = {
-  title: "Salesman Details",
-};
+export async function generateMetadata({ params }) {
+  const [{ id }, user] = await Promise.all([params, getAuthenticatedUser()]);
+
+  return {
+    title: user?.role === "ADMIN" && user.id === id ? "My Profile" : "Salesman Details",
+  };
+}
 
 export const dynamic = "force-dynamic";
 

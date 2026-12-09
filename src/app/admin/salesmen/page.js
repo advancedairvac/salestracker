@@ -24,7 +24,7 @@ import Breadcrumbs from "@/components/ui/breadcrumbs";
 import PageTagline from "@/components/ui/page-tagline";
 
 export const metadata = {
-  title: "Sales Team | Sales Tracker",
+  title: "Sales Team",
 };
 
 // ============================================

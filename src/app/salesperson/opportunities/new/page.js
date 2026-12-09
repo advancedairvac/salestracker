@@ -7,7 +7,7 @@ import PageTagline from "@/components/ui/page-tagline";
 import NewEditOpportunity from "@/components/dashboard/newEdit-opportunity";
 
 export const metadata = {
-  title: "New Opportunity | Sales Tracker",
+  title: "New Opportunity",
 };
 
 // --------------------------------------------

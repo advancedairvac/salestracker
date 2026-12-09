@@ -5,7 +5,7 @@ import AppFooter from "@/components/layout/app-footer";
 import ForgotPasswordForm from "@/components/login/forgot-password-form";
 
 export const metadata = {
-  title: "Forgot Password | Sales Tracker",
+  title: "Forgot Password",
   description: "Recover access to your Advanced Sales Tracker account.",
 };
 

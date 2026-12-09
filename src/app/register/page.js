@@ -10,7 +10,7 @@ import AppFooter from "@/components/layout/app-footer";
 import RegisterForm from "@/components/login/register-form";
 
 export const metadata = {
-  title: "Complete Registration | Sales Tracker",
+  title: "Complete Registration",
   description: "Complete your Sales Tracker account registration.",
 };
 

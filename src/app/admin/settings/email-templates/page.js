@@ -10,7 +10,7 @@ import PageTagline from "@/components/ui/page-tagline";
 import EmailTemplatesContent from "@/components/settings/email-templates/email-templates-content";
 
 export const metadata = {
-  title: "Email Templates | Sales Tracker",
+  title: "Email Templates",
 };
 
 const TEMPLATE_ORDER = [

@@ -26,7 +26,7 @@ import SummarySkeleton from "@/components/ui/skeleton/summary-skeleton";
 import TableSkeleton from "@/components/ui/skeleton/table-skeleton";
 
 export const metadata = {
-  title: "My Sales Overview",
+  title: "My Profile",
 };
 
 export const dynamic = "force-dynamic";

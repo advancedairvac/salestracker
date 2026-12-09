@@ -9,7 +9,7 @@ import PageTagline from "@/components/ui/page-tagline";
 import NewEditSalesman from "@/components/dashboard/newEdit-salesman";
 
 export const metadata = {
-  title: "New Salesman | Sales Tracker",
+  title: "New Salesman",
 };
 
 export default async function NewSalesmanPage() {

@@ -2,7 +2,7 @@ import { redirect } from "next/navigation";
 import { getAuthenticatedUser } from "@/lib/auth";
 import CommissionRuleContent from "@/components/settings/commission-rule-content";
 
-export const metadata = { title: "Commission Rule | Sales Tracker" };
+export const metadata = { title: "Commission Rule" };
 
 export default async function AdminCommissionRulePage() {
   const user = await getAuthenticatedUser();

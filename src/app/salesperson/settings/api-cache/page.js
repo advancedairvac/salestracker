@@ -1,7 +1,7 @@
 import Breadcrumbs from "@/components/ui/breadcrumbs";
 import SettingsContent from "@/components/settings/settings-content";
 
-export const metadata = { title: "API Cache | Sales Tracker" };
+export const metadata = { title: "API Cache" };
 
 export default function SalespersonApiCachePage() {
   return (

@@ -7,7 +7,7 @@ import AppFooter from "@/components/layout/app-footer";
 import ResetPasswordForm from "@/components/login/reset-password-form";
 
 export const metadata = {
-  title: "Reset Password | Sales Tracker",
+  title: "Reset Password",
   description: "Choose a new password for your Sales Tracker account.",
 };
 

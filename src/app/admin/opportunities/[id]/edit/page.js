@@ -11,7 +11,7 @@ import Breadcrumbs from "@/components/ui/breadcrumbs";
 import PageTagline from "@/components/ui/page-tagline";
 
 export const metadata = {
-  title: "Edit Opportunity | Sales Tracker",
+  title: "Edit Opportunity",
 };
 
 /* -------------------------------------------------------

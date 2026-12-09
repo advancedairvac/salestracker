@@ -15,7 +15,7 @@ import PageTagline from "@/components/ui/page-tagline";
 import NewEditSalesman from "@/components/dashboard/newEdit-salesman";
 
 export const metadata = {
-  title: "Edit Profile | Sales Tracker",
+  title: "Edit Profile",
 };
 
 export default async function EditSalesmanPage({ params }) {

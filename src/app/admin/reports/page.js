@@ -8,7 +8,7 @@ import PageTagline from "@/components/ui/page-tagline";
 import GenerateReportForm from "@/components/dashboard/generateReport-form";
 
 export const metadata = {
-  title: "Report | Sales Tracker",
+  title: "Report",
 };
 
 export default async function ReportsPage() {

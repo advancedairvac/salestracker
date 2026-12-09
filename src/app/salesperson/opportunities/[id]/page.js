@@ -10,7 +10,7 @@ import PageTagline from "@/components/ui/page-tagline";
 import OpportunityDetailsSkeleton from "@/components/ui/skeleton/opportunity-details-skeleton";
 
 export const metadata = {
-  title: "Opportunity Details | Sales Tracker",
+  title: "Opportunity Details",
 };
 
 async function SalespersonOpportunityDetailsSection({ userId, id }) {
