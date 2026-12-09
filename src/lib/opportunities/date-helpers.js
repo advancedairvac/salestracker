@@ -1,4 +1,5 @@
 export { addDays } from "@/lib/date/date-utils";
+import { getZonedDateTimeUtc } from "@/lib/date/pacific-time";
 
 export function parseDate(value) {
   if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
@@ -22,11 +23,17 @@ export function parseDate(value) {
 export function parseManualFollowUpDate(value) {
   const date = parseDate(value);
 
-  if (!date) return null;
+  if (!date) {
+    // Accept an absolute timestamp from clients running an older bundle.
+    if (typeof value !== "string" || !/(?:Z|[+-]\d{2}:?\d{2})$/i.test(value)) {
+      return null;
+    }
 
-  date.setHours(7, 30, 0, 0);
+    const absoluteDate = new Date(value);
+    return Number.isNaN(absoluteDate.getTime()) ? null : absoluteDate;
+  }
 
-  return date;
+  return getZonedDateTimeUtc(value, 7, 30);
 }
 
 export function addHours(date, hours) {

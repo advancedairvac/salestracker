@@ -6,6 +6,11 @@ import { useRouter } from "next/navigation";
 import Input from "@/components/ui/input";
 import DatePicker from "@/components/ui/date-picker";
 import Toggle from "@/components/ui/toggle";
+import {
+  getDateValueInTimeZone,
+  getZonedDateTimeUtc,
+  PACIFIC_TIME_ZONE,
+} from "@/lib/date/pacific-time";
 
 // ============================================
 // HELPERS
@@ -19,6 +24,7 @@ function formatDate(date) {
     month: "short",
     day: "numeric",
     year: "numeric",
+    timeZone: PACIFIC_TIME_ZONE,
   });
 }
 
@@ -29,43 +35,33 @@ function formatTime(date) {
     hour: "numeric",
     minute: "2-digit",
     hour12: true,
+    timeZone: PACIFIC_TIME_ZONE,
   });
 }
 
-function getLocalDateValue(date = new Date()) {
-  const value = new Date(date);
+const getLocalDateValue = (date = new Date()) => getDateValueInTimeZone(date);
 
-  if (Number.isNaN(value.getTime())) return "";
+const getPacificDateTimeAt730 = (date) =>
+  date ? getZonedDateTimeUtc(date, 7, 30) : null;
 
-  const year = value.getFullYear();
-  const month = String(value.getMonth() + 1).padStart(2, "0");
-  const day = String(value.getDate()).padStart(2, "0");
-
-  return `${year}-${month}-${day}`;
-}
-
-function getLocalDateTimeAt730(date) {
-  if (!date) return null;
-
-  const value = new Date(`${date}T07:30:00`);
-
-  return Number.isNaN(value.getTime()) ? null : value;
+function addOneCalendarDay(dateValue) {
+  const [year, month, day] = dateValue.split("-").map(Number);
+  return getDateValueInTimeZone(
+    new Date(Date.UTC(year, month - 1, day + 1)),
+    "UTC",
+  );
 }
 
 function getEarliestFollowUpDate() {
   const now = new Date();
-  const todayAt730 = new Date(now);
-
-  todayAt730.setHours(7, 30, 0, 0);
+  const today = getDateValueInTimeZone(now);
+  const todayAt730 = getZonedDateTimeUtc(today, 7, 30);
 
   if (todayAt730 <= now) {
-    const tomorrow = new Date(now);
-    tomorrow.setDate(tomorrow.getDate() + 1);
-
-    return getLocalDateValue(tomorrow);
+    return addOneCalendarDay(today);
   }
 
-  return getLocalDateValue(now);
+  return today;
 }
 
 function isOverdue(date) {
@@ -295,7 +291,7 @@ export default function OpportunityActions({
       return;
     }
 
-    const selectedDate = getLocalDateTimeAt730(manualDate);
+    const selectedDate = getZonedDateTimeUtc(manualDate, 7, 30);
 
     if (!selectedDate) {
       setError("Please select a valid follow-up date.");
@@ -312,14 +308,12 @@ export default function OpportunityActions({
     setError("");
     setSuccess("");
 
-    const selectedDateISO = selectedDate.toISOString();
-
     startTransition(async () => {
       try {
         const result = await updateFollowUpModeAction(
           opportunity.id,
           "MANUAL",
-          selectedDateISO,
+          manualDate,
         );
 
         if (!result?.success) {
@@ -331,12 +325,11 @@ export default function OpportunityActions({
 
         setMode("MANUAL");
 
-        const savedDateTime =
-          result.manualDateTime || selectedDateISO;
+        const savedDateTime = result.manualDateTime;
 
         setSavedManualDateTime(savedDateTime);
         setManualDate(getLocalDateValue(savedDateTime));
-        setNextFollowUpAt(result.nextFollowUpAt || selectedDateISO);
+        setNextFollowUpAt(result.nextFollowUpAt || savedDateTime);
 
         setShowEditor(false);
         setSuccess("Manual follow-up date saved. Time: 7:30 AM.");
@@ -423,7 +416,7 @@ export default function OpportunityActions({
         return;
       }
 
-      const selectedDate = getLocalDateTimeAt730(reopenDate);
+      const selectedDate = getPacificDateTimeAt730(reopenDate);
 
       if (!selectedDate) {
         setStatusError("Please select a valid reopening date.");

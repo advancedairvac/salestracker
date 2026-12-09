@@ -109,7 +109,7 @@ function createExampleData() {
   const opportunity = {
     jobType: "2 PUMPS + KIT [MISSION VALLEY]",
     value: 21400,
-    createdAt: new Date("2026-10-28T00:00:00"),
+    createdAt: new Date("2026-10-28T20:00:00.000Z"),
     assignedTo: {
       name: "Troy Hollinger",
     },
@@ -124,7 +124,7 @@ function createExampleData() {
 
   const followUp = {
     eventType: "H24",
-    dueAt: new Date("2026-10-30T07:30:00"),
+    dueAt: new Date("2026-10-30T14:30:00.000Z"),
   };
 
   return {

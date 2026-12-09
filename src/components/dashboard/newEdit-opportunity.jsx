@@ -8,6 +8,10 @@ import Toggle from "@/components/ui/toggle";
 import CustomerSearch from "@/components/ui/customer-search";
 import { getCustomerDisplayName } from "@/lib/format/customer-name";
 import {
+  getDateValueInTimeZone,
+  getZonedDateTimeUtc,
+} from "@/lib/date/pacific-time";
+import {
   CUSTOMER_CACHE_TTL_MS,
   getCustomersCache,
   subscribeToCustomerCache,
@@ -53,16 +57,26 @@ function formatDateInput(value) {
 
 function getEarliestManualFollowUpDate() {
   const now = new Date();
-  const todayAt730 = new Date(now);
-  todayAt730.setHours(7, 30, 0, 0);
+  const today = getDateValueInTimeZone(now);
+  const todayAt730 = getZonedDateTimeUtc(today, 7, 30);
 
   if (todayAt730 <= now) {
-    const tomorrow = new Date(now);
-    tomorrow.setDate(tomorrow.getDate() + 1);
-    return formatDateInput(tomorrow);
+    const [year, month, day] = today.split("-").map(Number);
+    const tomorrow = new Date(Date.UTC(year, month - 1, day + 1));
+    return getDateValueInTimeZone(tomorrow, "UTC");
   }
 
-  return formatDateInput(now);
+  return today;
+}
+
+function formatPacificDateInput(value) {
+  if (!value) return "";
+  if (typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value)) {
+    return value;
+  }
+
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? "" : getDateValueInTimeZone(date);
 }
 
 function prepareInitialValues(today, initialValues, user) {
@@ -94,7 +108,7 @@ function prepareInitialValues(today, initialValues, user) {
         : ""),
     assignedToId: initialValues?.assignedToId || user?.id || "",
     followUpMode: initialValues?.followUpMode || "STANDARD",
-    followUpDate: formatDateInput(initialValues?.followUpDate),
+    followUpDate: formatPacificDateInput(initialValues?.followUpDate),
   };
 }
 

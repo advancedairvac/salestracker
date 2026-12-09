@@ -1,6 +1,7 @@
 import { escapeHtml } from "@/lib/email/html-escape";
 import { formatCurrency } from "@/lib/format/currency";
 import { getCustomerDisplayName } from "@/lib/format/customer-name";
+import { PACIFIC_TIME_ZONE } from "@/lib/date/pacific-time";
 
 const DEFAULT_MESSAGES = {
   H24: "Morning, did you get those couple emails from yesterday?",
@@ -19,6 +20,7 @@ function formatDate(date) {
     month: "short",
     day: "numeric",
     year: "numeric",
+    timeZone: PACIFIC_TIME_ZONE,
   }).format(new Date(date));
 }
 
@@ -38,12 +40,14 @@ function formatDateTime(date) {
       month: "short",
       day: "numeric",
       year: "numeric",
+    timeZone: PACIFIC_TIME_ZONE,
     }).format(value),
 
     time: new Intl.DateTimeFormat("en-US", {
       hour: "numeric",
       minute: "2-digit",
       hour12: true,
+      timeZone: PACIFIC_TIME_ZONE,
     }).format(value),
   };
 }

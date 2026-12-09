@@ -2,7 +2,15 @@
 import { prisma } from "@/lib/prisma";
 
 import { getStandardFollowUps } from "@/lib/opportunities/follow-up-schedule";
+import { parseManualFollowUpDate } from "@/lib/opportunities/date-helpers";
 import { autoAssignServiceTitanJob } from "@/lib/automations/titanJobs/auto-assign";
+
+function parseDateTime(value) {
+  if (typeof value !== "string" || !value.trim()) return null;
+
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? null : date;
+}
 
 // ============================================
 // SHARED ACCESS VALIDATION
@@ -45,16 +53,6 @@ async function getAuthorizedOpportunity(user, opportunityId) {
 // ============================================
 // DATE HELPER
 // ============================================
-
-function parseDateTime(value) {
-  if (typeof value !== "string" || !value.trim()) {
-    return null;
-  }
-
-  const date = new Date(value);
-
-  return Number.isNaN(date.getTime()) ? null : date;
-}
 
 // ============================================
 // CLOSE OPPORTUNITY SERVICE
@@ -318,7 +316,7 @@ export async function updateFollowUpModeService({
     // ======================================
 
     if (mode === "MANUAL" && manualDateTime) {
-      manualFollowUpDate = parseDateTime(manualDateTime);
+      manualFollowUpDate = parseManualFollowUpDate(manualDateTime);
 
       if (!manualFollowUpDate) {
         return {
