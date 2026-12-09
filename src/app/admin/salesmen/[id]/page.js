@@ -204,7 +204,8 @@ export default async function SalesmanDetailsPage({ params, searchParams }) {
   }
 
   // ============================================
-  // CLOSE RATE: created opportunities closed as WON or LOST.
+  // CLOSE RATE: assigned opportunities in the selected opportunity-date range
+  // that are closed as WON.
   const closeRateStatsByMember = await getOpportunityCloseRateStats({
     memberIds: [salesman.id],
     start: dateRange.start,

@@ -1,6 +1,6 @@
 import { prisma } from "@/lib/prisma";
 
-const CLOSED_OPPORTUNITY_STATUSES = ["WON", "LOST"];
+const CLOSED_OPPORTUNITY_STATUSES = ["WON"];
 
 export async function getOpportunityCloseRateStats({
   memberIds = [],
@@ -21,10 +21,10 @@ export async function getOpportunityCloseRateStats({
   }
 
   const groupedOpportunities = await prisma.opportunity.groupBy({
-    by: ["createdById", "status"],
+    by: ["assignedToId", "status"],
     where: {
-      createdById: { in: uniqueMemberIds },
-      createdAt: {
+      assignedToId: { in: uniqueMemberIds },
+      opportunityDate: {
         gte: start,
         lt: endExclusive,
       },
@@ -40,7 +40,7 @@ export async function getOpportunityCloseRateStats({
   );
 
   for (const row of groupedOpportunities) {
-    const stats = countsByMember.get(row.createdById);
+    const stats = countsByMember.get(row.assignedToId);
     if (!stats) continue;
 
     const count = row._count._all;
