@@ -11,7 +11,7 @@ import PageTagline from "@/components/ui/page-tagline";
 import MyOpportunitiesSkeleton from "@/components/ui/skeleton/my-opportunities-skeleton";
 
 export const metadata = {
-  title: "My Opportunities | Sales Tracker",
+  title: "My Opportunities",
 };
 
 // ============================================

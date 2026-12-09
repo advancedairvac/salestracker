@@ -8,7 +8,7 @@ import AdminOpportunitiesList from "@/components/dashboard/admin-opportunities-l
 import MyOpportunitiesSkeleton from "@/components/ui/skeleton/my-opportunities-skeleton";
 
 export const metadata = {
-  title: "My Opportunities | Sales Tracker",
+  title: "My Opportunities",
 };
 
 export default async function OpportunitiesPage() {
