@@ -9,6 +9,7 @@
  * 🟢 You can import this file directly.
  */
 export type * from './models/User.ts'
+export type * from './models/PasswordResetToken.ts'
 export type * from './models/Customer.ts'
 export type * from './models/Opportunity.ts'
 export type * from './models/FollowUpSchedule.ts'
@@ -17,4 +18,5 @@ export type * from './models/NotificationLog.ts'
 export type * from './models/EmailTemplate.ts'
 export type * from './models/Activity.ts'
 export type * from './models/Sale.ts'
+export type * from './models/EstimateAssignment.ts'
 export type * from './commonInputTypes.ts'

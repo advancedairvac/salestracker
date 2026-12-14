@@ -52,6 +52,7 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   User: 'User',
+  PasswordResetToken: 'PasswordResetToken',
   Customer: 'Customer',
   Opportunity: 'Opportunity',
   FollowUpSchedule: 'FollowUpSchedule',
@@ -59,7 +60,8 @@ export const ModelName = {
   NotificationLog: 'NotificationLog',
   EmailTemplate: 'EmailTemplate',
   Activity: 'Activity',
-  Sale: 'Sale'
+  Sale: 'Sale',
+  EstimateAssignment: 'EstimateAssignment'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -101,6 +103,17 @@ export const UserScalarFieldEnum = {
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
 
 
+export const PasswordResetTokenScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  tokenHash: 'tokenHash',
+  expiresAt: 'expiresAt',
+  createdAt: 'createdAt'
+} as const
+
+export type PasswordResetTokenScalarFieldEnum = (typeof PasswordResetTokenScalarFieldEnum)[keyof typeof PasswordResetTokenScalarFieldEnum]
+
+
 export const CustomerScalarFieldEnum = {
   id: 'id',
   stCustomerId: 'stCustomerId',
@@ -127,6 +140,7 @@ export const OpportunityScalarFieldEnum = {
   opportunityDate: 'opportunityDate',
   jobType: 'jobType',
   textMessage: 'textMessage',
+  noteToSelf: 'noteToSelf',
   value: 'value',
   source: 'source',
   status: 'status',
@@ -241,12 +255,26 @@ export const SaleScalarFieldEnum = {
   serviceTitanJobId: 'serviceTitanJobId',
   salesmanId: 'salesmanId',
   source: 'source',
+  autoAssigned: 'autoAssigned',
   commissionEstimate: 'commissionEstimate',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type SaleScalarFieldEnum = (typeof SaleScalarFieldEnum)[keyof typeof SaleScalarFieldEnum]
+
+
+export const EstimateAssignmentScalarFieldEnum = {
+  id: 'id',
+  serviceTitanEstimateId: 'serviceTitanEstimateId',
+  salesmanId: 'salesmanId',
+  source: 'source',
+  commissionEstimate: 'commissionEstimate',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type EstimateAssignmentScalarFieldEnum = (typeof EstimateAssignmentScalarFieldEnum)[keyof typeof EstimateAssignmentScalarFieldEnum]
 
 
 export const SortOrder = {

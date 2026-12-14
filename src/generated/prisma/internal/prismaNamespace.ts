@@ -398,6 +398,7 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 
 export const ModelName = {
   User: 'User',
+  PasswordResetToken: 'PasswordResetToken',
   Customer: 'Customer',
   Opportunity: 'Opportunity',
   FollowUpSchedule: 'FollowUpSchedule',
@@ -405,7 +406,8 @@ export const ModelName = {
   NotificationLog: 'NotificationLog',
   EmailTemplate: 'EmailTemplate',
   Activity: 'Activity',
-  Sale: 'Sale'
+  Sale: 'Sale',
+  EstimateAssignment: 'EstimateAssignment'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -421,7 +423,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "customer" | "opportunity" | "followUpSchedule" | "followUp" | "notificationLog" | "emailTemplate" | "activity" | "sale"
+    modelProps: "user" | "passwordResetToken" | "customer" | "opportunity" | "followUpSchedule" | "followUp" | "notificationLog" | "emailTemplate" | "activity" | "sale" | "estimateAssignment"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -496,6 +498,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.UserCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.UserCountAggregateOutputType> | number
+        }
+      }
+    }
+    PasswordResetToken: {
+      payload: Prisma.$PasswordResetTokenPayload<ExtArgs>
+      fields: Prisma.PasswordResetTokenFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PasswordResetTokenFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PasswordResetTokenPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PasswordResetTokenFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PasswordResetTokenPayload>
+        }
+        findFirst: {
+          args: Prisma.PasswordResetTokenFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PasswordResetTokenPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PasswordResetTokenFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PasswordResetTokenPayload>
+        }
+        findMany: {
+          args: Prisma.PasswordResetTokenFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PasswordResetTokenPayload>[]
+        }
+        create: {
+          args: Prisma.PasswordResetTokenCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PasswordResetTokenPayload>
+        }
+        createMany: {
+          args: Prisma.PasswordResetTokenCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PasswordResetTokenCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PasswordResetTokenPayload>[]
+        }
+        delete: {
+          args: Prisma.PasswordResetTokenDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PasswordResetTokenPayload>
+        }
+        update: {
+          args: Prisma.PasswordResetTokenUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PasswordResetTokenPayload>
+        }
+        deleteMany: {
+          args: Prisma.PasswordResetTokenDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PasswordResetTokenUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PasswordResetTokenUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PasswordResetTokenPayload>[]
+        }
+        upsert: {
+          args: Prisma.PasswordResetTokenUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PasswordResetTokenPayload>
+        }
+        aggregate: {
+          args: Prisma.PasswordResetTokenAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePasswordResetToken>
+        }
+        groupBy: {
+          args: Prisma.PasswordResetTokenGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PasswordResetTokenGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PasswordResetTokenCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PasswordResetTokenCountAggregateOutputType> | number
         }
       }
     }
@@ -1091,6 +1167,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    EstimateAssignment: {
+      payload: Prisma.$EstimateAssignmentPayload<ExtArgs>
+      fields: Prisma.EstimateAssignmentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.EstimateAssignmentFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EstimateAssignmentPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.EstimateAssignmentFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EstimateAssignmentPayload>
+        }
+        findFirst: {
+          args: Prisma.EstimateAssignmentFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EstimateAssignmentPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.EstimateAssignmentFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EstimateAssignmentPayload>
+        }
+        findMany: {
+          args: Prisma.EstimateAssignmentFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EstimateAssignmentPayload>[]
+        }
+        create: {
+          args: Prisma.EstimateAssignmentCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EstimateAssignmentPayload>
+        }
+        createMany: {
+          args: Prisma.EstimateAssignmentCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.EstimateAssignmentCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EstimateAssignmentPayload>[]
+        }
+        delete: {
+          args: Prisma.EstimateAssignmentDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EstimateAssignmentPayload>
+        }
+        update: {
+          args: Prisma.EstimateAssignmentUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EstimateAssignmentPayload>
+        }
+        deleteMany: {
+          args: Prisma.EstimateAssignmentDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.EstimateAssignmentUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.EstimateAssignmentUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EstimateAssignmentPayload>[]
+        }
+        upsert: {
+          args: Prisma.EstimateAssignmentUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EstimateAssignmentPayload>
+        }
+        aggregate: {
+          args: Prisma.EstimateAssignmentAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateEstimateAssignment>
+        }
+        groupBy: {
+          args: Prisma.EstimateAssignmentGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.EstimateAssignmentGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.EstimateAssignmentCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.EstimateAssignmentCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1153,6 +1303,17 @@ export const UserScalarFieldEnum = {
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
 
 
+export const PasswordResetTokenScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  tokenHash: 'tokenHash',
+  expiresAt: 'expiresAt',
+  createdAt: 'createdAt'
+} as const
+
+export type PasswordResetTokenScalarFieldEnum = (typeof PasswordResetTokenScalarFieldEnum)[keyof typeof PasswordResetTokenScalarFieldEnum]
+
+
 export const CustomerScalarFieldEnum = {
   id: 'id',
   stCustomerId: 'stCustomerId',
@@ -1179,6 +1340,7 @@ export const OpportunityScalarFieldEnum = {
   opportunityDate: 'opportunityDate',
   jobType: 'jobType',
   textMessage: 'textMessage',
+  noteToSelf: 'noteToSelf',
   value: 'value',
   source: 'source',
   status: 'status',
@@ -1293,12 +1455,26 @@ export const SaleScalarFieldEnum = {
   serviceTitanJobId: 'serviceTitanJobId',
   salesmanId: 'salesmanId',
   source: 'source',
+  autoAssigned: 'autoAssigned',
   commissionEstimate: 'commissionEstimate',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type SaleScalarFieldEnum = (typeof SaleScalarFieldEnum)[keyof typeof SaleScalarFieldEnum]
+
+
+export const EstimateAssignmentScalarFieldEnum = {
+  id: 'id',
+  serviceTitanEstimateId: 'serviceTitanEstimateId',
+  salesmanId: 'salesmanId',
+  source: 'source',
+  commissionEstimate: 'commissionEstimate',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type EstimateAssignmentScalarFieldEnum = (typeof EstimateAssignmentScalarFieldEnum)[keyof typeof EstimateAssignmentScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1744,6 +1920,7 @@ export interface PrismaClientOptionsWithAdapter extends PrismaClientBaseOptions 
 export type PrismaClientOptions = PrismaClientOptionsWithAccelerateUrl | PrismaClientOptionsWithAdapter
 export type GlobalOmitConfig = {
   user?: Prisma.UserOmit
+  passwordResetToken?: Prisma.PasswordResetTokenOmit
   customer?: Prisma.CustomerOmit
   opportunity?: Prisma.OpportunityOmit
   followUpSchedule?: Prisma.FollowUpScheduleOmit
@@ -1752,6 +1929,7 @@ export type GlobalOmitConfig = {
   emailTemplate?: Prisma.EmailTemplateOmit
   activity?: Prisma.ActivityOmit
   sale?: Prisma.SaleOmit
+  estimateAssignment?: Prisma.EstimateAssignmentOmit
 }
 
 /* Types for Logging */
