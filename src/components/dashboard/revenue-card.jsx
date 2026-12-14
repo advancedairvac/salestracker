@@ -11,7 +11,9 @@ import {
   subscribeToRevenueSummaryCache,
 } from "@/lib/cache/servicetitan/revenue-summary-cache";
 
-const CACHE_TTL_MS = 60 * 1000;
+// Avoid periodic database wakeups while a dashboard is left open. The card
+// refreshes on mount and when the user returns after this cache expires.
+const CACHE_TTL_MS = 15 * 60 * 1000;
 
 export default function RevenueCard({
   currency = "$",
@@ -98,13 +100,11 @@ export default function RevenueCard({
       if (active) setLoading(false);
     });
 
-    const refreshTimer = window.setInterval(handleFocus, CACHE_TTL_MS);
     window.addEventListener("focus", handleFocus);
 
     return () => {
       active = false;
       unsubscribe();
-      window.clearInterval(refreshTimer);
       window.removeEventListener("focus", handleFocus);
     };
   }, [year]);

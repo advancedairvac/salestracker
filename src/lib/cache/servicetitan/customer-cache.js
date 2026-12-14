@@ -4,7 +4,9 @@ import { cacheManager } from "./cache-manager";
 import { resetServiceTitanCache } from "@/lib/cache/admin-cache-client";
 
 const CACHE_KEY = "customers:all";
-export const CUSTOMER_CACHE_TTL_MS = 13 * 60 * 1000;
+// Customer records change infrequently. Keep the local copy for a day and
+// let users trigger an immediate refresh from Settings when needed.
+export const CUSTOMER_CACHE_TTL_MS = 24 * 60 * 60 * 1000;
 
 const GLOBAL_KEY = "__ADVANCED_SALES_CUSTOMER_CACHE_STATE__";
 
@@ -21,7 +23,6 @@ function getState() {
     window[GLOBAL_KEY] = {
       initialized: false,
       syncPromise: null,
-      timer: null,
       visibilityHandler: null,
       status: "idle",
       lastError: null,
@@ -253,12 +254,7 @@ export function initializeCustomerCache() {
     }
   })();
 
-  // Periodic background refresh.
-  state.timer = window.setInterval(() => {
-    refreshIfNeeded();
-  }, CUSTOMER_CACHE_TTL_MS);
-
-  // Refresh when user returns to the app.
+  // Check staleness when the user returns; do not poll in the background.
   state.visibilityHandler = () => {
     if (document.visibilityState !== "visible") {
       return;
