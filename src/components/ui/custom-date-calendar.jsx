@@ -1,393 +1,124 @@
-
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
-const WEEK_DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+import SvgIcon from "@/components/icons/svg-icons";
+import { toDateKey } from "@/lib/date/date-key";
 
-function toDateKey(date) {
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, "0");
-  const day = String(date.getDate()).padStart(2, "0");
+const weekdays = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
+const monthLabel = new Intl.DateTimeFormat("en-US", { month: "long", year: "numeric" });
+const dayLabel = new Intl.DateTimeFormat("en-US", { dateStyle: "full" });
+const monthButtonClass = "inline-flex size-9 items-center justify-center hover:bg-[#f3f3f3] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-black disabled:opacity-30 disabled:hover:bg-transparent";
 
-  return `${year}-${month}-${day}`;
-}
-
-function parseDate(dateString) {
-  if (!dateString) return null;
-
-  const [year, month, day] = dateString.split("-").map(Number);
-
-  if (!year || !month || !day) return null;
-
-  return new Date(year, month - 1, day);
-}
-
-function parseManualDate(value) {
-  const match = value.trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
-  if (!match) return "";
-
-  const month = Number(match[1]);
-  const day = Number(match[2]);
-  const year = Number(match[3]);
-  if (year < 1000 || month < 1 || month > 12 || day < 1 || day > 31) {
-    return "";
-  }
-
-  const date = new Date(year, month - 1, day);
-  if (
-    date.getFullYear() !== year ||
-    date.getMonth() !== month - 1 ||
-    date.getDate() !== day
-  ) {
-    return "";
-  }
-
-  return toDateKey(date);
-}
-
-function formatManualDate(dateKey) {
-  const date = parseDate(dateKey);
-  if (!date) return "";
-
-  const month = String(date.getMonth() + 1).padStart(2, "0");
-  const day = String(date.getDate()).padStart(2, "0");
-  return `${month}/${day}/${date.getFullYear()}`;
-}
-
-function getMonthName(date) {
-  return date.toLocaleString("en-US", {
-    month: "long",
-    year: "numeric",
-  });
-}
-
-function getMonthDays(monthDate) {
-  const year = monthDate.getFullYear();
-  const month = monthDate.getMonth();
-
-  const firstDay = new Date(year, month, 1);
-  const startDay = firstDay.getDay();
-  const daysInMonth = new Date(year, month + 1, 0).getDate();
-
-  return [
-    ...Array.from({ length: startDay }, () => null),
-    ...Array.from({ length: daysInMonth }, (_, index) => {
-      return new Date(year, month, index + 1);
-    }),
-  ];
-}
-
-export default function CustomDateCalendar({
-  startDate = "",
-  endDate = "",
-  onDateSelect,
-  onApply,
-  onCancel,
-}) {
-  // TODAY
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-
-  const todayKey = toDateKey(today);
-
-  // INITIAL MONTH
-  const initialMonth = parseDate(endDate) || parseDate(startDate) || today;
-
-  const [currentMonth, setCurrentMonth] = useState(
-    new Date(initialMonth.getFullYear(), initialMonth.getMonth(), 1),
-  );
-  const [editingDateField, setEditingDateField] = useState(null);
-  const isDateEntryVisible = editingDateField !== null;
-  const [startDateInput, setStartDateInput] = useState(() => formatManualDate(startDate));
-  const [endDateInput, setEndDateInput] = useState(() => formatManualDate(endDate));
+export default function CustomDateCalendar({ id, value, min, max, onChange, selectWeek = false }) {
+  const [month, setMonth] = useState(() => value.slice(0, 7));
+  const selectedDay = useRef(null);
 
   useEffect(() => {
-    setStartDateInput(formatManualDate(startDate));
-    setEndDateInput(formatManualDate(endDate));
-  }, [startDate, endDate]);
+    selectedDay.current?.focus({ preventScroll: true });
+  }, []);
 
-  // CURRENT MONTH LIMIT
-  const maxMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+  const firstDay = new Date(month + "-01T12:00:00");
+  const endOfMonth = new Date(firstDay);
+  endOfMonth.setMonth(endOfMonth.getMonth() + 1, 0);
+  const leadingDays = selectWeek ? (firstDay.getDay() + 6) % 7 : firstDay.getDay();
+  const firstWeek = new Date(firstDay);
+  firstWeek.setDate(1 - leadingDays);
 
-  // LEFT MONTH
-  const previousMonth = new Date(
-    currentMonth.getFullYear(),
-    currentMonth.getMonth() - 1,
-    1,
-  );
-
-  // RIGHT MONTH
-  const months = [previousMonth, currentMonth];
-
-  // MONTH NAVIGATION
-  function changeMonth(direction) {
-    const nextMonth = new Date(
-      currentMonth.getFullYear(),
-      currentMonth.getMonth() + direction,
-      1,
-    );
-
-    // Prevent navigating into future months
-    if (nextMonth > maxMonth) return;
-
-    setCurrentMonth(nextMonth);
+  function moveMonth(offset) {
+    const next = new Date(firstDay);
+    next.setMonth(next.getMonth() + offset);
+    setMonth(toDateKey(next).slice(0, 7));
   }
-
-  function handleManualDateChange(field, value) {
-    if (field === "startDate") setStartDateInput(value);
-    else setEndDateInput(value);
-
-    if (!value.trim()) {
-      onDateSelect?.({
-        startDate: field === "startDate" ? "" : startDate,
-        endDate: field === "endDate" ? "" : endDate,
-      });
-      return;
-    }
-
-    const dateKey = parseManualDate(value);
-    if (!dateKey || dateKey > todayKey) return;
-
-    onDateSelect?.({
-      startDate: field === "startDate" ? dateKey : startDate,
-      endDate: field === "endDate" ? dateKey : endDate,
-    });
-
-    const date = parseDate(dateKey);
-    setCurrentMonth(
-      new Date(
-        date.getFullYear(),
-        date.getMonth() + (field === "startDate" ? 1 : 0),
-        1,
-      ),
-    );
-  }
-
-  // DATE SELECTION
-  function handleDateClick(date) {
-    if (!date) return;
-
-    const dateKey = toDateKey(date);
-
-    // Prevent future date selection
-    if (dateKey > todayKey) return;
-
-    if (
-      !startDate ||
-      (startDate && endDate) ||
-      dateKey < startDate
-    ) {
-      onDateSelect?.({
-        startDate: dateKey,
-        endDate: "",
-      });
-      setEditingDateField(null);
-
-      return;
-    }
-
-    onDateSelect?.({
-      startDate,
-      endDate: dateKey,
-    });
-    setEditingDateField(null);
-  }
-
-  // RENDER MONTH
-  function renderMonth(monthDate, monthIndex) {
-    const days = getMonthDays(monthDate);
-
-    return (
-      <div
-        key={`${monthDate.getFullYear()}-${monthDate.getMonth()}`}
-        className={[
-          "min-w-0 flex-1",
-          monthIndex === 1
-            ? "border-l border-[#e5e5e5] pl-4 sm:pl-6"
-            : "pr-4 sm:pr-6",
-        ].join(" ")}
-      >
-        {/* WEEK DAYS */}
-        <div className="mb-2 grid grid-cols-7">
-          {WEEK_DAYS.map((day) => (
-            <div
-              key={day}
-              className="py-2 text-center text-[10px] text-[#777] sm:text-xs"
-            >
-              {day}
-            </div>
-          ))}
-        </div>
-
-        {/* MONTH DATES */}
-        <div className="grid grid-cols-7">
-          {days.map((date, index) => {
-            if (!date) {
-              return (
-                <div
-                  key={`empty-${monthIndex}-${index}`}
-                  className="h-9"
-                />
-              );
-            }
-
-            const dateKey = toDateKey(date);
-            const isFuture = dateKey > todayKey;
-
-            const isStart = dateKey === startDate;
-            const isEnd = dateKey === endDate;
-
-            const isInRange =
-              startDate &&
-              endDate &&
-              dateKey > startDate &&
-              dateKey < endDate;
-
-            const isSelected = isStart || isEnd;
-
-            return (
-              <div
-                key={dateKey}
-                className={[
-                  "relative flex h-9 items-center justify-center",
-                  isInRange ? "bg-[#eeeeee]" : "",
-                ].join(" ")}
-              >
-                <button
-                  type="button"
-                  disabled={isFuture}
-                  onClick={() => handleDateClick(date)}
-                  aria-label={date.toDateString()}
-                  className={[
-                    "flex h-8 w-8 items-center justify-center",
-                    "text-xs transition-colors",
-                    isSelected
-                      ? "bg-[#222] text-white"
-                      : isFuture
-                        ? "text-[#d4d4d4]"
-                        : "text-[#222] hover:bg-[#eeeeee]",
-                    isFuture
-                      ? "cursor-not-allowed"
-                      : "cursor-pointer",
-                  ].join(" ")}
-                >
-                  {date.getDate()}
-                </button>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-    );
-  }
-
-  // RENDER
-  const manualStartKey = parseManualDate(startDateInput);
-  const manualEndKey = parseManualDate(endDateInput);
-  const manualRangeIsValid =
-    Boolean(manualStartKey && manualEndKey) &&
-    manualStartKey <= manualEndKey &&
-    manualEndKey <= todayKey;
 
   return (
-    <div className="w-full bg-white pt-3">
-      {/* MONTH HEADER + NAVIGATION */}
-      <div className="mb-3 flex items-center justify-between">
-        <button
-          type="button"
-          onClick={() => changeMonth(-1)}
-          aria-label="Previous month"
-          className="flex h-8 w-8 items-center justify-center bg-black pb-[4px] text-white transition hover:bg-[#333]"
-        >
-          <span className="text-xl leading-none">‹</span>
-        </button>
+    <section id={id} aria-label={selectWeek ? "Choose a week" : "Choose a date"} className="border-t border-neutral-300 bg-white">
+      <div className="mx-auto w-full max-w-xs p-3">
+        <div className="mb-2 flex items-center justify-between gap-1">
+          <button
+            type="button"
+            aria-label="Previous month"
+            disabled={Boolean(min && month <= min.slice(0, 7))}
+            onClick={() => moveMonth(-1)}
+            className={monthButtonClass}
+          >
+            <SvgIcon name="chevronRight" className="inline-flex h-3 w-2 rotate-180 [&>svg]:size-full" />
+          </button>
+          <p aria-live="polite" className="text-center text-sm font-semibold text-[#171717]">
+            {monthLabel.format(firstDay)}
+          </p>
+          <button
+            type="button"
+            aria-label="Next month"
+            disabled={Boolean(max && month >= max.slice(0, 7))}
+            onClick={() => moveMonth(1)}
+            className={monthButtonClass}
+          >
+            <SvgIcon name="chevronRight" className="inline-flex h-3 w-2 [&>svg]:size-full" />
+          </button>
+        </div>
 
-        <div className="grid flex-1 grid-cols-2">
-          {months.map((month, index) => {
-            const dateField = index === 0 ? "startDate" : "endDate";
-            const dateValue = index === 0 ? startDateInput : endDateInput;
+        <div className="grid grid-cols-7">
+          {(selectWeek ? [...weekdays.slice(1), weekdays[0]] : weekdays).map((day) => (
+            <span key={day} aria-hidden="true" className="py-2 text-center text-[10px] font-medium text-[#777]">
+              {day}
+            </span>
+          ))}
+          {!selectWeek && Array.from({ length: leadingDays }, (_, index) => (
+            <span key={index} aria-hidden="true" />
+          ))}
+          {selectWeek && Array.from({ length: Math.ceil((leadingDays + endOfMonth.getDate()) / 7) }, (_, index) => {
+            const start = new Date(firstWeek);
+            start.setDate(start.getDate() + index * 7);
+            const end = new Date(start);
+            end.setDate(end.getDate() + 6);
+            const key = toDateKey(start);
+            const selected = value === key;
 
             return (
-              <div
-                key={`${month.getFullYear()}-${month.getMonth()}`}
-                className={[
-                  "min-w-0 text-center text-sm font-semibold text-black",
-                  index === 1 ? "border-l border-[#e5e5e5]" : "",
-                ].join(" ")}
+              <button
+                key={key}
+                ref={selected ? selectedDay : null}
+                type="button"
+                aria-label={`Week of ${dayLabel.format(start)} through ${dayLabel.format(end)}`}
+                aria-pressed={selected}
+                disabled={Boolean((min && key < min) || (max && key > max))}
+                onClick={() => onChange(key)}
+                className={`col-span-7 grid h-9 grid-cols-7 items-center text-xs focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-black disabled:cursor-not-allowed disabled:text-neutral-400 ${selected ? "bg-black text-white" : "enabled:hover:bg-neutral-100"}`}
               >
-                {isDateEntryVisible ? (
-                  <div className="px-1">
-                    <input
-                      autoFocus={dateField === editingDateField}
-                      type="text"
-                      inputMode="numeric"
-                      maxLength={10}
-                      placeholder="MM/DD/YYYY"
-                      aria-label={`${index === 0 ? "Start" : "End"} date in MM/DD/YYYY format`}
-                      value={dateValue}
-                      onChange={(event) =>
-                        handleManualDateChange(dateField, event.target.value)
-                      }
-                      className="mt-1 w-full border border-[#d5d5d5] px-1 py-1.5 text-[10px] font-normal text-[#222] outline-none placeholder:text-[#999] focus:border-black sm:px-2 sm:text-xs"
-                    />
-                  </div>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => setEditingDateField(dateField)}
-                    aria-label={`Edit date range; calendar month is ${getMonthName(month)}`}
-                    className="px-1 py-1 hover:underline"
-                  >
-                    {getMonthName(month)}
-                  </button>
-                )}
-              </div>
+                {Array.from({ length: 7 }, (_, dayIndex) => {
+                  const day = new Date(start);
+                  day.setDate(day.getDate() + dayIndex);
+                  return <span key={dayIndex}>{day.getDate()}</span>;
+                })}
+              </button>
+            );
+          })}
+          {!selectWeek && Array.from({ length: endOfMonth.getDate() }, (_, index) => {
+            const day = index + 1;
+            const date = new Date(firstDay);
+            date.setDate(day);
+            const key = toDateKey(date);
+            const selected = value === key;
+            const disabled = Boolean((min && key < min) || (max && key > max));
+
+            return (
+              <button
+                key={key}
+                ref={selected ? selectedDay : null}
+                type="button"
+                aria-label={dayLabel.format(date)}
+                aria-pressed={selected}
+                disabled={disabled}
+                onClick={() => onChange(key)}
+                className={`mx-auto flex h-9 w-full max-w-9 items-center justify-center text-xs transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-black disabled:cursor-not-allowed disabled:text-[#c8c8c8] ${selected ? "bg-black text-white" : "text-[#222] enabled:hover:bg-[#eee]"}`}
+              >
+                {day}
+              </button>
             );
           })}
         </div>
-
-        <button
-          type="button"
-          onClick={() => changeMonth(1)}
-          disabled={currentMonth >= maxMonth}
-          aria-label="Next month"
-          className="flex h-8 w-8 items-center justify-center bg-black pb-[4px] text-white transition hover:bg-[#333] disabled:cursor-not-allowed disabled:opacity-40"
-        >
-          <span className="text-xl leading-none">›</span>
-        </button>
       </div>
-
-      {/* TWO MONTH CALENDAR */}
-      <div className="grid grid-cols-2">
-        {months.map((month, index) => renderMonth(month, index))}
-      </div>
-
-      {/* ACTIONS */}
-      <div className="mt-4 flex items-center justify-end gap-2 border-t border-[#e5e5e5] pt-4">
-        <button
-          type="button"
-          onClick={onCancel}
-          className="bg-[#eeeeee] px-5 py-2 text-xs font-medium text-[#222] transition hover:bg-[#e5e5e5"
-        >
-          Cancel
-        </button>
-
-        <button
-          type="button"
-          disabled={
-            !startDate ||
-            !endDate ||
-            startDate > endDate ||
-            endDate > todayKey ||
-            !manualRangeIsValid
-          }
-          onClick={onApply}
-          className="bg-[#222] px-5 py-2 text-xs font-medium text-white transition hover:bg-[#333] disabled:cursor-not-allowed disabled:opacity-40"
-        >
-          Apply
-        </button>
-      </div>
-    </div>
+    </section>
   );
 }

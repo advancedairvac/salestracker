@@ -1,33 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useState } from "react";
 import SvgIcon from "@/components/icons/svg-icons";
-import MobileSearchPanel from "@/components/layout/mobile-search-panel";
 
 export default function AppHeader({
-  role = "salesperson",
   user = null,
   onMenuClick,
   menuOpen = false,
-  editHref = null,
 }) {
-  const [searchOpen, setSearchOpen] = useState(false);
-  const logoHref =
-    String(role).toLowerCase() === "admin" ? "/admin" : "/salesperson";
-
-  const closeSearch = useCallback(() => setSearchOpen(false), []);
-
-  function toggleSearch() {
-    if (menuOpen) onMenuClick?.();
-    setSearchOpen((open) => !open);
-  }
-
-  function toggleMenu() {
-    setSearchOpen(false);
-    onMenuClick?.();
-  }
-
   // ============================================
   // USER INITIALS
   // ============================================
@@ -59,8 +39,8 @@ export default function AppHeader({
       {/* LOGO */}
 
       <Link
-        href={logoHref}
-        aria-label="Sales Tracker home"
+        href="/dashboard"
+        aria-label="Tech Tracker home"
         className="flex shrink-0 items-center"
       >
         <SvgIcon name="logo" className="h-auto w-[95px]" />
@@ -69,30 +49,6 @@ export default function AppHeader({
       {/* RIGHT ACTIONS */}
 
       <div className="flex items-center gap-3">
-        {/* EDIT */}
-
-        {editHref && (
-          <Link
-            href={editHref}
-            className="inline-flex h-9 items-center justify-center border-0 bg-transparent px-2 text-xs font-semibold tracking-wide text-neutral-900 transition-colors hover:text-neutral-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
-          >
-            EDIT
-          </Link>
-        )}
-
-        {/* SEARCH */}
-
-        <button
-          type="button"
-          onClick={toggleSearch}
-          aria-label={searchOpen ? "Close search" : "Open search"}
-          aria-expanded={searchOpen}
-          aria-controls="mobile-global-search-panel"
-          className="flex size-9 shrink-0 items-center justify-center text-neutral-900 transition-colors hover:bg-neutral-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
-        >
-          <SvgIcon name="search" className="h-5 w-5" />
-        </button>
-
         {/* USER BADGE */}
 
         <span
@@ -107,7 +63,7 @@ export default function AppHeader({
 
         <button
           type="button"
-          onClick={toggleMenu}
+          onClick={onMenuClick}
           aria-label={menuOpen ? "Close navigation" : "Open navigation"}
           aria-expanded={menuOpen}
           aria-controls="mobile-navigation"
@@ -122,13 +78,6 @@ export default function AppHeader({
           )}
         </button>
       </div>
-
-      <MobileSearchPanel
-        open={searchOpen}
-        role={role}
-        user={user}
-        onClose={closeSearch}
-      />
     </header>
   );
 }

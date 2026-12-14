@@ -7,9 +7,7 @@ import AppSidebar from "@/components/layout/app-sidebar";
 export default function MobileNavigation({
   open,
   onClose,
-  role = "salesperson",
   user = null,
-  onLogout,
 }) {
   useEffect(() => {
     if (!open) return;
@@ -30,11 +28,6 @@ export default function MobileNavigation({
       document.body.style.overflow = previousOverflow;
     };
   }, [open, onClose]);
-
-  const handleLogout = () => {
-    onClose();
-    onLogout?.();
-  };
 
   return (
     <div
@@ -92,10 +85,8 @@ export default function MobileNavigation({
 
         <AppSidebar
           mobile
-          role={role}
           user={user}
           onNavigate={onClose}
-          onLogout={handleLogout}
         />
       </div>
     </div>

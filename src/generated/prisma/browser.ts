@@ -23,52 +23,32 @@ export * from './enums.ts';
  */
 export type User = Prisma.UserModel
 /**
- * Model PasswordResetToken
+ * Model TechnicianDailyHours
  * 
  */
-export type PasswordResetToken = Prisma.PasswordResetTokenModel
+export type TechnicianDailyHours = Prisma.TechnicianDailyHoursModel
 /**
- * Model Customer
+ * Model Department
  * 
  */
-export type Customer = Prisma.CustomerModel
+export type Department = Prisma.DepartmentModel
 /**
- * Model Opportunity
+ * Model ScheduledReport
  * 
  */
-export type Opportunity = Prisma.OpportunityModel
+export type ScheduledReport = Prisma.ScheduledReportModel
 /**
- * Model FollowUpSchedule
+ * Model ScheduledReportRecipient
  * 
  */
-export type FollowUpSchedule = Prisma.FollowUpScheduleModel
+export type ScheduledReportRecipient = Prisma.ScheduledReportRecipientModel
 /**
- * Model FollowUp
+ * Model ScheduledReportCustomRecipient
  * 
  */
-export type FollowUp = Prisma.FollowUpModel
+export type ScheduledReportCustomRecipient = Prisma.ScheduledReportCustomRecipientModel
 /**
- * Model NotificationLog
+ * Model ScheduledReportDelivery
  * 
  */
-export type NotificationLog = Prisma.NotificationLogModel
-/**
- * Model EmailTemplate
- * 
- */
-export type EmailTemplate = Prisma.EmailTemplateModel
-/**
- * Model Activity
- * 
- */
-export type Activity = Prisma.ActivityModel
-/**
- * Model Sale
- * 
- */
-export type Sale = Prisma.SaleModel
-/**
- * Model EstimateAssignment
- * 
- */
-export type EstimateAssignment = Prisma.EstimateAssignmentModel
+export type ScheduledReportDelivery = Prisma.ScheduledReportDeliveryModel
