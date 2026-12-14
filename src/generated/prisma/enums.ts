@@ -11,8 +11,7 @@
 
 export const UserRole = {
   ADMIN: 'ADMIN',
-  TECHNICIAN: 'TECHNICIAN',
-  DEVELOPER: 'DEVELOPER'
+  SALESPERSON: 'SALESPERSON'
 } as const
 
 export type UserRole = (typeof UserRole)[keyof typeof UserRole]
@@ -21,39 +20,97 @@ export type UserRole = (typeof UserRole)[keyof typeof UserRole]
 export const UserStatus = {
   ACTIVE: 'ACTIVE',
   INVITED: 'INVITED',
-  TERMINATED: 'TERMINATED',
-  LEAVE: 'LEAVE'
+  TERMINATED: 'TERMINATED'
 } as const
 
 export type UserStatus = (typeof UserStatus)[keyof typeof UserStatus]
 
 
-export const TechnicianWorkStatus = {
-  NO_DATA_RECEIVED: 'NO_DATA_RECEIVED',
-  WORKED: 'WORKED',
-  CALLED_OUT: 'CALLED_OUT'
+export const LeadSource = {
+  SELF_GENERATED: 'SELF_GENERATED',
+  COMPANY: 'COMPANY'
 } as const
 
-export type TechnicianWorkStatus = (typeof TechnicianWorkStatus)[keyof typeof TechnicianWorkStatus]
+export type LeadSource = (typeof LeadSource)[keyof typeof LeadSource]
 
 
-export const ReportFrequency = {
-  DAILY: 'DAILY',
-  WEEKLY: 'WEEKLY',
-  MONTHLY: 'MONTHLY'
+export const OpportunityStatus = {
+  OPEN: 'OPEN',
+  WON: 'WON',
+  LOST: 'LOST',
+  SCHEDULED_TO_REOPEN: 'SCHEDULED_TO_REOPEN'
 } as const
 
-export type ReportFrequency = (typeof ReportFrequency)[keyof typeof ReportFrequency]
+export type OpportunityStatus = (typeof OpportunityStatus)[keyof typeof OpportunityStatus]
 
 
-export const ReportWeekday = {
-  MON: 'MON',
-  TUE: 'TUE',
-  WED: 'WED',
-  THU: 'THU',
-  FRI: 'FRI',
-  SAT: 'SAT',
-  SUN: 'SUN'
+export const OpportunityCustomerSource = {
+  POSTGRES: 'POSTGRES',
+  SERVICETITAN: 'SERVICETITAN'
 } as const
 
-export type ReportWeekday = (typeof ReportWeekday)[keyof typeof ReportWeekday]
+export type OpportunityCustomerSource = (typeof OpportunityCustomerSource)[keyof typeof OpportunityCustomerSource]
+
+
+export const FollowUpStatus = {
+  PENDING: 'PENDING',
+  COMPLETED: 'COMPLETED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type FollowUpStatus = (typeof FollowUpStatus)[keyof typeof FollowUpStatus]
+
+
+export const FollowUpType = {
+  CALL: 'CALL',
+  EMAIL: 'EMAIL',
+  TEXT: 'TEXT',
+  MEETING: 'MEETING',
+  OTHER: 'OTHER'
+} as const
+
+export type FollowUpType = (typeof FollowUpType)[keyof typeof FollowUpType]
+
+
+export const FollowUpScheduleType = {
+  STANDARD: 'STANDARD',
+  MANUAL: 'MANUAL'
+} as const
+
+export type FollowUpScheduleType = (typeof FollowUpScheduleType)[keyof typeof FollowUpScheduleType]
+
+
+export const FollowUpEventType = {
+  H24: 'H24',
+  H36: 'H36',
+  W1: 'W1',
+  W2: 'W2',
+  M1: 'M1',
+  MANUAL: 'MANUAL'
+} as const
+
+export type FollowUpEventType = (typeof FollowUpEventType)[keyof typeof FollowUpEventType]
+
+
+export const NotificationStatus = {
+  PENDING: 'PENDING',
+  PROCESSING: 'PROCESSING',
+  SENT: 'SENT',
+  FAILED: 'FAILED'
+} as const
+
+export type NotificationStatus = (typeof NotificationStatus)[keyof typeof NotificationStatus]
+
+
+export const ActivityType = {
+  CALL: 'CALL',
+  EMAIL: 'EMAIL',
+  TEXT: 'TEXT',
+  MEETING: 'MEETING',
+  NOTE: 'NOTE',
+  STATUS_CHANGE: 'STATUS_CHANGE',
+  FOLLOW_UP: 'FOLLOW_UP',
+  OTHER: 'OTHER'
+} as const
+
+export type ActivityType = (typeof ActivityType)[keyof typeof ActivityType]

@@ -4,16 +4,21 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 import SvgIcon from "@/components/icons/svg-icons";
-import { navigation } from "@/config/navigation";
+import { getNavigation } from "@/config/navigation";
 
 export default function AppSidebar({
+  role = "salesperson",
   user = null,
   mobile = false,
   onNavigate,
+  onLogout,
 }) {
   const pathname = usePathname();
 
-  const items = navigation.filter((item) => !item.developerOnly || user?.canViewDiagnostics);
+  const normalizedRole = String(role).toLowerCase();
+  const isAdmin = normalizedRole === "admin";
+
+  const items = getNavigation(role, user?.id);
 
   const primaryItems = items.filter((item) => item.type === "primary");
   const secondaryItems = items.filter((item) => item.type === "secondary");
@@ -39,6 +44,35 @@ export default function AppSidebar({
   };
 
   const initials = getInitials(user?.name);
+
+  // ============================================
+  // ROLE-BASED LOGO DESTINATION
+  // ============================================
+
+  const logoHref = isAdmin ? "/admin" : "/salesperson";
+
+  // ============================================
+  // ACTIVE NAVIGATION
+  // ============================================
+
+  const isActive = (href) => {
+    if (!href) return false;
+
+    if (href === "/admin" || href === "/salesperson") {
+      return pathname === href;
+    }
+
+      // The opportunity list is a parent route of both the new-opportunity
+      // form and individual opportunity pages. Keep the list link inactive
+      // on the new form so only "New Opportunity" is highlighted.
+      if (href === "/admin/opportunities" || href === "/salesperson/opportunities") {
+        if (pathname === `${href}/new` || pathname.startsWith(`${href}/new/`)) {
+          return false;
+        }
+      }
+
+    return pathname === href || pathname.startsWith(`${href}/`);
+  };
 
   // ============================================
   // LINK STYLES
@@ -81,7 +115,7 @@ export default function AppSidebar({
   // ============================================
 
   const renderItem = (item, index) => {
-    const active = pathname === item.href;
+    const active = isActive(item.href);
 
     const classes =
       item.type === "primary"
@@ -93,18 +127,25 @@ export default function AppSidebar({
     if (item.action === "logout") {
       return (
         <li key={`${item.label}-${index}`}>
-          <form action="/api/auth/logout" method="post">
-            <button type="submit" className={classes}>
-              {item.label}
-            </button>
-          </form>
+          <button
+            type="button"
+            onClick={() => {
+              onNavigate?.();
+              onLogout?.();
+            }}
+            className={`${classes} cursor-pointer hover:text-red-600`}
+          >
+            {item.label}
+          </button>
         </li>
       );
     }
 
+    // EXTERNAL LINK
+
     if (item.external) {
       return (
-        <li key={item.label}>
+        <li key={`${item.label}-${index}`}>
           <a
             href={item.href}
             target="_blank"
@@ -112,7 +153,7 @@ export default function AppSidebar({
             onClick={onNavigate}
             className={classes}
           >
-            {item.label}<span className="sr-only"> (opens in a new tab)</span>
+            {item.label}
           </a>
         </li>
       );
@@ -124,7 +165,7 @@ export default function AppSidebar({
       <li key={`${item.label}-${index}`}>
         <Link
           href={item.href}
-          prefetch={item.developerOnly ? false : undefined}
+          prefetch={true}
           onClick={onNavigate}
           aria-current={active ? "page" : undefined}
           className={classes}
@@ -158,7 +199,7 @@ export default function AppSidebar({
         <div className="absolute right-8 top-8 z-10 flex h-7 w-7 items-center justify-center">
           <span
             aria-label={`${user?.name || "User"} account`}
-            title={user?.name || "User"}
+            title={user?.name || (isAdmin ? "Admin" : "Salesperson")}
             className="flex h-6 w-6 items-center justify-center rounded-full bg-black text-[11px] font-medium uppercase text-white"
           >
             {initials}
@@ -171,8 +212,8 @@ export default function AppSidebar({
       {!mobile && (
         <div className="pb-10 pt-16">
           <Link
-            href="/dashboard"
-            aria-label="Tech Tracker Dashboard"
+            href={logoHref}
+            aria-label={isAdmin ? "Admin Dashboard" : "Salesperson Dashboard"}
             onClick={onNavigate}
             className="flex w-full items-center justify-center"
           >
@@ -202,6 +243,36 @@ export default function AppSidebar({
           </div>
         )}
       </nav>
+
+      {/* SEARCH */}
+
+      <div className="shrink-0 bg-white px-5 pb-7 pt-3 sm:px-7">
+        <label
+          htmlFor={mobile ? "mobile-sidebar-search" : "sidebar-search"}
+          className="sr-only"
+        >
+          Search navigation
+        </label>
+
+        <div className="flex items-center border-b border-neutral-500">
+          <input
+            id={mobile ? "mobile-sidebar-search" : "sidebar-search"}
+            type="search"
+            placeholder="Search..."
+            className={[
+              "min-w-0 flex-1 bg-transparent py-3",
+              "text-xs text-black outline-none",
+              "placeholder:text-neutral-500",
+              "focus-visible:ring-1 focus-visible:ring-black",
+            ].join(" ")}
+          />
+
+          <SvgIcon
+            name="search"
+            className="size-4 shrink-0 text-neutral-700"
+          />
+        </div>
+      </div>
     </aside>
   );
 }

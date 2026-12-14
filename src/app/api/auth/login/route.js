@@ -1,8 +1,17 @@
 import bcrypt from "bcryptjs";
+import { NextResponse } from "next/server";
 
 import { prisma } from "@/lib/prisma";
 import { createSession } from "@/lib/auth";
-import { recordServerError } from "@/lib/server-diagnostics";
+
+function getRedirectUrl(path, request) {
+  const origin =
+    process.env.APP_URL ||
+    process.env.NEXT_PUBLIC_APP_URL ||
+    new URL(request.url).origin;
+
+  return new URL(path, origin);
+}
 
 export async function POST(request) {
   try {
@@ -13,11 +22,13 @@ export async function POST(request) {
     const password = String(formData.get("password") ?? "");
 
     if (!identifier || !password) {
-      return new Response(null, { status: 303, headers: { Location: "/login?error=invalid" } });
+      return NextResponse.redirect(
+        getRedirectUrl("/login?error=invalid", request),
+        303,
+      );
     }
 
     const user = await prisma.user.findFirst({
-      select: { id: true, role: true, status: true, passwordHash: true, sessionVersion: true },
       where: {
         OR: [
           {
@@ -37,22 +48,32 @@ export async function POST(request) {
     });
 
     if (!user || user.status !== "ACTIVE" || !user.passwordHash) {
-      return new Response(null, { status: 303, headers: { Location: "/login?error=invalid" } });
+      return NextResponse.redirect(
+        getRedirectUrl("/login?error=invalid", request),
+        303,
+      );
     }
 
     const passwordMatches = await bcrypt.compare(password, user.passwordHash);
 
     if (!passwordMatches) {
-      return new Response(null, { status: 303, headers: { Location: "/login?error=invalid" } });
+      return NextResponse.redirect(
+        getRedirectUrl("/login?error=invalid", request),
+        303,
+      );
     }
 
     await createSession(user);
 
-    return new Response(null, { status: 303, headers: { Location: "/dashboard" } });
+    const destination = user.role === "ADMIN" ? "/admin" : "/salesperson";
+
+    return NextResponse.redirect(getRedirectUrl(destination, request), 303);
   } catch (error) {
     console.error("Login failed:", error);
-    recordServerError("/api/auth/login", "Login failed");
 
-    return new Response(null, { status: 303, headers: { Location: "/login?error=server" } });
+    return NextResponse.redirect(
+      getRedirectUrl("/login?error=server", request),
+      303,
+    );
   }
 }

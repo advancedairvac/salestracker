@@ -1,3 +1,4 @@
+
 generator client {
   provider = "prisma-client"
   output   = "../src/generated/prisma"
@@ -7,145 +8,482 @@ datasource db {
   provider = "postgresql"
 }
 
+// ============================================
+// ENUMS
+// ============================================
+
 enum UserRole {
   ADMIN
-  TECHNICIAN
-  DEVELOPER
+  SALESPERSON
 }
 
 enum UserStatus {
   ACTIVE
   INVITED
   TERMINATED
-  LEAVE
 }
 
-enum TechnicianWorkStatus {
-  NO_DATA_RECEIVED
-  WORKED
-  CALLED_OUT
+enum LeadSource {
+  SELF_GENERATED
+  COMPANY
 }
 
-enum ReportFrequency {
-  DAILY
-  WEEKLY
-  MONTHLY
+enum OpportunityStatus {
+  OPEN
+  WON
+  LOST
+  SCHEDULED_TO_REOPEN
 }
 
-enum ReportWeekday {
-  MON
-  TUE
-  WED
-  THU
-  FRI
-  SAT
-  SUN
+enum OpportunityCustomerSource {
+  POSTGRES
+  SERVICETITAN
 }
+
+enum FollowUpStatus {
+  PENDING
+  COMPLETED
+  CANCELLED
+}
+
+enum FollowUpType {
+  CALL
+  EMAIL
+  TEXT
+  MEETING
+  OTHER
+}
+
+enum FollowUpScheduleType {
+  STANDARD
+  MANUAL
+}
+
+enum FollowUpEventType {
+  H24
+  H36
+  W1
+  W2
+  M1
+  MANUAL
+}
+
+enum NotificationStatus {
+  PENDING
+  PROCESSING
+  SENT
+  FAILED
+}
+
+enum ActivityType {
+  CALL
+  EMAIL
+  TEXT
+  MEETING
+  NOTE
+  STATUS_CHANGE
+  FOLLOW_UP
+  OTHER
+}
+
+// ============================================
+// USER
+// ============================================
 
 model User {
-  id             String                 @id @default(cuid())
-  name           String
-  title          String?
-  username       String?                @unique
-  email          String                 @unique
-  passwordHash   String?
-  sessionVersion Int                    @default(0)
-  role           UserRole               @default(TECHNICIAN)
-  status         UserStatus             @default(ACTIVE)
-  createdAt      DateTime               @default(now())
-  updatedAt      DateTime               @updatedAt
-  departmentId   String?
-  department     Department?            @relation(fields: [departmentId], references: [id], onDelete: Restrict)
-  dailyHours     TechnicianDailyHours[]
-  reportSubscriptions ScheduledReportRecipient[]
-  recoveryRequests AccountRecoveryRequest[]
+  id           String  @id @default(cuid())
+  name         String
+  username     String? @unique
+  email        String  @unique
+  passwordHash String?
+  title        String?
+
+  monthlyGoal   Decimal? @db.Decimal(12, 2)
+  quarterlyGoal Decimal? @db.Decimal(12, 2)
+  annualGoal    Decimal? @db.Decimal(12, 2)
+
+  role   UserRole   @default(SALESPERSON)
+  status UserStatus @default(ACTIVE)
+
+  // Salesperson invitation
+  invitationTokenHash String?   @unique
+  invitationExpiresAt DateTime?
+  invitedAt           DateTime?
+  acceptedAt          DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Opportunity relations
+  assignedOpportunities Opportunity[] @relation("OpportunityAssignedTo")
+  createdOpportunities Opportunity[] @relation("OpportunityCreatedBy")
+  closedOpportunities  Opportunity[] @relation("OpportunityClosedBy")
+
+  // Follow-up relation
+  assignedFollowUps FollowUp[] @relation("FollowUpAssignedTo")
+
+  // Other relations
+  emailTemplates EmailTemplate[]
+  activities    Activity[]
+  assignedSales Sale[] @relation("SaleAssignedTo")
+  estimateAssignments EstimateAssignment[] @relation("EstimateAssignmentAssignedTo")
+  passwordResetToken PasswordResetToken?
 
   @@index([role])
   @@index([status])
-  @@index([departmentId])
+  @@index([invitationExpiresAt])
 }
 
-model TechnicianDailyHours {
-  technicianId  String
-  date          DateTime @db.Date
-  hoursProduced Decimal? @db.Decimal(6, 2)
-  hoursWorked    Decimal? @db.Decimal(6, 2)
-  emergencyHours Decimal? @db.Decimal(6, 2)
-  warrantyHours  Decimal? @db.Decimal(6, 2)
-  overtimeHours  Decimal? @db.Decimal(6, 2)
-  workStatus     TechnicianWorkStatus @default(NO_DATA_RECEIVED)
-  notes          String?
-  savedAt        DateTime?
-  savedByName    String?
-  wasUpdated     Boolean  @default(false)
-  technician    User     @relation(fields: [technicianId], references: [id], onDelete: Restrict)
-
-  @@id([technicianId, date])
-  @@index([date])
-}
-
-model Department {
+model PasswordResetToken {
   id        String   @id @default(cuid())
-  name      String
-  nameKey   String   @unique
-  users     User[]
+  userId    String   @unique
+  tokenHash String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([expiresAt])
+}
+
+// ============================================
+// CUSTOMER
+// ============================================
+
+model Customer {
+  id String @id @default(cuid())
+
+  // Optional ServiceTitan customer reference
+  stCustomerId String? @unique
+
+  pocName      String?
+  businessName String?
+  phone        String?
+  email        String?
+  location     String?
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  opportunities Opportunity[]
+
+  @@index([businessName])
+  @@index([phone])
+  @@index([email])
 }
 
-model ScheduledReport {
-  id               String                          @id @default(cuid())
-  name             String                          @db.VarChar(100)
-  subject          String                          @db.VarChar(200)
-  schedules        ReportFrequency[]
-  days             ReportWeekday[]                 @default([])
-  reportingTime    String                          @db.VarChar(5)
-  timezone         String
-  createdAt        DateTime                        @default(now())
-  updatedAt        DateTime                        @updatedAt
-  recipients       ScheduledReportRecipient[]
-  customRecipients ScheduledReportCustomRecipient[]
-  deliveries       ScheduledReportDelivery[]
+// ============================================
+// OPPORTUNITY
+// ============================================
+
+model Opportunity {
+  id String @id @default(cuid())
+
+  // Optional ServiceTitan references
+  titanEstimateId String? @unique
+  titanJobId      String? @unique
+
+  // customerId is source-specific: Customer.id for PostgreSQL customers or
+  // the ServiceTitan customer ID for ServiceTitan customers.
+  customerId         String
+  customerSource     OpportunityCustomerSource @default(POSTGRES)
+  localCustomerId    String?
+  customer           Customer? @relation(fields: [localCustomerId], references: [id], onDelete: Restrict)
+  customerSnapshot   Json?
+
+  // Opportunity details
+  opportunityDate DateTime
+  jobType         String?
+  textMessage     String?
+  noteToSelf      String?  @db.Text
+  value           Decimal? @db.Decimal(12, 2)
+
+  // Source and status
+  source LeadSource        @default(COMPANY)
+  status OpportunityStatus @default(OPEN)
+
+  // Assigned salesperson
+  assignedToId String?
+  assignedTo   User? @relation("OpportunityAssignedTo", fields: [assignedToId], references: [id], onDelete: SetNull)
+
+  // Creator
+  createdById String
+  createdBy   User   @relation("OpportunityCreatedBy", fields: [createdById], references: [id], onDelete: Restrict)
+
+  // Closing information
+  closedById String?
+  closedBy   User?   @relation("OpportunityClosedBy", fields: [closedById], references: [id], onDelete: SetNull)
+
+  notes    String?
+  closedAt DateTime?
+  reopenAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Related records
+  followUpSchedule FollowUpSchedule?
+  followUps        FollowUp[]
+  activities       Activity[]
+
+  @@index([customerId, customerSource])
+  @@index([localCustomerId])
+  @@index([assignedToId])
+  @@index([createdById])
+  @@index([closedById])
+  @@index([status])
+  @@index([opportunityDate])
 }
 
-model ScheduledReportRecipient {
-  reportId String
-  userId   String
-  report   ScheduledReport @relation(fields: [reportId], references: [id], onDelete: Cascade)
-  user     User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+// ============================================
+// FOLLOW-UP SCHEDULE
+// One schedule per Opportunity
+// Controls STANDARD / MANUAL mode
+// ============================================
 
-  @@id([reportId, userId])
+model FollowUpSchedule {
+  id String @id @default(cuid())
+
+  opportunityId String      @unique
+  opportunity   Opportunity @relation(fields: [opportunityId], references: [id], onDelete: Cascade)
+
+  mode     FollowUpScheduleType @default(STANDARD)
+  isActive Boolean              @default(true)
+
+  presentationAt DateTime?
+  startedAt      DateTime?
+  completedAt    DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  followUps        FollowUp[]
+  notificationLogs NotificationLog[]
+
+  @@index([isActive, mode])
+}
+
+// ============================================
+// FOLLOW-UP
+// Six independent rows per Opportunity
+// H24, H36, W1, W2, M1, MANUAL
+// ============================================
+
+model FollowUp {
+  id String @id @default(cuid())
+
+  opportunityId String
+  opportunity   Opportunity @relation(fields: [opportunityId], references: [id], onDelete: Cascade)
+
+  scheduleId String
+  schedule   FollowUpSchedule @relation(fields: [scheduleId], references: [id], onDelete: Cascade)
+
+  assignedToId String?
+  assignedTo   User?   @relation("FollowUpAssignedTo", fields: [assignedToId], references: [id], onDelete: SetNull)
+
+  // Follow-up configuration
+  eventType    FollowUpEventType
+  scheduleType FollowUpScheduleType @default(STANDARD)
+  type         FollowUpType
+
+  // 1 = H24, 2 = H36, 3 = W1,
+  // 4 = W2, 5 = M1, 6 = MANUAL
+  sequence Int
+
+  // Manual follow-up can initially have no due date
+  dueAt DateTime?
+
+  status   FollowUpStatus @default(PENDING)
+  isActive Boolean        @default(true)
+
+  // Completion information
+  notes       String?
+  completedAt DateTime?
+
+  // Independent notification retry tracking
+  notificationSentAt    DateTime?
+  notificationAttempts  Int       @default(0)
+  maxAttempts           Int       @default(3)
+  nextRetryAt           DateTime?
+  lastNotificationError String?   @db.Text
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Notification history
+  notificationLogs NotificationLog[]
+
+  @@unique([scheduleId, sequence])
+  @@index([opportunityId])
+  @@index([scheduleId])
+  @@index([assignedToId])
+  @@index([status])
+  @@index([isActive, status, dueAt])
+  @@index([isActive, status, nextRetryAt])
+  @@index([eventType])
+}
+
+// ============================================
+// NOTIFICATION LOG
+// Individual notification attempt history
+// ============================================
+
+model NotificationLog {
+  id String @id @default(cuid())
+
+  // Related follow-up
+  followUpId String
+  followUp   FollowUp @relation(fields: [followUpId], references: [id], onDelete: Cascade)
+
+  // Related schedule
+  scheduleId String
+  schedule   FollowUpSchedule @relation(fields: [scheduleId], references: [id], onDelete: Cascade)
+
+  // Used email template (null for CALL/TEXT)
+  templateId String?
+  template   EmailTemplate? @relation(fields: [templateId], references: [id], onDelete: SetNull)
+
+  // Idempotency key
+  eventKey String @unique
+
+  // Notification event
+  eventType     FollowUpEventType
+  attemptNumber Int
+
+  // Recipient
+  recipientEmail String?
+
+  // Notification status
+  status NotificationStatus @default(PENDING)
+
+  // Attempt timing
+  scheduledAt  DateTime
+  processingAt DateTime?
+  sentAt       DateTime?
+
+  // Snapshot of sent email
+  subjectSnapshot String?
+  bodySnapshot    String? @db.Text
+
+  // Provider information
+  providerMessageId String?
+  errorMessage      String? @db.Text
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([followUpId, attemptNumber])
+  @@index([scheduleId])
+  @@index([followUpId])
+  @@index([status, scheduledAt])
+  @@index([eventType])
+}
+
+// ============================================
+// EMAIL TEMPLATE
+// Global defaults and salesperson templates
+// ============================================
+
+model EmailTemplate {
+  id String @id @default(cuid())
+
+  // Null = Global default
+  // User ID = Salesperson custom template
+  userId String?
+  user   User?   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  eventType FollowUpEventType
+
+  name    String
+  subject String
+  body    String @db.Text
+
+  isActive Boolean @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  notificationLogs NotificationLog[]
+
+  // One template per user and event type
+  @@unique([userId, eventType])
+  @@index([eventType])
   @@index([userId])
 }
 
-model ScheduledReportCustomRecipient {
-  reportId String
-  email    String          @db.VarChar(254)
-  name     String          @db.VarChar(100)
-  report   ScheduledReport @relation(fields: [reportId], references: [id], onDelete: Cascade)
+// ============================================
+// ACTIVITY
+// UNCHANGED
+// ============================================
 
-  @@id([reportId, email])
+model Activity {
+  id String @id @default(cuid())
+
+  opportunityId String
+  opportunity   Opportunity @relation(fields: [opportunityId], references: [id], onDelete: Cascade)
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  type        ActivityType
+  description String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([opportunityId])
+  @@index([userId])
+  @@index([type])
+  @@index([createdAt])
 }
 
-model ScheduledReportDelivery {
-  reportId     String
-  runKey       String
-  recipientKey String
-  report       ScheduledReport @relation(fields: [reportId], references: [id], onDelete: Cascade)
+// ============================================
+// SALE / REVENUE ASSIGNMENT
+// UNCHANGED
+// ============================================
 
-  @@id([runKey, recipientKey])
-  @@index([reportId])
+model Sale {
+  id String @id @default(cuid())
+
+  // ServiceTitan Job reference
+  serviceTitanJobId String @unique
+
+  // Admin-managed assignment fields
+  salesmanId String?
+  salesman   User?   @relation("SaleAssignedTo", fields: [salesmanId], references: [id], onDelete: SetNull)
+
+  source LeadSource?
+  autoAssigned Boolean @default(false)
+
+  // Commission estimate
+  commissionEstimate Decimal @default(0) @db.Decimal(12, 2)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([salesmanId])
+  @@index([source])
 }
 
-model AccountRecoveryRequest {
-  userId         String
-  kind           String
-  tokenHash      String   @unique
-  email          String
-  sessionVersion Int
-  requestedAt    DateTime
-  expiresAt      DateTime
-  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+// ============================================
+// ESTIMATE ASSIGNMENT
+// Admin-managed ServiceTitan estimate attribution
+// ============================================
 
-  @@id([userId, kind])
+model EstimateAssignment {
+  id String @id @default(cuid())
+
+  serviceTitanEstimateId String @unique
+
+  salesmanId String?
+  salesman   User?   @relation("EstimateAssignmentAssignedTo", fields: [salesmanId], references: [id], onDelete: SetNull)
+
+  source LeadSource?
+  commissionEstimate Decimal @default(0) @db.Decimal(12, 2)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([salesmanId])
+  @@index([source])
 }

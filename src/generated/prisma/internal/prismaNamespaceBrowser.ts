@@ -52,12 +52,16 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   User: 'User',
-  TechnicianDailyHours: 'TechnicianDailyHours',
-  Department: 'Department',
-  ScheduledReport: 'ScheduledReport',
-  ScheduledReportRecipient: 'ScheduledReportRecipient',
-  ScheduledReportCustomRecipient: 'ScheduledReportCustomRecipient',
-  ScheduledReportDelivery: 'ScheduledReportDelivery'
+  PasswordResetToken: 'PasswordResetToken',
+  Customer: 'Customer',
+  Opportunity: 'Opportunity',
+  FollowUpSchedule: 'FollowUpSchedule',
+  FollowUp: 'FollowUp',
+  NotificationLog: 'NotificationLog',
+  EmailTemplate: 'EmailTemplate',
+  Activity: 'Activity',
+  Sale: 'Sale',
+  EstimateAssignment: 'EstimateAssignment'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -79,89 +83,198 @@ export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof
 export const UserScalarFieldEnum = {
   id: 'id',
   name: 'name',
-  title: 'title',
   username: 'username',
   email: 'email',
   passwordHash: 'passwordHash',
-  sessionVersion: 'sessionVersion',
+  title: 'title',
+  monthlyGoal: 'monthlyGoal',
+  quarterlyGoal: 'quarterlyGoal',
+  annualGoal: 'annualGoal',
   role: 'role',
   status: 'status',
+  invitationTokenHash: 'invitationTokenHash',
+  invitationExpiresAt: 'invitationExpiresAt',
+  invitedAt: 'invitedAt',
+  acceptedAt: 'acceptedAt',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt',
-  departmentId: 'departmentId'
+  updatedAt: 'updatedAt'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
 
 
-export const TechnicianDailyHoursScalarFieldEnum = {
-  technicianId: 'technicianId',
-  date: 'date',
-  hoursProduced: 'hoursProduced',
-  hoursWorked: 'hoursWorked',
-  emergencyHours: 'emergencyHours',
-  warrantyHours: 'warrantyHours',
-  overtimeHours: 'overtimeHours',
-  workStatus: 'workStatus',
-  notes: 'notes',
-  savedAt: 'savedAt',
-  savedByName: 'savedByName',
-  wasUpdated: 'wasUpdated'
+export const PasswordResetTokenScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  tokenHash: 'tokenHash',
+  expiresAt: 'expiresAt',
+  createdAt: 'createdAt'
 } as const
 
-export type TechnicianDailyHoursScalarFieldEnum = (typeof TechnicianDailyHoursScalarFieldEnum)[keyof typeof TechnicianDailyHoursScalarFieldEnum]
+export type PasswordResetTokenScalarFieldEnum = (typeof PasswordResetTokenScalarFieldEnum)[keyof typeof PasswordResetTokenScalarFieldEnum]
 
 
-export const DepartmentScalarFieldEnum = {
+export const CustomerScalarFieldEnum = {
   id: 'id',
-  name: 'name',
-  nameKey: 'nameKey',
+  stCustomerId: 'stCustomerId',
+  pocName: 'pocName',
+  businessName: 'businessName',
+  phone: 'phone',
+  email: 'email',
+  location: 'location',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
-export type DepartmentScalarFieldEnum = (typeof DepartmentScalarFieldEnum)[keyof typeof DepartmentScalarFieldEnum]
+export type CustomerScalarFieldEnum = (typeof CustomerScalarFieldEnum)[keyof typeof CustomerScalarFieldEnum]
 
 
-export const ScheduledReportScalarFieldEnum = {
+export const OpportunityScalarFieldEnum = {
   id: 'id',
+  titanEstimateId: 'titanEstimateId',
+  titanJobId: 'titanJobId',
+  customerId: 'customerId',
+  customerSource: 'customerSource',
+  localCustomerId: 'localCustomerId',
+  customerSnapshot: 'customerSnapshot',
+  opportunityDate: 'opportunityDate',
+  jobType: 'jobType',
+  textMessage: 'textMessage',
+  noteToSelf: 'noteToSelf',
+  value: 'value',
+  source: 'source',
+  status: 'status',
+  assignedToId: 'assignedToId',
+  createdById: 'createdById',
+  closedById: 'closedById',
+  notes: 'notes',
+  closedAt: 'closedAt',
+  reopenAt: 'reopenAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type OpportunityScalarFieldEnum = (typeof OpportunityScalarFieldEnum)[keyof typeof OpportunityScalarFieldEnum]
+
+
+export const FollowUpScheduleScalarFieldEnum = {
+  id: 'id',
+  opportunityId: 'opportunityId',
+  mode: 'mode',
+  isActive: 'isActive',
+  presentationAt: 'presentationAt',
+  startedAt: 'startedAt',
+  completedAt: 'completedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type FollowUpScheduleScalarFieldEnum = (typeof FollowUpScheduleScalarFieldEnum)[keyof typeof FollowUpScheduleScalarFieldEnum]
+
+
+export const FollowUpScalarFieldEnum = {
+  id: 'id',
+  opportunityId: 'opportunityId',
+  scheduleId: 'scheduleId',
+  assignedToId: 'assignedToId',
+  eventType: 'eventType',
+  scheduleType: 'scheduleType',
+  type: 'type',
+  sequence: 'sequence',
+  dueAt: 'dueAt',
+  status: 'status',
+  isActive: 'isActive',
+  notes: 'notes',
+  completedAt: 'completedAt',
+  notificationSentAt: 'notificationSentAt',
+  notificationAttempts: 'notificationAttempts',
+  maxAttempts: 'maxAttempts',
+  nextRetryAt: 'nextRetryAt',
+  lastNotificationError: 'lastNotificationError',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type FollowUpScalarFieldEnum = (typeof FollowUpScalarFieldEnum)[keyof typeof FollowUpScalarFieldEnum]
+
+
+export const NotificationLogScalarFieldEnum = {
+  id: 'id',
+  followUpId: 'followUpId',
+  scheduleId: 'scheduleId',
+  templateId: 'templateId',
+  eventKey: 'eventKey',
+  eventType: 'eventType',
+  attemptNumber: 'attemptNumber',
+  recipientEmail: 'recipientEmail',
+  status: 'status',
+  scheduledAt: 'scheduledAt',
+  processingAt: 'processingAt',
+  sentAt: 'sentAt',
+  subjectSnapshot: 'subjectSnapshot',
+  bodySnapshot: 'bodySnapshot',
+  providerMessageId: 'providerMessageId',
+  errorMessage: 'errorMessage',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type NotificationLogScalarFieldEnum = (typeof NotificationLogScalarFieldEnum)[keyof typeof NotificationLogScalarFieldEnum]
+
+
+export const EmailTemplateScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  eventType: 'eventType',
   name: 'name',
   subject: 'subject',
-  schedules: 'schedules',
-  days: 'days',
-  reportingTime: 'reportingTime',
-  timezone: 'timezone',
+  body: 'body',
+  isActive: 'isActive',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
-export type ScheduledReportScalarFieldEnum = (typeof ScheduledReportScalarFieldEnum)[keyof typeof ScheduledReportScalarFieldEnum]
+export type EmailTemplateScalarFieldEnum = (typeof EmailTemplateScalarFieldEnum)[keyof typeof EmailTemplateScalarFieldEnum]
 
 
-export const ScheduledReportRecipientScalarFieldEnum = {
-  reportId: 'reportId',
-  userId: 'userId'
+export const ActivityScalarFieldEnum = {
+  id: 'id',
+  opportunityId: 'opportunityId',
+  userId: 'userId',
+  type: 'type',
+  description: 'description',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
 } as const
 
-export type ScheduledReportRecipientScalarFieldEnum = (typeof ScheduledReportRecipientScalarFieldEnum)[keyof typeof ScheduledReportRecipientScalarFieldEnum]
+export type ActivityScalarFieldEnum = (typeof ActivityScalarFieldEnum)[keyof typeof ActivityScalarFieldEnum]
 
 
-export const ScheduledReportCustomRecipientScalarFieldEnum = {
-  reportId: 'reportId',
-  email: 'email',
-  name: 'name'
+export const SaleScalarFieldEnum = {
+  id: 'id',
+  serviceTitanJobId: 'serviceTitanJobId',
+  salesmanId: 'salesmanId',
+  source: 'source',
+  autoAssigned: 'autoAssigned',
+  commissionEstimate: 'commissionEstimate',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
 } as const
 
-export type ScheduledReportCustomRecipientScalarFieldEnum = (typeof ScheduledReportCustomRecipientScalarFieldEnum)[keyof typeof ScheduledReportCustomRecipientScalarFieldEnum]
+export type SaleScalarFieldEnum = (typeof SaleScalarFieldEnum)[keyof typeof SaleScalarFieldEnum]
 
 
-export const ScheduledReportDeliveryScalarFieldEnum = {
-  reportId: 'reportId',
-  runKey: 'runKey',
-  recipientKey: 'recipientKey'
+export const EstimateAssignmentScalarFieldEnum = {
+  id: 'id',
+  serviceTitanEstimateId: 'serviceTitanEstimateId',
+  salesmanId: 'salesmanId',
+  source: 'source',
+  commissionEstimate: 'commissionEstimate',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
 } as const
 
-export type ScheduledReportDeliveryScalarFieldEnum = (typeof ScheduledReportDeliveryScalarFieldEnum)[keyof typeof ScheduledReportDeliveryScalarFieldEnum]
+export type EstimateAssignmentScalarFieldEnum = (typeof EstimateAssignmentScalarFieldEnum)[keyof typeof EstimateAssignmentScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -170,6 +283,14 @@ export const SortOrder = {
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const NullableJsonNullValueInput = {
+  DbNull: DbNull,
+  JsonNull: JsonNull
+} as const
+
+export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
 
 
 export const QueryMode = {
@@ -186,4 +307,13 @@ export const NullsOrder = {
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 

@@ -47,32 +47,52 @@ export { Prisma }
  */
 export type User = Prisma.UserModel
 /**
- * Model TechnicianDailyHours
+ * Model PasswordResetToken
  * 
  */
-export type TechnicianDailyHours = Prisma.TechnicianDailyHoursModel
+export type PasswordResetToken = Prisma.PasswordResetTokenModel
 /**
- * Model Department
+ * Model Customer
  * 
  */
-export type Department = Prisma.DepartmentModel
+export type Customer = Prisma.CustomerModel
 /**
- * Model ScheduledReport
+ * Model Opportunity
  * 
  */
-export type ScheduledReport = Prisma.ScheduledReportModel
+export type Opportunity = Prisma.OpportunityModel
 /**
- * Model ScheduledReportRecipient
+ * Model FollowUpSchedule
  * 
  */
-export type ScheduledReportRecipient = Prisma.ScheduledReportRecipientModel
+export type FollowUpSchedule = Prisma.FollowUpScheduleModel
 /**
- * Model ScheduledReportCustomRecipient
+ * Model FollowUp
  * 
  */
-export type ScheduledReportCustomRecipient = Prisma.ScheduledReportCustomRecipientModel
+export type FollowUp = Prisma.FollowUpModel
 /**
- * Model ScheduledReportDelivery
+ * Model NotificationLog
  * 
  */
-export type ScheduledReportDelivery = Prisma.ScheduledReportDeliveryModel
+export type NotificationLog = Prisma.NotificationLogModel
+/**
+ * Model EmailTemplate
+ * 
+ */
+export type EmailTemplate = Prisma.EmailTemplateModel
+/**
+ * Model Activity
+ * 
+ */
+export type Activity = Prisma.ActivityModel
+/**
+ * Model Sale
+ * 
+ */
+export type Sale = Prisma.SaleModel
+/**
+ * Model EstimateAssignment
+ * 
+ */
+export type EstimateAssignment = Prisma.EstimateAssignmentModel

@@ -1,9 +1,8 @@
-import { cache } from "react";
 import { SignJWT, jwtVerify } from "jose";
 import { cookies } from "next/headers";
 import { prisma } from "@/lib/prisma";
 
-const COOKIE_NAME = "tech_tracker_session";
+const COOKIE_NAME = "sales_tracker_session";
 const SESSION_DURATION = 60 * 60 * 8;
 
 function getSecret() {
@@ -20,7 +19,6 @@ export async function createSession(user) {
   const token = await new SignJWT({
     sub: user.id,
     role: user.role,
-    sessionVersion: user.sessionVersion,
   })
     .setProtectedHeader({ alg: "HS256" })
     .setIssuedAt()
@@ -38,7 +36,7 @@ export async function createSession(user) {
   });
 }
 
-export const getAuthenticatedUser = cache(async function getAuthenticatedUser() {
+export async function getAuthenticatedUser() {
   const cookieStore = await cookies();
   const token = cookieStore.get(COOKIE_NAME)?.value;
 
@@ -55,25 +53,20 @@ export const getAuthenticatedUser = cache(async function getAuthenticatedUser() 
       select: {
         id: true,
         name: true,
-        title: true,
         username: true,
         email: true,
         role: true,
         status: true,
-        createdAt: true,
-        updatedAt: true,
-        sessionVersion: true,
-        department: { select: { name: true } },
       },
     });
 
-    if (!user || user.status !== "ACTIVE" || user.sessionVersion !== (payload.sessionVersion ?? 0)) return null;
+    if (!user || user.status !== "ACTIVE") return null;
 
     return user;
   } catch {
     return null;
   }
-});
+}
 
 export async function destroySession() {
   const cookieStore = await cookies();

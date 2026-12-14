@@ -1,5 +1,5 @@
-import Link from "next/link";
 
+import Link from "next/link";
 import { redirect } from "next/navigation";
 
 import Breadcrumbs from "@/components/ui/breadcrumbs";
@@ -9,14 +9,14 @@ import { getAuthenticatedUser } from "@/lib/auth";
 
 export const metadata = {
   title: "Login",
-  description: "Advanced Tech Tracker login page.",
+  description: "Advanced Sales Tracker login page.",
 };
 
 export default async function LoginPage({ searchParams }) {
   const user = await getAuthenticatedUser();
 
   if (user) {
-    redirect("/dashboard");
+    redirect(user.role === "ADMIN" ? "/admin" : "/salesperson");
   }
 
   const params = await searchParams;
@@ -32,16 +32,16 @@ export default async function LoginPage({ searchParams }) {
 
           <div>
             <Breadcrumbs
-              items={[{ label: "Tech Tracker", href: "/" }]}
+              items={[{ label: "Sales Tracker", href: "/" }]}
               currentPage="Login"
             />
           </div>
 
           {/* Login Form */}
 
-          <section className="flex flex-1 flex-col">
+          <section className="mt-5 flex flex-1 flex-col sm:mt-6">
             <h1 className="max-w-[650px] text-[22px] font-semibold leading-[1.3] sm:text-[26px] lg:text-[28px]">
-              Precision, productivity, profitability: Advanced.
+              Excellence, accountability, organization; Advanced.
             </h1>
 
             <form
@@ -104,11 +104,25 @@ export default async function LoginPage({ searchParams }) {
               >
                 Log In
               </button>
+
+              {/* Forgot Credentials */}
+
               <p className="mt-5 text-sm text-black">
                 Forgot{" "}
-                <Link href="/forgot-username" className="underline underline-offset-2 hover:text-neutral-600">username</Link>
-                {" "}or{" "}
-                <Link href="/forgot-password" className="underline underline-offset-2 hover:text-neutral-600">password</Link>?
+                <Link
+                  href="/forgot-username"
+                  className="underline underline-offset-2 hover:text-neutral-600"
+                >
+                  username
+                </Link>{" "}
+                or{" "}
+                <Link
+                  href="/forgot-password"
+                  className="underline underline-offset-2 hover:text-neutral-600"
+                >
+                  password
+                </Link>
+                ?
               </p>
             </form>
           </section>
