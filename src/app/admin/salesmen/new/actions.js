@@ -14,6 +14,11 @@ import {
 } from "@/lib/auth/invitations";
 
 import { sendSalesmanInvitation } from "@/lib/email/send-salesman-invitation";
+import { sendPasswordResetEmail } from "@/lib/email/send-password-reset";
+import {
+  generateSecureToken,
+  hashSecureToken,
+} from "@/lib/auth/secure-tokens";
 
 function parseGoal(value) {
   if (value === "" || value === null || value === undefined) {
@@ -101,6 +106,30 @@ async function getInvitationUrl(token) {
     (process.env.NODE_ENV === "production" ? "https" : "http");
 
   return `${protocol}://${host}/register?token=${encodeURIComponent(token)}`;
+}
+
+async function getPasswordResetUrl(token) {
+  const configuredOrigin =
+    process.env.APP_URL || process.env.NEXT_PUBLIC_APP_URL;
+
+  if (configuredOrigin) {
+    const url = new URL("/reset-password", configuredOrigin);
+    url.searchParams.set("token", token);
+    return url.toString();
+  }
+
+  const headerStore = await headers();
+  const host =
+    headerStore.get("x-forwarded-host") || headerStore.get("host");
+
+  if (!host) throw new Error("Unable to determine application host.");
+
+  const forwardedProtocol = headerStore.get("x-forwarded-proto");
+  const protocol =
+    forwardedProtocol?.split(",")[0]?.trim() ||
+    (process.env.NODE_ENV === "production" ? "https" : "http");
+
+  return `${protocol}://${host}/reset-password?token=${encodeURIComponent(token)}`;
 }
 
 async function createAndSendInvitation(salesman) {
@@ -274,6 +303,66 @@ export async function resendSalesmanInvitation(salesmanId) {
     return {
       error: "invitation-email",
     };
+  }
+}
+
+export async function sendSalesmanPasswordReset(salesmanId) {
+  const admin = await requireAdmin();
+
+  if (!admin) return { error: "permission" };
+  if (!salesmanId) return { error: "not-found" };
+
+  try {
+    const user = await prisma.user.findFirst({
+      where: {
+        id: salesmanId,
+        role: { in: ["ADMIN", "SALESPERSON"] },
+        status: "ACTIVE",
+        passwordHash: { not: null },
+      },
+      select: {
+        id: true,
+        name: true,
+        email: true,
+        username: true,
+      },
+    });
+
+    if (!user) return { error: "not-eligible" };
+
+    const token = generateSecureToken();
+    const tokenHash = hashSecureToken(token);
+    const expiresAt = new Date(Date.now() + 60 * 60 * 1000);
+
+    await prisma.passwordResetToken.upsert({
+      where: { userId: user.id },
+      update: { tokenHash, expiresAt, createdAt: new Date() },
+      create: { userId: user.id, tokenHash, expiresAt },
+    });
+
+    try {
+      await sendPasswordResetEmail({
+        name: user.name,
+        email: user.email,
+        username: user.username,
+        resetUrl: await getPasswordResetUrl(token),
+      });
+    } catch (error) {
+      await prisma.passwordResetToken.deleteMany({
+        where: { userId: user.id, tokenHash },
+      });
+      throw error;
+    }
+
+    revalidateSalesmanPages(salesmanId);
+
+    return {
+      success: true,
+      message: `Username and password reset instructions sent to ${user.email}.`,
+    };
+  } catch (error) {
+    console.error("Admin password reset email failed:", error);
+    return { error: "credential-reset-email" };
   }
 }
 

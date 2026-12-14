@@ -58,6 +58,8 @@ const ERROR_MESSAGES = {
   update: "Unable to update the profile. Please try again.",
   "invitation-email":
     "The profile was saved, but the invitation email could not be sent. Please try again.",
+  "credential-reset-email":
+    "Unable to send the username and password reset email. Please try again.",
   "not-found": "The account could not be found.",
   "not-eligible": "This account is not eligible for this action.",
 };
@@ -73,6 +75,8 @@ export default function NewEditSalesman({
   onSubmit,
   onResendInvitation,
   canResendInvitation = false,
+  onSendCredentialReset,
+  canSendCredentialReset = false,
   onTerminate,
   onReactivate,
   canTerminate = false,
@@ -88,6 +92,7 @@ export default function NewEditSalesman({
 
   const [pending, setPending] = useState(false);
   const [resending, setResending] = useState(false);
+  const [sendingCredentialReset, setSendingCredentialReset] = useState(false);
   const [accountActionPending, setAccountActionPending] = useState(false);
 
   const [createdSalesmanId, setCreatedSalesmanId] = useState("");
@@ -137,7 +142,13 @@ export default function NewEditSalesman({
   async function handleSubmit(event) {
     event.preventDefault();
 
-    if (!onSubmit || pending || resending || accountActionPending) {
+    if (
+      !onSubmit ||
+      pending ||
+      resending ||
+      sendingCredentialReset ||
+      accountActionPending
+    ) {
       return;
     }
 
@@ -218,6 +229,7 @@ export default function NewEditSalesman({
       !onResendInvitation ||
       pending ||
       resending ||
+      sendingCredentialReset ||
       accountActionPending
     ) {
       return;
@@ -264,6 +276,59 @@ export default function NewEditSalesman({
     }
   }
 
+  async function handleSendCredentialReset() {
+    if (
+      !targetSalesmanId ||
+      !onSendCredentialReset ||
+      pending ||
+      resending ||
+      sendingCredentialReset ||
+      accountActionPending
+    ) {
+      return;
+    }
+
+    if (
+      !window.confirm(
+        "Send this user an email with their username and a one-time password reset link?",
+      )
+    ) {
+      return;
+    }
+
+    setSendingCredentialReset(true);
+    setFeedback(null);
+
+    try {
+      const result = await onSendCredentialReset(targetSalesmanId);
+
+      if (result?.error) {
+        setFeedback({
+          type: "error",
+          message:
+            ERROR_MESSAGES[result.error] ||
+            "Unable to send the reset email. Please try again.",
+        });
+        return;
+      }
+
+      if (result?.success) {
+        setFeedback({
+          type: "success",
+          message: result.message || "Reset instructions sent successfully.",
+        });
+      }
+    } catch (error) {
+      console.error("Credential reset email failed:", error);
+      setFeedback({
+        type: "error",
+        message: "Unable to send the reset email. Please try again.",
+      });
+    } finally {
+      setSendingCredentialReset(false);
+    }
+  }
+
   /* -------------------------------------------------------
      TERMINATE / REACTIVATE
   ------------------------------------------------------- */
@@ -274,6 +339,7 @@ export default function NewEditSalesman({
       !action ||
       pending ||
       resending ||
+      sendingCredentialReset ||
       accountActionPending
     ) {
       return;
@@ -438,7 +504,7 @@ export default function NewEditSalesman({
 
         <button
           type="submit"
-          disabled={pending || resending || accountActionPending}
+          disabled={pending || resending || sendingCredentialReset || accountActionPending}
           className={[
             "mt-0 flex h-[48px] w-full items-center justify-center",
             "rounded-none border border-[#111111] bg-[#111111] px-4",
@@ -463,7 +529,7 @@ export default function NewEditSalesman({
           <button
             type="button"
             onClick={handleResendInvitation}
-            disabled={pending || resending || accountActionPending}
+            disabled={pending || resending || sendingCredentialReset || accountActionPending}
             className={[
               "flex h-[48px] w-full items-center justify-center",
               "rounded-none border border-[#111111] bg-white px-4",
@@ -476,13 +542,32 @@ export default function NewEditSalesman({
           </button>
         )}
 
+        {isEdit && canSendCredentialReset && (
+          <button
+            type="button"
+            onClick={handleSendCredentialReset}
+            disabled={pending || resending || sendingCredentialReset || accountActionPending}
+            className={[
+              "flex h-[48px] w-full items-center justify-center",
+              "rounded-none border border-[#111111] bg-white px-4",
+              "text-xs font-semibold uppercase tracking-[0.03em] text-black",
+              "transition-colors hover:bg-neutral-100",
+              "disabled:cursor-not-allowed disabled:opacity-60",
+            ].join(" ")}
+          >
+            {sendingCredentialReset
+              ? "Sending Reset Email..."
+              : "Send Username & Password Reset Email"}
+          </button>
+        )}
+
         {/* TERMINATE */}
 
         {canTerminate && (
           <button
             type="button"
             onClick={() => handleAccountAction(onTerminate, "terminate")}
-            disabled={pending || resending || accountActionPending}
+            disabled={pending || resending || sendingCredentialReset || accountActionPending}
             className={[
               "mt-3 flex h-[48px] w-full items-center justify-center",
               "rounded-none border border-red-600 bg-white px-4",
@@ -501,7 +586,7 @@ export default function NewEditSalesman({
           <button
             type="button"
             onClick={() => handleAccountAction(onReactivate, "reactivate")}
-            disabled={pending || resending || accountActionPending}
+            disabled={pending || resending || sendingCredentialReset || accountActionPending}
             className={[
               "mt-3 flex h-[48px] w-full items-center justify-center",
               "rounded-none border border-green-700 bg-white px-4",

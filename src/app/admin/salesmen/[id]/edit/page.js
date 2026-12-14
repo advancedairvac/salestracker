@@ -6,6 +6,7 @@ import { getAuthenticatedUser } from "@/lib/auth";
 import {
   updateSalesman,
   resendSalesmanInvitation,
+  sendSalesmanPasswordReset,
   terminateSalesman,
   reactivateSalesman,
 } from "../../new/actions";
@@ -65,6 +66,8 @@ export default async function EditSalesmanPage({ params }) {
     (!salesman.username || !salesman.passwordHash);
 
   const canResendInvitation = isPendingRegistration;
+  const canSendCredentialReset =
+    salesman.status === "ACTIVE" && isRegistered;
 
   const canTerminate =
     isSalesperson && salesman.status === "ACTIVE" && isRegistered;
@@ -116,6 +119,8 @@ export default async function EditSalesmanPage({ params }) {
           onSubmit={updateSalesman}
           onResendInvitation={resendSalesmanInvitation}
           canResendInvitation={canResendInvitation}
+          onSendCredentialReset={sendSalesmanPasswordReset}
+          canSendCredentialReset={canSendCredentialReset}
           onTerminate={terminateSalesman}
           onReactivate={reactivateSalesman}
           canTerminate={canTerminate}

@@ -1,6 +1,11 @@
 import { escapeHtml } from "@/lib/email/html-escape";
 
-export async function sendPasswordResetEmail({ name, email, resetUrl }) {
+export async function sendPasswordResetEmail({
+  name,
+  email,
+  resetUrl,
+  username,
+}) {
   const from = process.env.RESEND_FROM_EMAIL;
 
   if (!from) throw new Error("RESEND_FROM_EMAIL is missing.");
@@ -9,6 +14,7 @@ export async function sendPasswordResetEmail({ name, email, resetUrl }) {
 
   const safeName = escapeHtml(name);
   const safeUrl = escapeHtml(resetUrl);
+  const safeUsername = username ? escapeHtml(username) : "";
 
   const result = await resend.emails.send({
     from,
@@ -26,6 +32,7 @@ export async function sendPasswordResetEmail({ name, email, resetUrl }) {
               We received a request to reset your Advanced Sales Tracker password.
               Use the button below to choose a new password.
             </p>
+            ${safeUsername ? `<p style="font-size:15px;line-height:1.7;"><strong>Your username:</strong> ${safeUsername}</p>` : ""}
             <div style="margin:30px 0;">
               <a href="${safeUrl}" style="display:inline-block;background:#111;color:#fff;padding:14px 24px;text-decoration:none;font-size:14px;font-weight:600;">
                 RESET PASSWORD
