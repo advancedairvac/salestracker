@@ -8,10 +8,16 @@ import {
   recoverStaleProcessingNotifications,
 } from "@/lib/notifications/notification-logger";
 
-export async function dispatchFollowUpEmails({ limit = 50 } = {}) {
+const STALE_RECOVERY_INTERVAL_MINUTES = 5;
+
+export async function dispatchFollowUpEmails({
+  limit = 50,
+  now = new Date(),
+} = {}) {
   const results = {
     success: true,
     recovered: 0,
+    recoveryChecked: false,
     scanned: 0,
     claimed: 0,
     sent: 0,
@@ -24,26 +30,32 @@ export async function dispatchFollowUpEmails({ limit = 50 } = {}) {
   // RECOVER STALE PROCESSING NOTIFICATIONS
   // ============================================
 
-  try {
-    const recovery = await recoverStaleProcessingNotifications({
-      limit,
-    });
+  // Stale delivery recovery is less time-sensitive than sending due emails.
+  // Avoid an additional database scan on every minute-level cron invocation.
+  if (now.getUTCMinutes() % STALE_RECOVERY_INTERVAL_MINUTES === 0) {
+    try {
+      const recovery = await recoverStaleProcessingNotifications({
+        limit,
+        now,
+      });
 
-    results.recovered = recovery.recovered;
+      results.recoveryChecked = true;
+      results.recovered = recovery.recovered;
 
-    if (recovery.errors?.length) {
-      results.errors.push(
-        ...recovery.errors.map((item) => ({
-          stage: "STALE_RECOVERY",
-          ...item,
-        })),
-      );
+      if (recovery.errors?.length) {
+        results.errors.push(
+          ...recovery.errors.map((item) => ({
+            stage: "STALE_RECOVERY",
+            ...item,
+          })),
+        );
+      }
+    } catch (error) {
+      results.errors.push({
+        stage: "STALE_RECOVERY",
+        error: error.message,
+      });
     }
-  } catch (error) {
-    results.errors.push({
-      stage: "STALE_RECOVERY",
-      error: error.message,
-    });
   }
 
   // ============================================
@@ -55,6 +67,7 @@ export async function dispatchFollowUpEmails({ limit = 50 } = {}) {
   try {
     processing = await processDueFollowUps({
       limit,
+      now,
     });
 
     results.scanned = processing.scanned;

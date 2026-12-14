@@ -60,7 +60,7 @@ export async function GET(request) {
         result,
       },
       {
-        status: 200,
+        status: result.success ? 200 : 500,
       },
     );
   } catch (error) {
