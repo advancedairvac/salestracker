@@ -79,6 +79,7 @@ function buildFollowUpWhere(selectedFilter, salesmanId = null) {
   // Explicit salesperson filter takes priority.
   if (salesmanId) {
     where.assignedToId = salesmanId;
+    where.opportunity.is.assignedToId = salesmanId;
   } else if (selectedUserId) {
     where.assignedToId = selectedUserId;
   }

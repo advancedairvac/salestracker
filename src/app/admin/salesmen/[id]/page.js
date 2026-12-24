@@ -19,6 +19,8 @@ import RevenueSummary from "@/components/dashboard/revenue-summary";
 import RevenueTable from "@/components/dashboard/revenue-table";
 import EstimatesTable from "@/components/dashboard/estimates-table";
 import FollowUpsTable from "@/components/dashboard/followUps-table";
+import AdminOpportunitiesList from "@/components/dashboard/admin-opportunities-list";
+import MyOpportunitiesSkeleton from "@/components/ui/skeleton/my-opportunities-skeleton";
 
 import Breadcrumbs from "@/components/ui/breadcrumbs";
 import PageTagline from "@/components/ui/page-tagline";
@@ -369,6 +371,15 @@ export default async function SalesmanDetailsPage({ params, searchParams }) {
       <Suspense key={followUpsKey} fallback={<FollowUpsFallback />}>
         <SalesmanFollowUpsSection salesmanId={salesman.id} />
       </Suspense>
+
+      <section className="w-full space-y-3">
+        <h2 className="px-1 text-sm font-bold uppercase text-black sm:text-base">
+          Opportunities
+        </h2>
+        <Suspense key={salesman.id} fallback={<MyOpportunitiesSkeleton count={3} />}>
+          <AdminOpportunitiesList assignedToId={salesman.id} />
+        </Suspense>
+      </section>
 
       {/* ESTIMATES */}
 
