@@ -16,7 +16,7 @@ export async function GET() {
     );
   }
 
-  if (!["ADMIN", "SALESPERSON"].includes(user.role)) {
+  if (user.role !== "ADMIN") {
     return Response.json(
       { success: false, message: "You do not have permission." },
       { status: 403, headers: { "Cache-Control": "private, no-store" } },

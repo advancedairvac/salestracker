@@ -8,13 +8,11 @@ import { getGoalConfiguration } from "@/lib/date/goal-utils";
 import { resolveSelectedDateRange } from "@/lib/dashboard/date-range-helpers";
 
 import {
-  getAdminPipelineSectionData,
   getDashboardRevenueSales,
   getDashboardOpportunities,
 } from "@/lib/dashboard/dashboard-data";
 
 import {
-  getPipelineMetrics,
   getSalespersonMetrics,
 } from "@/lib/dashboard/dashboard-metrics";
 import { getOpportunityCloseRateStats } from "@/lib/dashboard/opportunity-close-rate";
@@ -23,8 +21,6 @@ import RevenueDateFilter from "@/components/dashboard/revenue-date-filter";
 import Breadcrumbs from "@/components/ui/breadcrumbs";
 import PageTagline from "@/components/ui/page-tagline";
 
-import RevenueCard from "@/components/dashboard/revenue-card";
-import PipelineCard from "@/components/dashboard/pipeline-card";
 import SalesmanCard from "@/components/dashboard/salesman-card";
 
 import TeamCardSkeleton from "@/components/ui/skeleton/team-card-skeleton";
@@ -32,44 +28,6 @@ import TeamCardSkeleton from "@/components/ui/skeleton/team-card-skeleton";
 export const metadata = {
   title: "Salesperson Dashboard",
 };
-
-// ============================================
-// REVENUE SECTION
-// Client cache + summary-only API
-// ============================================
-
-function SalespersonRevenueSection() {
-  return (
-    <RevenueCard
-      currency="$"
-      href="/salesperson/sales-revenue"
-    />
-  );
-}
-
-// ============================================
-// PIPELINE SECTION
-// Company-wide Estimates + Opportunities
-// ============================================
-
-async function SalespersonPipelineSection({ start, endExclusive }) {
-  const { estimateSummary, opportunities } = await getAdminPipelineSectionData({
-    start,
-    endExclusive,
-  });
-
-  const { totalOpportunities } = getPipelineMetrics(opportunities);
-
-  return (
-    <PipelineCard
-      opportunities={totalOpportunities}
-      estimateCount={estimateSummary?.totalCount ?? 0}
-      estimateValue={estimateSummary?.totalValue ?? 0}
-      currency="$"
-      href="/salesperson/pipeline"
-    />
-  );
-}
 
 // ============================================
 // MY PERFORMANCE SECTION
@@ -244,28 +202,6 @@ export default async function SalespersonDashboardPage({ searchParams }) {
         preset={selectedPreset}
         basePath="/salesperson"
       />
-
-      {/* REVENUE AND PIPELINE CARDS */}
-
-      <section className="grid grid-cols-1 gap-3 lg:grid-cols-2">
-        {/* REVENUE */}
-
-        <Suspense fallback={<RevenueCard href="/salesperson/sales-revenue" />}>
-          <SalespersonRevenueSection />
-        </Suspense>
-
-        {/* PIPELINE */}
-
-        <Suspense
-          key={`pipeline-${selectedStartDate}-${selectedEndDate}`}
-          fallback={<PipelineCard loading />}
-        >
-          <SalespersonPipelineSection
-            start={start}
-            endExclusive={endExclusive}
-          />
-        </Suspense>
-      </section>
 
       {/* MY PERFORMANCE */}
 

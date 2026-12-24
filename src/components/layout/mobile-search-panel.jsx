@@ -19,8 +19,6 @@ const ADMIN_PAGES = [
 ];
 
 const SALESPERSON_PAGES = [
-  { label: "In The Pipeline", href: "/salesperson/pipeline" },
-  { label: "Sales Revenue", href: "/salesperson/sales-revenue" },
   { label: "Commission Rule", href: "/salesperson/settings/commission-rule" },
   { label: "API Cache", href: "/salesperson/settings/api-cache" },
   { label: "Documentation", href: "/salesperson/settings/documentation" },
