@@ -1,5 +1,6 @@
+
 import { notFound, redirect } from "next/navigation";
-import { Suspense } from "react";
+
 
 import { getAuthenticatedUser } from "@/lib/auth";
 import { getOpportunityDetails } from "@/lib/opportunities/opportunity-details-query";
@@ -7,7 +8,7 @@ import { getOpportunityDetails } from "@/lib/opportunities/opportunity-details-q
 import Breadcrumbs from "@/components/ui/breadcrumbs";
 import OpportunityDetails from "@/components/dashboard/opportunity-details";
 import PageTagline from "@/components/ui/page-tagline";
-import OpportunityDetailsSkeleton from "@/components/ui/skeleton/opportunity-details-skeleton";
+
 
 export const metadata = {
   title: "Opportunity Details",
@@ -78,9 +79,9 @@ export default async function SalespersonOpportunityDetailsPage({ params }) {
         currentPage="Opportunity Details"
       />
 
-      <Suspense fallback={<OpportunityDetailsSkeleton />}>
+
         <SalespersonOpportunityDetailsSection userId={user.id} id={id} />
-      </Suspense>
+
 
       <PageTagline>
         At the working man’s house hunger looks in, but dares not enter.

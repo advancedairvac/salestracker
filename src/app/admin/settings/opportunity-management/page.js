@@ -1,11 +1,12 @@
+
 import { redirect } from "next/navigation";
-import { Suspense } from "react";
+
 
 import { getAuthenticatedUser } from "@/lib/auth";
 import Breadcrumbs from "@/components/ui/breadcrumbs";
 import PageTagline from "@/components/ui/page-tagline";
 import AdminOpportunitiesList from "@/components/dashboard/admin-opportunities-list";
-import OpportunityCardSkeleton from "@/components/ui/skeleton/opportunity-card-skeleton";
+
 
 export const metadata = {
   title: "Opportunity Management",
@@ -36,9 +37,9 @@ export default async function OpportunityManagementPage() {
         </p>
       </div>
 
-      <Suspense fallback={<OpportunityCardSkeleton count={6} />}>
+
         <AdminOpportunitiesList />
-      </Suspense>
+
 
       <PageTagline>
         Iron sharpens iron, as one man sharpens another.

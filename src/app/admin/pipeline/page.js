@@ -1,4 +1,5 @@
-import { Suspense } from "react";
+
+
 
 import {
   getPipelinePageData,
@@ -13,7 +14,7 @@ import PipelineFilter from "@/components/dashboard/pipeline-filter";
 import FollowUpsTable from "@/components/dashboard/followUps-table";
 import EstimatesTable from "@/components/dashboard/estimates-table";
 
-import TableSkeleton from "@/components/ui/skeleton/table-skeleton";
+
 
 export const metadata = {
   title: "In The Pipeline",
@@ -105,7 +106,7 @@ export default async function PipelinePage({ searchParams }) {
   // SUSPENSE KEYS
   // ------------------------------------------
 
-  const followUpsKey = selectedFilter;
+
 
   const estimatesKey = [requestedPage, requestedPageSize].join("-");
 
@@ -131,40 +132,18 @@ export default async function PipelinePage({ searchParams }) {
 
       {/* FOLLOW-UPS */}
 
-      <Suspense
-        key={followUpsKey}
-        fallback={
-          <section className="mt-7 w-full">
-            <h2 className="mb-5 px-1 text-sm font-bold uppercase text-black sm:text-base">
-              Follow-ups
-            </h2>
 
-            <TableSkeleton rows={5} columns={5} />
-          </section>
-        }
-      >
         <PipelineFollowUpsSection selectedFilter={selectedFilter} />
-      </Suspense>
+
 
       {/* ESTIMATES */}
 
-      <Suspense
-        key={estimatesKey}
-        fallback={
-          <section className="mt-8 w-full">
-            <h2 className="mb-5 px-1 text-sm font-bold uppercase text-black sm:text-base">
-              Estimates
-            </h2>
 
-            <TableSkeleton rows={10} columns={5} />
-          </section>
-        }
-      >
         <PipelineEstimatesSection
           requestedPage={requestedPage}
           requestedPageSize={requestedPageSize}
         />
-      </Suspense>
+
 
       <PageTagline>Drive thy business, or it will drive thee.</PageTagline>
     </div>

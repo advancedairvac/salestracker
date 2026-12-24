@@ -1,7 +1,5 @@
 import { getAuthenticatedUser } from "@/lib/auth";
-import { getRevenueJobsForRange } from "@/lib/dashboard/servicetitan-jobs";
-import { getRevenueMetrics } from "@/lib/dashboard/dashboard-metrics";
-import { getRevenueDateRanges } from "@/lib/date/date-utils";
+import { getRevenueSummary } from "@/lib/dashboard/revenue-summary";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -24,26 +22,8 @@ export async function GET() {
   }
 
   try {
-    const dateRanges = getRevenueDateRanges();
-    const jobs = await getRevenueJobsForRange({
-      start: dateRanges.yearStart,
-      endExclusive: dateRanges.nextYearStart,
-      waitForFresh: true,
-    });
-    const { todayRevenue, monthRevenue, yearRevenue } = getRevenueMetrics({
-      jobs,
-      dateRanges,
-    });
-
     return Response.json(
-      {
-        success: true,
-        year: dateRanges.yearStart.getFullYear(),
-        todayRevenue,
-        monthRevenue,
-        yearRevenue,
-        refreshedAt: new Date().toISOString(),
-      },
+      { success: true, ...(await getRevenueSummary()) },
       { headers: { "Cache-Control": "private, no-store" } },
     );
   } catch (error) {

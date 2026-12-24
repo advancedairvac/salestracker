@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ui/navigation-link";
 import { formatCurrency } from "@/lib/format/currency";
 
 export default function SalesmanCard({

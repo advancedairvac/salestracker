@@ -1,8 +1,9 @@
 "use client";
 
-import Link from "next/link";
 
-import MetricSkeleton from "@/components/ui/skeleton/metric-skeleton";
+import Link from "@/components/ui/navigation-link";
+
+
 import { formatCurrency } from "@/lib/format/currency";
 
 export default function PipelineCard({
@@ -12,7 +13,6 @@ export default function PipelineCard({
   currency = "$",
   href = "/admin/pipeline",
   className = "",
-  loading = false,
 }) {
   const metrics = [
     {
@@ -40,7 +40,6 @@ export default function PipelineCard({
     <Link
       href={href}
       className={`block w-full border border-[#d5d5d5] bg-white p-4 transition-colors hover:border-[#777] sm:p-[18px] ${className}`}
-      aria-busy={loading}
     >
       <div className="flex items-center justify-between gap-3">
         <h2 className="text-[19px] font-extrabold uppercase leading-tight tracking-[-0.4px] text-black sm:text-xl">
@@ -72,11 +71,7 @@ export default function PipelineCard({
             key={index}
             className="flex min-w-0 flex-wrap items-baseline gap-x-1.5"
           >
-            {loading ? (
-              <MetricSkeleton width={metric.width} />
-            ) : (
-              <strong className="font-extrabold">{metric.value}</strong>
-            )}
+            <strong className="font-extrabold">{metric.value}</strong>
 
             {metric.label && (
               <span className="font-medium uppercase">{metric.label}</span>

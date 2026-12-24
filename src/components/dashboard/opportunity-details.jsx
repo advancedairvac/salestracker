@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ui/navigation-link";
 
 import OpportunityActions from "@/components/dashboard/opportunity-actions";
 import MobileEditAction from "@/components/layout/mobile-edit-action";

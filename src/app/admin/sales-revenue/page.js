@@ -1,4 +1,5 @@
-import { Suspense } from "react";
+
+
 
 import {
   getSalesRevenueDateRange,
@@ -13,8 +14,8 @@ import RevenueTable from "@/components/dashboard/revenue-table";
 import Breadcrumbs from "@/components/ui/breadcrumbs";
 import PageTagline from "@/components/ui/page-tagline";
 
-import SummarySkeleton from "@/components/ui/skeleton/summary-skeleton";
-import TableSkeleton from "@/components/ui/skeleton/table-skeleton";
+
+
 
 export const metadata = {
   title: "Sales Revenue",
@@ -81,18 +82,9 @@ export default async function SalesRevenuePage({ searchParams }) {
 
   const dateRange = getSalesRevenueDateRange(params);
 
-  const summaryKey = [
-    dateRange.preset,
-    dateRange.startDate,
-    dateRange.endDate,
-  ].join("-");
 
-  const tableKey = [
-    dateRange.startDate,
-    dateRange.endDate,
-    params.page || "1",
-    params.pageSize || "10",
-  ].join("-");
+
+
 
   return (
     <div className="space-y-4 sm:space-y-5">
@@ -114,29 +106,13 @@ export default async function SalesRevenuePage({ searchParams }) {
         preset={dateRange.preset}
       />
 
-      <Suspense
-        key={summaryKey}
-        fallback={<SummarySkeleton variant="revenue" />}
-      >
+
         <RevenueSummarySection dateRange={dateRange} />
-      </Suspense>
 
-      <Suspense
-        key={tableKey}
-        fallback={
-          <section>
-            <div className="mb-3 flex items-center justify-between">
-              <h2 className="text-base font-semibold text-black">
-                Revenue Details
-              </h2>
-            </div>
 
-            <TableSkeleton rows={10} columns={6} />
-          </section>
-        }
-      >
+
         <RevenueTableSection dateRange={dateRange} searchParams={params} />
-      </Suspense>
+
 
       <PageTagline>
         There's many witty men whose brains can't fill their bellies.

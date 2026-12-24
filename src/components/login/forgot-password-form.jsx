@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from "react";
 import Input from "@/components/ui/input";
+import { DiamondProgress } from "@/components/ui/diamond-progress";
 import { requestPasswordReset } from "@/app/forgot-password/actions";
 
 export default function ForgotPasswordForm() {
@@ -62,6 +63,7 @@ export default function ForgotPasswordForm() {
         disabled={isPending}
         className="mt-4 flex min-h-[38px] w-full items-center justify-center rounded-none border border-black bg-black px-4 py-2 text-sm font-semibold text-white transition-colors duration-200 hover:bg-neutral-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
       >
+        {isPending && <DiamondProgress className="mr-2 h-4 w-7" />}
         {isPending ? "Sending..." : "Send Reset Link"}
       </button>
     </form>

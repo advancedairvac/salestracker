@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ui/navigation-link";
 import { useCallback, useState } from "react";
 import SvgIcon from "@/components/icons/svg-icons";
 import MobileSearchPanel from "@/components/layout/mobile-search-panel";

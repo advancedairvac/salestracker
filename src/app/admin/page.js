@@ -1,7 +1,9 @@
-import { Suspense } from "react";
+
+
 
 import { getGoalConfiguration } from "@/lib/date/goal-utils";
 import { resolveSelectedDateRange } from "@/lib/dashboard/date-range-helpers";
+import { getRevenueSummary } from "@/lib/dashboard/revenue-summary";
 
 import {
   getAdminPipelineSectionData,
@@ -21,17 +23,21 @@ import RevenueCard from "@/components/dashboard/revenue-card";
 import PipelineCard from "@/components/dashboard/pipeline-card";
 import SalesmanCard from "@/components/dashboard/salesman-card";
 
-import TeamCardSkeleton from "@/components/ui/skeleton/team-card-skeleton";
+
 
 // ============================================
 // REVENUE SECTION
-// Client cache + summary-only API
+// Load the summary before displaying the dashboard.
 // ============================================
 
-function AdminRevenueSection() {
-  return (
-    <RevenueCard currency="$" />
-  );
+async function AdminRevenueSection() {
+  let summary = null;
+  try {
+    summary = await getRevenueSummary();
+  } catch (error) {
+    console.error("Dashboard revenue summary failed:", error);
+  }
+  return <RevenueCard key={summary?.refreshedAt || "unavailable"} currency="$" initialSummary={summary} />;
 }
 
 // ============================================
@@ -178,26 +184,20 @@ export default async function AdminDashboardPage({ searchParams }) {
       <section className="grid grid-cols-1 gap-3 lg:grid-cols-2">
         {/* REVENUE */}
 
-        <Suspense fallback={<RevenueCard />}>
+
           <AdminRevenueSection start={start} endExclusive={endExclusive} />
-        </Suspense>
+
 
         {/* PIPELINE */}
 
-        <Suspense
-          key={`pipeline-${selectedStartDate}-${selectedEndDate}`}
-          fallback={<PipelineCard loading />}
-        >
+
           <AdminPipelineSection start={start} endExclusive={endExclusive} />
-        </Suspense>
+
       </section>
 
       {/* SALES TEAM PERFORMANCE */}
 
-      <Suspense
-        key={`team-${selectedStartDate}-${selectedEndDate}`}
-        fallback={<TeamCardSkeleton />}
-      >
+
         <AdminTeamSection
           start={start}
           endExclusive={endExclusive}
@@ -205,7 +205,7 @@ export default async function AdminDashboardPage({ searchParams }) {
           selectedStartDate={selectedStartDate}
           selectedEndDate={selectedEndDate}
         />
-      </Suspense>
+
 
       {/* PAGE TAGLINE */}
 

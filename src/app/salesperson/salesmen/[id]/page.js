@@ -1,4 +1,5 @@
-import { Suspense } from "react";
+
+
 import { redirect, notFound } from "next/navigation";
 
 import { prisma } from "@/lib/prisma";
@@ -22,8 +23,8 @@ import FollowUpsTable from "@/components/dashboard/followUps-table";
 import Breadcrumbs from "@/components/ui/breadcrumbs";
 import PageTagline from "@/components/ui/page-tagline";
 
-import SummarySkeleton from "@/components/ui/skeleton/summary-skeleton";
-import TableSkeleton from "@/components/ui/skeleton/table-skeleton";
+
+
 
 export const metadata = {
   title: "My Profile",
@@ -119,33 +120,13 @@ async function SalesmanFollowUpsSection({ salesmanId }) {
 // REVENUE TABLE FALLBACK
 // ============================================
 
-function RevenueTableFallback() {
-  return (
-    <section className="space-y-3">
-      <div className="flex items-center justify-between">
-        <div className="h-4 w-28 animate-pulse rounded bg-[#eeeeee]" />
-      </div>
 
-      <TableSkeleton rows={10} columns={5} />
-    </section>
-  );
-}
 
 // ============================================
 // FOLLOW-UPS FALLBACK
 // ============================================
 
-function FollowUpsFallback() {
-  return (
-    <section className="w-full">
-      <h2 className="mb-5 px-1 text-sm font-bold uppercase text-black sm:text-base">
-        Follow-ups
-      </h2>
 
-      <TableSkeleton rows={5} columns={5} />
-    </section>
-  );
-}
 
 // ============================================
 // SALESPERSON DETAILS PAGE
@@ -230,22 +211,11 @@ export default async function MySalesOverviewPage({ params, searchParams }) {
   // SUSPENSE KEYS
   // ============================================
 
-  const revenueSummaryKey = [
-    salesman.id,
-    selectedPreset,
-    startDate,
-    endDate,
-  ].join("-");
 
-  const revenueTableKey = [
-    salesman.id,
-    startDate,
-    endDate,
-    query.page || "1",
-    query.pageSize || "10",
-  ].join("-");
 
-  const followUpsKey = salesman.id;
+
+
+
 
   // ============================================
   // ESTIMATES
@@ -314,32 +284,29 @@ export default async function MySalesOverviewPage({ params, searchParams }) {
 
         {/* REVENUE SUMMARY */}
 
-        <Suspense
-          key={revenueSummaryKey}
-          fallback={<SummarySkeleton variant="revenue" />}
-        >
+
           <SalesmanRevenueSummarySection
             dateRange={dateRange}
             salesmanId={salesman.id}
           />
-        </Suspense>
+
 
         {/* REVENUE DETAILS */}
 
-        <Suspense key={revenueTableKey} fallback={<RevenueTableFallback />}>
+
           <SalesmanRevenueTableSection
             dateRange={dateRange}
             searchParams={query}
             salesmanId={salesman.id}
           />
-        </Suspense>
+
       </section>
 
       {/* FOLLOW-UPS */}
 
-      <Suspense key={followUpsKey} fallback={<FollowUpsFallback />}>
+
         <SalesmanFollowUpsSection salesmanId={salesman.id} />
-      </Suspense>
+
 
       {/* ESTIMATES */}
 

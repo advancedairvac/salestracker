@@ -1,10 +1,11 @@
 
-import Link from "next/link";
+import Link from "@/components/ui/navigation-link";
 import { redirect } from "next/navigation";
 
 import Breadcrumbs from "@/components/ui/breadcrumbs";
 import Input from "@/components/ui/input";
 import AppFooter from "@/components/layout/app-footer";
+import LoginForm, { LoginSubmit } from "@/components/login/login-form";
 import { getAuthenticatedUser } from "@/lib/auth";
 
 export const metadata = {
@@ -44,9 +45,7 @@ export default async function LoginPage({ searchParams }) {
               Excellence, accountability, organization; Advanced.
             </h1>
 
-            <form
-              action="/api/auth/login"
-              method="post"
+            <LoginForm
               className="mt-16 flex w-full flex-col gap-[7px] sm:mt-20 lg:mt-24"
             >
               {/* Login Error */}
@@ -89,10 +88,9 @@ export default async function LoginPage({ searchParams }) {
 
               {/* Submit Button */}
 
-              <button
-                type="submit"
+              <LoginSubmit
                 className={[
-                  "mt-4 flex min-h-[38px] w-full items-center justify-center",
+                  "mt-4 flex min-h-[38px] w-full items-center justify-center gap-2",
                   "rounded-none border border-black bg-black px-4 py-2",
                   "text-sm font-semibold text-white",
                   "transition-colors duration-200",
@@ -101,9 +99,7 @@ export default async function LoginPage({ searchParams }) {
                   "focus-visible:ring-black focus-visible:ring-offset-2",
                   "disabled:cursor-not-allowed disabled:opacity-60",
                 ].join(" ")}
-              >
-                Log In
-              </button>
+              />
 
               {/* Forgot Credentials */}
 
@@ -124,7 +120,7 @@ export default async function LoginPage({ searchParams }) {
                 </Link>
                 ?
               </p>
-            </form>
+            </LoginForm>
           </section>
         </div>
       </main>

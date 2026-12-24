@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/ui/navigation-link";
 
-import MetricSkeleton from "@/components/ui/skeleton/metric-skeleton";
+
 import { formatCurrency } from "@/lib/format/currency";
 import {
   getRevenueSummaryCache,
@@ -19,14 +19,14 @@ export default function RevenueCard({
   currency = "$",
   href = "/admin/sales-revenue",
   className = "",
+  initialSummary = null,
 }) {
   const year = new Date().getFullYear();
   const [revenueValues, setRevenueValues] = useState({
-    today: 0,
-    mtd: 0,
-    ytd: 0,
+    today: initialSummary?.todayRevenue ?? null,
+    mtd: initialSummary?.monthRevenue ?? null,
+    ytd: initialSummary?.yearRevenue ?? null,
   });
-  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     let active = true;
@@ -48,7 +48,6 @@ export default function RevenueCard({
         mtd: value.monthRevenue,
         ytd: value.yearRevenue,
       });
-      setLoading(false);
 
       return true;
     }
@@ -58,7 +57,7 @@ export default function RevenueCard({
 
       if (!active) return;
 
-      const hasCache = applyCache(entry);
+      applyCache(entry);
       const isStale =
         !entry || !entry.updatedAt || Date.now() - entry.updatedAt >= CACHE_TTL_MS;
 
@@ -77,11 +76,6 @@ export default function RevenueCard({
       } catch (error) {
         console.error("Revenue summary refresh failed:", error);
 
-        if (!hasCache && active) {
-          setRevenueValues({ today: 0, mtd: 0, ytd: 0 });
-        }
-      } finally {
-        if (active) setLoading(false);
       }
     }
 
@@ -94,11 +88,6 @@ export default function RevenueCard({
         console.error("Revenue summary cache check failed:", error);
       });
     };
-
-    refreshIfStale().catch((error) => {
-      console.error("Revenue summary cache check failed:", error);
-      if (active) setLoading(false);
-    });
 
     window.addEventListener("focus", handleFocus);
 
@@ -119,7 +108,6 @@ export default function RevenueCard({
     <Link
       href={href}
       className={`block w-full border border-[#d5d5d5] bg-white p-4 transition-colors hover:border-[#777] sm:p-[18px] ${className}`}
-      aria-busy={loading}
     >
       <div className="flex items-center justify-between gap-3">
         <h2 className="text-[19px] font-extrabold uppercase leading-tight tracking-[-0.4px] text-black sm:text-xl">
@@ -151,8 +139,8 @@ export default function RevenueCard({
             key={metric.label}
             className="flex items-baseline gap-2 whitespace-nowrap"
           >
-            {loading ? (
-              <MetricSkeleton width="48px" />
+            {metric.value === null ? (
+              <strong className="text-sm font-extrabold text-black">—</strong>
             ) : (
               <strong className="text-sm font-extrabold text-black sm:text-[15px]">
                 {formatCurrency(metric.value, {

@@ -1,6 +1,7 @@
 
+
 import { redirect } from "next/navigation";
-import { Suspense } from "react";
+
 
 import { getAuthenticatedUser } from "@/lib/auth";
 
@@ -18,7 +19,7 @@ import { getOpportunityCloseRateStats } from "@/lib/dashboard/opportunity-close-
 
 import Tabs from "@/components/ui/tabs";
 import SalesmanCard from "@/components/dashboard/salesman-card";
-import TeamCardSkeleton from "@/components/ui/skeleton/team-card-skeleton";
+
 
 import Breadcrumbs from "@/components/ui/breadcrumbs";
 import PageTagline from "@/components/ui/page-tagline";
@@ -289,13 +290,13 @@ export default async function SalesmenPage() {
 
       {/* SALESMEN PERFORMANCE */}
 
-      <Suspense fallback={<TeamCardSkeleton count={3} />}>
+
         <SalesmenPerformanceSection
           start={start}
           endExclusive={endExclusive}
           goalType={goalConfiguration.goalType}
         />
-      </Suspense>
+
 
       {/* PAGE TAGLINE */}
 

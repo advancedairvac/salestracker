@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/ui/navigation-link";
 
 const ADMIN_PAGES = [
   { label: "In The Pipeline", href: "/admin/pipeline" },

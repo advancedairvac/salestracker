@@ -1,11 +1,12 @@
+
 import { redirect } from "next/navigation";
-import { Suspense } from "react";
+
 
 import { getAuthenticatedUser } from "@/lib/auth";
 import Breadcrumbs from "@/components/ui/breadcrumbs";
 import PageTagline from "@/components/ui/page-tagline";
 import AdminOpportunitiesList from "@/components/dashboard/admin-opportunities-list";
-import MyOpportunitiesSkeleton from "@/components/ui/skeleton/my-opportunities-skeleton";
+
 
 export const metadata = {
   title: "My Opportunities",
@@ -28,9 +29,9 @@ export default async function OpportunitiesPage() {
         My Opportunities
       </h1>
 
-      <Suspense fallback={<MyOpportunitiesSkeleton count={3} />}>
+
         <AdminOpportunitiesList assignedToId={user.id} />
-      </Suspense>
+
 
       <PageTagline>
         There’s many witty men

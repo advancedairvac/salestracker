@@ -1,5 +1,6 @@
-import Link from "next/link";
-import { Suspense } from "react";
+
+import Link from "@/components/ui/navigation-link";
+
 import { redirect, notFound } from "next/navigation";
 
 import { prisma } from "@/lib/prisma";
@@ -20,15 +21,15 @@ import RevenueTable from "@/components/dashboard/revenue-table";
 import EstimatesTable from "@/components/dashboard/estimates-table";
 import FollowUpsTable from "@/components/dashboard/followUps-table";
 import AdminOpportunitiesList from "@/components/dashboard/admin-opportunities-list";
-import MyOpportunitiesSkeleton from "@/components/ui/skeleton/my-opportunities-skeleton";
+
 
 import Breadcrumbs from "@/components/ui/breadcrumbs";
 import PageTagline from "@/components/ui/page-tagline";
 
 import MobileEditAction from "@/components/layout/mobile-edit-action";
 
-import SummarySkeleton from "@/components/ui/skeleton/summary-skeleton";
-import TableSkeleton from "@/components/ui/skeleton/table-skeleton";
+
+
 
 export async function generateMetadata({ params }) {
   const [{ id }, user] = await Promise.all([params, getAuthenticatedUser()]);
@@ -124,33 +125,13 @@ async function SalesmanFollowUpsSection({ salesmanId }) {
 // REVENUE TABLE FALLBACK
 // ============================================
 
-function RevenueTableFallback() {
-  return (
-    <section className="space-y-3">
-      <div className="flex items-center justify-between">
-        <div className="h-4 w-28 animate-pulse rounded bg-[#eeeeee]" />
-      </div>
 
-      <TableSkeleton rows={10} columns={5} />
-    </section>
-  );
-}
 
 // ============================================
 // FOLLOW-UPS FALLBACK
 // ============================================
 
-function FollowUpsFallback() {
-  return (
-    <section className="w-full">
-      <h2 className="mb-5 px-1 text-sm font-bold uppercase text-black sm:text-base">
-        Follow-ups
-      </h2>
 
-      <TableSkeleton rows={5} columns={5} />
-    </section>
-  );
-}
 
 // ============================================
 // SALESMAN DETAILS PAGE
@@ -227,22 +208,11 @@ export default async function SalesmanDetailsPage({ params, searchParams }) {
   // SUSPENSE KEYS
   // ============================================
 
-  const revenueSummaryKey = [
-    salesman.id,
-    selectedPreset,
-    startDate,
-    endDate,
-  ].join("-");
 
-  const revenueTableKey = [
-    salesman.id,
-    startDate,
-    endDate,
-    query.page || "1",
-    query.pageSize || "10",
-  ].join("-");
 
-  const followUpsKey = salesman.id;
+
+
+
 
   // ============================================
   // ESTIMATES
@@ -345,41 +315,38 @@ export default async function SalesmanDetailsPage({ params, searchParams }) {
 
         {/* REVENUE SUMMARY */}
 
-        <Suspense
-          key={revenueSummaryKey}
-          fallback={<SummarySkeleton variant="revenue" />}
-        >
+
           <SalesmanRevenueSummarySection
             dateRange={dateRange}
             salesmanId={salesman.id}
           />
-        </Suspense>
+
 
         {/* REVENUE DETAILS */}
 
-        <Suspense key={revenueTableKey} fallback={<RevenueTableFallback />}>
+
           <SalesmanRevenueTableSection
             dateRange={dateRange}
             searchParams={query}
             salesmanId={salesman.id}
           />
-        </Suspense>
+
       </section>
 
       {/* FOLLOW-UPS */}
 
-      <Suspense key={followUpsKey} fallback={<FollowUpsFallback />}>
+
         <SalesmanFollowUpsSection salesmanId={salesman.id} />
-      </Suspense>
+
 
       {!isMyProfile && (
         <section className="w-full space-y-3">
           <h2 className="px-1 text-sm font-bold uppercase text-black sm:text-base">
             Opportunities
           </h2>
-          <Suspense key={salesman.id} fallback={<MyOpportunitiesSkeleton count={3} />}>
+
             <AdminOpportunitiesList assignedToId={salesman.id} />
-          </Suspense>
+
         </section>
       )}
 

@@ -7,6 +7,7 @@ import DateSelector from "@/components/ui/date-selector";
 import Input from "@/components/ui/input";
 import SvgIcon from "@/components/icons/svg-icons";
 import ScrollableTable from "@/components/ui/scrollable-table";
+import { DiamondProgress } from "@/components/ui/diamond-progress";
 
 import { generateReportAction } from "@/app/actions/report-actions";
 import { sendReportEmailAction } from "@/app/actions/report-email-actions";
@@ -1109,7 +1110,7 @@ export default function GenerateReportForm({
         >
           {loading ? (
             <>
-              <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />
+              <DiamondProgress className="h-4 w-7" />
               Generating...
             </>
           ) : (

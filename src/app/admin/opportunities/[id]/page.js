@@ -1,5 +1,6 @@
+
 import { notFound, redirect } from "next/navigation";
-import { Suspense } from "react";
+
 
 import { getAuthenticatedUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
@@ -8,7 +9,7 @@ import { getOpportunityDetails } from "@/lib/opportunities/opportunity-details-q
 import Breadcrumbs from "@/components/ui/breadcrumbs";
 import OpportunityDetails from "@/components/dashboard/opportunity-details";
 import PageTagline from "@/components/ui/page-tagline";
-import OpportunityDetailsSkeleton from "@/components/ui/skeleton/opportunity-details-skeleton";
+
 
 export const metadata = {
   title: "Opportunity Details",
@@ -79,9 +80,9 @@ export default async function OpportunityDetailsPage({ params }) {
       />
 
       {/* Opportunity Details */}
-      <Suspense fallback={<OpportunityDetailsSkeleton />}>
+
         <OpportunityDetailsSection id={id} />
-      </Suspense>
+
 
       {/* Page Tagline */}
       <PageTagline>

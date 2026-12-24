@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 
 import Input from "@/components/ui/input";
+import { DiamondProgress } from "@/components/ui/diamond-progress";
 import { completeSalesmanRegistration } from "@/app/register/actions";
 
 const ERROR_MESSAGES = {
@@ -214,6 +215,7 @@ export default function RegisterForm({
           "disabled:cursor-not-allowed disabled:opacity-60",
         ].join(" ")}
       >
+        {pending && <DiamondProgress className="mr-2 h-4 w-7" />}
         {pending ? "Creating Account..." : "Complete Registration"}
       </button>
 

@@ -1,5 +1,6 @@
 
-import { Suspense } from "react";
+
+
 
 import { getSalesConfigurationData } from "@/lib/dashboard/sales-configuration-data";
 import JobCardsList from "@/components/settings/sales-configuration/job-cards-list";
@@ -11,72 +12,13 @@ export const dynamic = "force-dynamic";
 // JOB CARD SKELETON
 // ============================================
 
-function JobCardSkeleton() {
-  return (
-    <div className="animate-pulse border border-[#d5d5d5] bg-white p-4 sm:p-[18px]">
-      {/* Header */}
-      <div className="space-y-3">
-        <div className="h-4 w-3/4 rounded bg-[#e5e5e5]" />
-        <div className="h-3 w-1/2 rounded bg-[#eeeeee]" />
-      </div>
 
-      {/* Job Value */}
-      <div className="mt-5 space-y-2">
-        <div className="h-2.5 w-28 rounded bg-[#e5e5e5]" />
-        <div className="h-7 w-24 rounded bg-[#eeeeee]" />
-      </div>
-
-      {/* Information */}
-      <div className="mt-4 grid grid-cols-2 gap-4 border-t border-[#ededed] pt-4">
-        {Array.from({ length: 4 }).map((_, index) => (
-          <div key={index} className="space-y-2">
-            <div className="h-2.5 w-16 rounded bg-[#e5e5e5]" />
-            <div className="h-3.5 w-24 rounded bg-[#eeeeee]" />
-          </div>
-        ))}
-      </div>
-
-      {/* Footer */}
-      <div className="mt-4 flex items-center justify-between border-t border-[#ededed] pt-3">
-        <div className="h-3 w-28 rounded bg-[#e5e5e5]" />
-        <div className="h-4 w-4 rounded bg-[#eeeeee]" />
-      </div>
-    </div>
-  );
-}
 
 // ============================================
 // JOB CARDS SKELETON
 // ============================================
 
-function JobCardsSkeleton() {
-  return (
-    <section className="space-y-5">
-      {/* Tabs Skeleton */}
-      <div className="flex flex-wrap gap-2">
-        {Array.from({ length: 5 }).map((_, index) => (
-          <div
-            key={index}
-            className="h-9 w-28 animate-pulse border border-[#e5e5e5] bg-[#f5f5f5]"
-          />
-        ))}
-      </div>
 
-      {/* Section Header */}
-      <div className="flex items-center justify-between">
-        <div className="h-4 w-28 animate-pulse rounded bg-[#e5e5e5]" />
-        <div className="h-3 w-16 animate-pulse rounded bg-[#eeeeee]" />
-      </div>
-
-      {/* Job Cards */}
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-        {Array.from({ length: 9 }).map((_, index) => (
-          <JobCardSkeleton key={index} />
-        ))}
-      </div>
-    </section>
-  );
-}
 
 // ============================================
 // SALES CONFIGURATION DATA SECTION
@@ -131,11 +73,7 @@ async function SalesConfigurationSection({ searchParams }) {
 export default async function SalesConfigurationPage({ searchParams }) {
   const params = await searchParams;
 
-  const tableKey = [
-    params.tab || "all",
-    params.page || "1",
-    params.pageSize || "9",
-  ].join("-");
+
 
   return (
     <div className="w-full space-y-6">
@@ -148,12 +86,9 @@ export default async function SalesConfigurationPage({ searchParams }) {
         currentPage="Sales Configuration"
       />
       {/* JOB CARDS */}
-      <Suspense
-        key={tableKey}
-        fallback={<JobCardsSkeleton />}
-      >
+
         <SalesConfigurationSection searchParams={params} />
-      </Suspense>
+
     </div>
   );
 }

@@ -1,4 +1,5 @@
-import { Suspense } from "react";
+
+
 import { redirect } from "next/navigation";
 
 import { getAuthenticatedUser } from "@/lib/auth";
@@ -23,7 +24,7 @@ import PageTagline from "@/components/ui/page-tagline";
 
 import SalesmanCard from "@/components/dashboard/salesman-card";
 
-import TeamCardSkeleton from "@/components/ui/skeleton/team-card-skeleton";
+
 
 export const metadata = {
   title: "Salesperson Dashboard",
@@ -205,17 +206,14 @@ export default async function SalespersonDashboardPage({ searchParams }) {
 
       {/* MY PERFORMANCE */}
 
-      <Suspense
-        key={`performance-${selectedStartDate}-${selectedEndDate}`}
-        fallback={<TeamCardSkeleton count={1} />}
-      >
+
         <SalespersonPerformanceSection
           user={user}
           start={start}
           endExclusive={endExclusive}
           goalType={goalConfiguration.goalType}
         />
-      </Suspense>
+
 
       {/* PAGE TAGLINE */}
 

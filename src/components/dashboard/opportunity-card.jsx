@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ui/navigation-link";
 import { formatCurrency } from "@/lib/format/currency";
 import { getCustomerDisplayName } from "@/lib/format/customer-name";
 import { getOpportunityCustomer } from "@/lib/opportunities/opportunity-customer";

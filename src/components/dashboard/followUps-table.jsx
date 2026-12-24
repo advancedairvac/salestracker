@@ -3,7 +3,7 @@
 import { getOpportunityCustomer } from "@/lib/opportunities/opportunity-customer";
 import { getCustomerDisplayName } from "@/lib/format/customer-name";
 
-import Link from "next/link";
+import Link from "@/components/ui/navigation-link";
 import { useEffect, useMemo, useState } from "react";
 
 import TablePagination from "@/components/dashboard/table-pagination";

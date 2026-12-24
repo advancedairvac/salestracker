@@ -38,6 +38,20 @@ body {
   color: #ffffff;
 }
 
+.diamond-progress-static {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .diamond-progress-animated {
+    display: none;
+  }
+
+  .diamond-progress-static {
+    display: inline;
+  }
+}
+
 .table-scroll-viewport {
   overflow-x: auto;
   scrollbar-width: none;
