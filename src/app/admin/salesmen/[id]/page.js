@@ -372,14 +372,16 @@ export default async function SalesmanDetailsPage({ params, searchParams }) {
         <SalesmanFollowUpsSection salesmanId={salesman.id} />
       </Suspense>
 
-      <section className="w-full space-y-3">
-        <h2 className="px-1 text-sm font-bold uppercase text-black sm:text-base">
-          Opportunities
-        </h2>
-        <Suspense key={salesman.id} fallback={<MyOpportunitiesSkeleton count={3} />}>
-          <AdminOpportunitiesList assignedToId={salesman.id} />
-        </Suspense>
-      </section>
+      {!isMyProfile && (
+        <section className="w-full space-y-3">
+          <h2 className="px-1 text-sm font-bold uppercase text-black sm:text-base">
+            Opportunities
+          </h2>
+          <Suspense key={salesman.id} fallback={<MyOpportunitiesSkeleton count={3} />}>
+            <AdminOpportunitiesList assignedToId={salesman.id} />
+          </Suspense>
+        </section>
+      )}
 
       {/* ESTIMATES */}
 

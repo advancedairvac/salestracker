@@ -120,6 +120,7 @@ export default function AppShell({
             menuOpen={menuOpen}
             editHref={mobileEditHref}
           />
+          <div className="h-16 shrink-0 md:hidden" aria-hidden="true" />
 
           <PageTaglineProvider value={{ tagline, setTagline }}>
             <main className="flex w-full min-w-0 max-w-full flex-1 flex-col bg-white px-5 pt-4 lg:px-23 lg:pt-10">
