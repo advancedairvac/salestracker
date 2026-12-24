@@ -129,7 +129,7 @@ export default function FollowUpsTable({
   // RENDER
   // ============================================
 
-  const columnCount = showSalesman ? 6 : 5;
+  const columnCount = showSalesman ? 7 : 6;
 
   return (
     <section className={`w-full ${className}`}>
@@ -171,6 +171,9 @@ export default function FollowUpsTable({
 
               <th className="px-3 py-2 text-[10px] font-bold uppercase tracking-wide text-black sm:text-xs">
                 Comm. Est.
+              </th>
+              <th className="px-3 py-2 text-[10px] font-bold uppercase tracking-wide text-black sm:text-xs">
+                Dollar Value
               </th>
             </tr>
           </thead>
@@ -271,6 +274,13 @@ export default function FollowUpsTable({
                       {formatCurrency(followUp.commissionEstimate || 0, {
                         currencySymbol: currency,
                         maximumFractionDigits: 0,
+                      })}
+                    </td>
+                    <td className="whitespace-nowrap px-3 py-2 text-xs text-black lg:text-sm">
+                      {formatCurrency(opportunity?.value, {
+                        currencySymbol: currency,
+                        emptyValue: "—",
+                        invalidValue: "—",
                       })}
                     </td>
                   </tr>
