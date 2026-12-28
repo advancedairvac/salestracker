@@ -1,6 +1,7 @@
 "use client";
 
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
+import { usePageNavigation } from "@/components/ui/page-navigation-provider";
 
 import DateSelector from "@/components/ui/date-selector";
 
@@ -14,7 +15,7 @@ export default function RevenueDateFilter({
   basePath = "/admin/sales-revenue",
   fullWidth = false,
 }) {
-  const router = useRouter();
+  const router = usePageNavigation();
   const searchParams = useSearchParams();
 
   // ============================================

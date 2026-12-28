@@ -1,7 +1,8 @@
 
 "use client";
 
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
+import { usePageNavigation } from "@/components/ui/page-navigation-provider";
 
 import JobCard from "@/components/settings/sales-configuration/job-card";
 import TablePagination from "@/components/dashboard/table-pagination";
@@ -16,7 +17,7 @@ export default function JobCardsList({
   pageSize = 10,
   totalItems = 0,
 }) {
-  const router = useRouter();
+  const router = usePageNavigation();
   const pathname = usePathname();
   const searchParams = useSearchParams();
 

@@ -45,7 +45,8 @@ export function DiamondProgress({ className = "h-5 w-9" }) {
 
 export function PageLoadingDiamond({ label = "Loading page" }) {
   return (
-    <div role="status" className="pointer-events-none fixed inset-0 z-[60] grid place-items-center bg-white text-neutral-950">
+    <div role="status" className="page-loading-overlay pointer-events-none fixed inset-0 z-[60] grid place-items-center text-neutral-950"
+      style={{ backgroundColor: "rgba(255, 255, 255, 0.6)" }}>
       <span className="sr-only">{label}</span>
       <DiamondProgress className="h-12 w-[88px]" />
     </div>

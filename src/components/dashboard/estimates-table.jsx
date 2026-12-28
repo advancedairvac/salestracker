@@ -1,7 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
+import { usePageNavigation } from "@/components/ui/page-navigation-provider";
 
 import TablePagination from "@/components/dashboard/table-pagination";
 import ScrollableTable from "@/components/ui/scrollable-table";
@@ -37,7 +38,7 @@ export default function EstimatesTable({
   currency = "$",
   className = "",
 }) {
-  const router = useRouter();
+  const router = usePageNavigation();
   const pathname = usePathname();
   const searchParams = useSearchParams();
 

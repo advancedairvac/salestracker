@@ -1,12 +1,13 @@
 "use client";
 
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
+import { usePageNavigation } from "@/components/ui/page-navigation-provider";
 import TablePagination from "@/components/dashboard/table-pagination";
 import Tabs from "@/components/ui/tabs";
 import EstimateCard from "./estimate-card";
 
 export default function EstimateCardsList({ estimates = [], salesmen = [], activeTab = "all", tabCounts = {}, currentPage = 1, pageSize = 9, totalItems = 0 }) {
-  const router = useRouter();
+  const router = usePageNavigation();
   const pathname = usePathname();
   const searchParams = useSearchParams();
 

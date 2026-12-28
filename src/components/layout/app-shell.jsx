@@ -8,6 +8,7 @@ import AppSidebar from "@/components/layout/app-sidebar";
 import MobileNavigation from "@/components/layout/mobile-navigation";
 import AppFooter from "@/components/layout/app-footer";
 import CacheInitializer from "@/components/cache/cache-initializer";
+import { PageNavigationProvider } from "@/components/ui/page-navigation-provider";
 
 import {
   PageTaglineProvider,
@@ -99,6 +100,7 @@ export default function AppShell({
   // ============================================
 
   return (
+    <PageNavigationProvider>
     <MobileEditActionContext.Provider value={{ setMobileEditHref }}>
       {/* INITIALIZE SERVICE TITAN CACHES */}
       <CacheInitializer />
@@ -150,5 +152,6 @@ export default function AppShell({
         />
       </div>
     </MobileEditActionContext.Provider>
+    </PageNavigationProvider>
   );
 }

@@ -1,6 +1,7 @@
 "use client";
 
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
+import { usePageNavigation } from "@/components/ui/page-navigation-provider";
 import Input from "@/components/ui/input";
 
 const DATE_FILTERS = [
@@ -16,7 +17,7 @@ export default function PipelineFilter({
   selectedFilter = "ALL",
   basePath = "/admin/pipeline",
 }) {
-  const router = useRouter();
+  const router = usePageNavigation();
   const searchParams = useSearchParams();
 
   function handleChange(event) {
