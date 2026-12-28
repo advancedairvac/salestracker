@@ -148,8 +148,6 @@ export default function AppSidebar({
         <li key={`${item.label}-${index}`}>
           <a
             href={item.href}
-            target="_blank"
-            rel="noopener noreferrer"
             onClick={onNavigate}
             className={classes}
           >

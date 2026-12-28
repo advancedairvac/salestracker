@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState } from "react";
-import { DiamondProgress } from "@/components/ui/diamond-progress";
+import LoadingOverlay from "@/components/ui/loading-overlay";
 
 const LoginPendingContext = createContext(false);
 
@@ -29,8 +29,8 @@ export function LoginSubmit({ className }) {
   const pending = useContext(LoginPendingContext);
   return (
     <button type="submit" disabled={pending} className={className}>
-      {pending && <DiamondProgress className="h-4 w-7" />}
-      {pending ? "Logging in..." : "Log In"}
+      {pending && <LoadingOverlay label="Logging in" />}
+      {pending ? "Logging in…" : "Log In"}
     </button>
   );
 }

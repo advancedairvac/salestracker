@@ -20,7 +20,7 @@ import RevenueSummary from "@/components/dashboard/revenue-summary";
 import RevenueTable from "@/components/dashboard/revenue-table";
 import EstimatesTable from "@/components/dashboard/estimates-table";
 import FollowUpsTable from "@/components/dashboard/followUps-table";
-import AdminOpportunitiesList from "@/components/dashboard/admin-opportunities-list";
+import SalesmanOpportunitiesSection from "@/components/dashboard/salesman-opportunities-section";
 
 
 import Breadcrumbs from "@/components/ui/breadcrumbs";
@@ -345,7 +345,7 @@ export default async function SalesmanDetailsPage({ params, searchParams }) {
             Opportunities
           </h2>
 
-            <AdminOpportunitiesList assignedToId={salesman.id} />
+          <SalesmanOpportunitiesSection salesmanId={salesman.id} />
 
         </section>
       )}
