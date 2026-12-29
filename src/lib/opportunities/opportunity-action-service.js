@@ -1,5 +1,6 @@
 
 import { prisma } from "@/lib/prisma";
+import { isValidFollowUpTime } from "@/lib/date/follow-up-time";
 
 import { getStandardFollowUps } from "@/lib/opportunities/follow-up-schedule";
 import { parseManualFollowUpDate } from "@/lib/opportunities/date-helpers";
@@ -298,6 +299,7 @@ export async function updateFollowUpModeService({
   opportunityId,
   mode,
   manualDateTime = "",
+  notificationTime = "",
 }) {
   try {
     const opportunity = await getAuthorizedOpportunity(user, opportunityId);
@@ -309,6 +311,8 @@ export async function updateFollowUpModeService({
       };
     }
 
+    if (notificationTime && !isValidFollowUpTime(notificationTime)) return { success: false, error: 'Please select a valid notification time.' };
+
     let manualFollowUpDate = null;
 
     // ======================================
@@ -316,7 +320,7 @@ export async function updateFollowUpModeService({
     // ======================================
 
     if (mode === "MANUAL" && manualDateTime) {
-      manualFollowUpDate = parseManualFollowUpDate(manualDateTime);
+      manualFollowUpDate = parseManualFollowUpDate(manualDateTime, notificationTime || undefined);
 
       if (!manualFollowUpDate) {
         return {
@@ -359,6 +363,7 @@ export async function updateFollowUpModeService({
       if (mode === "STANDARD") {
         const standardFollowUps = getStandardFollowUps(
           opportunity.opportunityDate,
+          notificationTime || schedule.notificationTime,
         );
 
         for (const item of standardFollowUps) {
@@ -422,6 +427,7 @@ export async function updateFollowUpModeService({
           },
           data: {
             mode: "STANDARD",
+            notificationTime: notificationTime || schedule.notificationTime,
             isActive: true,
           },
         });
@@ -570,6 +576,7 @@ export async function updateFollowUpModeService({
           },
           data: {
             mode: "MANUAL",
+            notificationTime: notificationTime || schedule.notificationTime,
             isActive: true,
           },
         });
@@ -638,6 +645,7 @@ export async function updateFollowUpModeService({
       manualDateTime: result.manualDateTime,
     };
   } catch (error) {
+    if (error.message === "INVALID_FOLLOW_UP_TIME") return { success: false, error: "This Pacific time does not exist on one of the scheduled dates due to daylight saving time. Choose another time." };
     console.error("Update follow-up mode service failed:", error);
 
     return {

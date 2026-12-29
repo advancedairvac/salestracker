@@ -126,6 +126,7 @@ export async function updateFollowUpMode(
   opportunityId,
   mode,
   manualDateTime = "",
+  notificationTime = "",
 ) {
   const user = await getAdminUser();
 
@@ -148,6 +149,7 @@ export async function updateFollowUpMode(
     opportunityId,
     mode,
     manualDateTime,
+    notificationTime,
   });
 
   if (result.success && !result.needsDate) {

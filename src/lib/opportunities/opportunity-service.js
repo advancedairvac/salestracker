@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import { isValidFollowUpTime, DEFAULT_FOLLOW_UP_TIME } from "@/lib/date/follow-up-time";
 
 import {
   getFormValue,
@@ -164,6 +165,8 @@ export async function createOpportunityService({ user, formData }) {
     selectedJobType === "OTHER"
       ? String(customJobType || "").trim()
       : selectedJobType;
+  const followUpTime = values.followUpTime || DEFAULT_FOLLOW_UP_TIME;
+  if (!isValidFollowUpTime(followUpTime)) return getErrorState('followUpTime', values);
   const followUpMode = requestedFollowUpMode === "MANUAL" ? "MANUAL" : "STANDARD";
 
   // ============================================
@@ -215,7 +218,7 @@ export async function createOpportunityService({ user, formData }) {
   // ============================================
 
   const manualFollowUpDate = followUpDateInput
-    ? parseManualFollowUpDate(followUpDateInput)
+    ? parseManualFollowUpDate(followUpDateInput, followUpTime)
     : null;
 
   if (followUpDateInput && !manualFollowUpDate) {
@@ -335,6 +338,7 @@ export async function createOpportunityService({ user, formData }) {
           opportunityId: opportunity.id,
           mode: activeScheduleMode,
           isActive: true,
+          notificationTime: followUpTime,
           presentationAt: opportunityDate,
           startedAt: new Date(),
         },
@@ -362,7 +366,7 @@ export async function createOpportunityService({ user, formData }) {
       } else if (activeScheduleMode === "MANUAL") {
         followUpRecords = [];
       } else {
-        followUpRecords = getStandardFollowUps(opportunityDate).map((item) => ({
+        followUpRecords = getStandardFollowUps(opportunityDate, followUpTime).map((item) => ({
             opportunityId: opportunity.id,
             scheduleId: schedule.id,
             assignedToId,
@@ -393,6 +397,7 @@ export async function createOpportunityService({ user, formData }) {
   } catch (error) {
     console.error("Create opportunity failed:", error);
 
+    if (error.message === "INVALID_FOLLOW_UP_TIME") return getErrorState("followUpTime", values);
     return getErrorState("create", values);
   }
 }
@@ -454,6 +459,8 @@ export async function updateOpportunityService({ user, formData }) {
     selectedJobType === "OTHER"
       ? String(customJobType || "").trim()
       : selectedJobType;
+  const followUpTime = values.followUpTime || DEFAULT_FOLLOW_UP_TIME;
+  if (!isValidFollowUpTime(followUpTime)) return getErrorState('followUpTime', errorValues);
   const followUpMode = values.followUpMode === "MANUAL" ? "MANUAL" : "STANDARD";
 
   // ============================================
@@ -501,7 +508,7 @@ export async function updateOpportunityService({ user, formData }) {
   }
 
   const manualFollowUpDate = followUpDateInput
-    ? parseManualFollowUpDate(followUpDateInput)
+    ? parseManualFollowUpDate(followUpDateInput, followUpTime)
     : null;
 
   if (followUpDateInput && !manualFollowUpDate) {
@@ -696,18 +703,20 @@ export async function updateOpportunityService({ user, formData }) {
           opportunityId,
           mode: followUpMode,
           isActive: true,
+          notificationTime: followUpTime,
           presentationAt: opportunityDate,
           startedAt: new Date(),
         },
         update: {
           mode: followUpMode,
           isActive: true,
+          notificationTime: followUpTime,
           presentationAt: opportunityDate,
         },
       });
 
       if (followUpMode === "STANDARD") {
-        const standardFollowUps = getStandardFollowUps(opportunityDate);
+        const standardFollowUps = getStandardFollowUps(opportunityDate, followUpTime);
 
         for (const item of standardFollowUps) {
           const existing = await tx.followUp.findUnique({
@@ -831,6 +840,7 @@ export async function updateOpportunityService({ user, formData }) {
   } catch (error) {
     console.error("Update opportunity failed:", error);
 
+    if (error.message === "INVALID_FOLLOW_UP_TIME") return getErrorState("followUpTime", errorValues);
     if (error.message === "OPPORTUNITY_NOT_FOUND") {
       return getErrorState("opportunity", errorValues);
     }

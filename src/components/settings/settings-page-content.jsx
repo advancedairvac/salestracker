@@ -6,6 +6,7 @@ import Breadcrumbs from "@/components/ui/breadcrumbs";
 import PageTagline from "@/components/ui/page-tagline";
 import AdminSettingsCta from "@/components/settings/admin-settings-cta";
 import ProfileForm from "@/components/profile/profile-form";
+import FollowUpPreference from "@/components/settings/follow-up-preference";
 
 const ADMIN_GROUPS = [
   {
@@ -59,6 +60,7 @@ export default async function SettingsPageContent({ role = "ADMIN" }) {
       monthlyGoal: true,
       quarterlyGoal: true,
       annualGoal: true,
+      followUpNotificationTime: true,
       createdAt: true,
     },
   });
@@ -102,6 +104,8 @@ export default async function SettingsPageContent({ role = "ADMIN" }) {
 
         <ProfileForm user={profile} />
       </section>
+
+      <section className="space-y-3"><FollowUpPreference initialTime={databaseUser.followUpNotificationTime || "07:30"} /></section>
 
       <section className="space-y-3">
         <h2 className="text-lg font-bold uppercase text-black">Management Tools</h2>

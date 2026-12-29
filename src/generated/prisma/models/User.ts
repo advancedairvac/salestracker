@@ -45,6 +45,7 @@ export type UserMinAggregateOutputType = {
   email: string | null
   passwordHash: string | null
   title: string | null
+  followUpNotificationTime: string | null
   monthlyGoal: runtime.Decimal | null
   quarterlyGoal: runtime.Decimal | null
   annualGoal: runtime.Decimal | null
@@ -65,6 +66,7 @@ export type UserMaxAggregateOutputType = {
   email: string | null
   passwordHash: string | null
   title: string | null
+  followUpNotificationTime: string | null
   monthlyGoal: runtime.Decimal | null
   quarterlyGoal: runtime.Decimal | null
   annualGoal: runtime.Decimal | null
@@ -85,6 +87,7 @@ export type UserCountAggregateOutputType = {
   email: number
   passwordHash: number
   title: number
+  followUpNotificationTime: number
   monthlyGoal: number
   quarterlyGoal: number
   annualGoal: number
@@ -119,6 +122,7 @@ export type UserMinAggregateInputType = {
   email?: true
   passwordHash?: true
   title?: true
+  followUpNotificationTime?: true
   monthlyGoal?: true
   quarterlyGoal?: true
   annualGoal?: true
@@ -139,6 +143,7 @@ export type UserMaxAggregateInputType = {
   email?: true
   passwordHash?: true
   title?: true
+  followUpNotificationTime?: true
   monthlyGoal?: true
   quarterlyGoal?: true
   annualGoal?: true
@@ -159,6 +164,7 @@ export type UserCountAggregateInputType = {
   email?: true
   passwordHash?: true
   title?: true
+  followUpNotificationTime?: true
   monthlyGoal?: true
   quarterlyGoal?: true
   annualGoal?: true
@@ -266,6 +272,7 @@ export type UserGroupByOutputType = {
   email: string
   passwordHash: string | null
   title: string | null
+  followUpNotificationTime: string
   monthlyGoal: runtime.Decimal | null
   quarterlyGoal: runtime.Decimal | null
   annualGoal: runtime.Decimal | null
@@ -309,6 +316,7 @@ export type UserWhereInput = {
   email?: Prisma.StringFilter<"User"> | string
   passwordHash?: Prisma.StringNullableFilter<"User"> | string | null
   title?: Prisma.StringNullableFilter<"User"> | string | null
+  followUpNotificationTime?: Prisma.StringFilter<"User"> | string
   monthlyGoal?: Prisma.DecimalNullableFilter<"User"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quarterlyGoal?: Prisma.DecimalNullableFilter<"User"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   annualGoal?: Prisma.DecimalNullableFilter<"User"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -338,6 +346,7 @@ export type UserOrderByWithRelationInput = {
   email?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrderInput | Prisma.SortOrder
   title?: Prisma.SortOrderInput | Prisma.SortOrder
+  followUpNotificationTime?: Prisma.SortOrder
   monthlyGoal?: Prisma.SortOrderInput | Prisma.SortOrder
   quarterlyGoal?: Prisma.SortOrderInput | Prisma.SortOrder
   annualGoal?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -371,6 +380,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   name?: Prisma.StringFilter<"User"> | string
   passwordHash?: Prisma.StringNullableFilter<"User"> | string | null
   title?: Prisma.StringNullableFilter<"User"> | string | null
+  followUpNotificationTime?: Prisma.StringFilter<"User"> | string
   monthlyGoal?: Prisma.DecimalNullableFilter<"User"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quarterlyGoal?: Prisma.DecimalNullableFilter<"User"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   annualGoal?: Prisma.DecimalNullableFilter<"User"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -399,6 +409,7 @@ export type UserOrderByWithAggregationInput = {
   email?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrderInput | Prisma.SortOrder
   title?: Prisma.SortOrderInput | Prisma.SortOrder
+  followUpNotificationTime?: Prisma.SortOrder
   monthlyGoal?: Prisma.SortOrderInput | Prisma.SortOrder
   quarterlyGoal?: Prisma.SortOrderInput | Prisma.SortOrder
   annualGoal?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -427,6 +438,7 @@ export type UserScalarWhereWithAggregatesInput = {
   email?: Prisma.StringWithAggregatesFilter<"User"> | string
   passwordHash?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   title?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  followUpNotificationTime?: Prisma.StringWithAggregatesFilter<"User"> | string
   monthlyGoal?: Prisma.DecimalNullableWithAggregatesFilter<"User"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quarterlyGoal?: Prisma.DecimalNullableWithAggregatesFilter<"User"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   annualGoal?: Prisma.DecimalNullableWithAggregatesFilter<"User"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -447,6 +459,7 @@ export type UserCreateInput = {
   email: string
   passwordHash?: string | null
   title?: string | null
+  followUpNotificationTime?: string
   monthlyGoal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quarterlyGoal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   annualGoal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -476,6 +489,7 @@ export type UserUncheckedCreateInput = {
   email: string
   passwordHash?: string | null
   title?: string | null
+  followUpNotificationTime?: string
   monthlyGoal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quarterlyGoal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   annualGoal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -505,6 +519,7 @@ export type UserUpdateInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followUpNotificationTime?: Prisma.StringFieldUpdateOperationsInput | string
   monthlyGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quarterlyGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   annualGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -534,6 +549,7 @@ export type UserUncheckedUpdateInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followUpNotificationTime?: Prisma.StringFieldUpdateOperationsInput | string
   monthlyGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quarterlyGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   annualGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -563,6 +579,7 @@ export type UserCreateManyInput = {
   email: string
   passwordHash?: string | null
   title?: string | null
+  followUpNotificationTime?: string
   monthlyGoal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quarterlyGoal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   annualGoal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -583,6 +600,7 @@ export type UserUpdateManyMutationInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followUpNotificationTime?: Prisma.StringFieldUpdateOperationsInput | string
   monthlyGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quarterlyGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   annualGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -603,6 +621,7 @@ export type UserUncheckedUpdateManyInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followUpNotificationTime?: Prisma.StringFieldUpdateOperationsInput | string
   monthlyGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quarterlyGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   annualGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -623,6 +642,7 @@ export type UserCountOrderByAggregateInput = {
   email?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   title?: Prisma.SortOrder
+  followUpNotificationTime?: Prisma.SortOrder
   monthlyGoal?: Prisma.SortOrder
   quarterlyGoal?: Prisma.SortOrder
   annualGoal?: Prisma.SortOrder
@@ -649,6 +669,7 @@ export type UserMaxOrderByAggregateInput = {
   email?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   title?: Prisma.SortOrder
+  followUpNotificationTime?: Prisma.SortOrder
   monthlyGoal?: Prisma.SortOrder
   quarterlyGoal?: Prisma.SortOrder
   annualGoal?: Prisma.SortOrder
@@ -669,6 +690,7 @@ export type UserMinOrderByAggregateInput = {
   email?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   title?: Prisma.SortOrder
+  followUpNotificationTime?: Prisma.SortOrder
   monthlyGoal?: Prisma.SortOrder
   quarterlyGoal?: Prisma.SortOrder
   annualGoal?: Prisma.SortOrder
@@ -875,6 +897,7 @@ export type UserCreateWithoutPasswordResetTokenInput = {
   email: string
   passwordHash?: string | null
   title?: string | null
+  followUpNotificationTime?: string
   monthlyGoal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quarterlyGoal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   annualGoal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -903,6 +926,7 @@ export type UserUncheckedCreateWithoutPasswordResetTokenInput = {
   email: string
   passwordHash?: string | null
   title?: string | null
+  followUpNotificationTime?: string
   monthlyGoal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quarterlyGoal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   annualGoal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -947,6 +971,7 @@ export type UserUpdateWithoutPasswordResetTokenInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followUpNotificationTime?: Prisma.StringFieldUpdateOperationsInput | string
   monthlyGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quarterlyGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   annualGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -975,6 +1000,7 @@ export type UserUncheckedUpdateWithoutPasswordResetTokenInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followUpNotificationTime?: Prisma.StringFieldUpdateOperationsInput | string
   monthlyGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quarterlyGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   annualGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1003,6 +1029,7 @@ export type UserCreateWithoutAssignedOpportunitiesInput = {
   email: string
   passwordHash?: string | null
   title?: string | null
+  followUpNotificationTime?: string
   monthlyGoal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quarterlyGoal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   annualGoal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1031,6 +1058,7 @@ export type UserUncheckedCreateWithoutAssignedOpportunitiesInput = {
   email: string
   passwordHash?: string | null
   title?: string | null
+  followUpNotificationTime?: string
   monthlyGoal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quarterlyGoal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   annualGoal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1064,6 +1092,7 @@ export type UserCreateWithoutCreatedOpportunitiesInput = {
   email: string
   passwordHash?: string | null
   title?: string | null
+  followUpNotificationTime?: string
   monthlyGoal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quarterlyGoal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   annualGoal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1092,6 +1121,7 @@ export type UserUncheckedCreateWithoutCreatedOpportunitiesInput = {
   email: string
   passwordHash?: string | null
   title?: string | null
+  followUpNotificationTime?: string
   monthlyGoal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quarterlyGoal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   annualGoal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1125,6 +1155,7 @@ export type UserCreateWithoutClosedOpportunitiesInput = {
   email: string
   passwordHash?: string | null
   title?: string | null
+  followUpNotificationTime?: string
   monthlyGoal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quarterlyGoal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   annualGoal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1153,6 +1184,7 @@ export type UserUncheckedCreateWithoutClosedOpportunitiesInput = {
   email: string
   passwordHash?: string | null
   title?: string | null
+  followUpNotificationTime?: string
   monthlyGoal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quarterlyGoal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   annualGoal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1197,6 +1229,7 @@ export type UserUpdateWithoutAssignedOpportunitiesInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followUpNotificationTime?: Prisma.StringFieldUpdateOperationsInput | string
   monthlyGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quarterlyGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   annualGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1225,6 +1258,7 @@ export type UserUncheckedUpdateWithoutAssignedOpportunitiesInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followUpNotificationTime?: Prisma.StringFieldUpdateOperationsInput | string
   monthlyGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quarterlyGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   annualGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1264,6 +1298,7 @@ export type UserUpdateWithoutCreatedOpportunitiesInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followUpNotificationTime?: Prisma.StringFieldUpdateOperationsInput | string
   monthlyGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quarterlyGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   annualGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1292,6 +1327,7 @@ export type UserUncheckedUpdateWithoutCreatedOpportunitiesInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followUpNotificationTime?: Prisma.StringFieldUpdateOperationsInput | string
   monthlyGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quarterlyGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   annualGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1331,6 +1367,7 @@ export type UserUpdateWithoutClosedOpportunitiesInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followUpNotificationTime?: Prisma.StringFieldUpdateOperationsInput | string
   monthlyGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quarterlyGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   annualGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1359,6 +1396,7 @@ export type UserUncheckedUpdateWithoutClosedOpportunitiesInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followUpNotificationTime?: Prisma.StringFieldUpdateOperationsInput | string
   monthlyGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quarterlyGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   annualGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1387,6 +1425,7 @@ export type UserCreateWithoutAssignedFollowUpsInput = {
   email: string
   passwordHash?: string | null
   title?: string | null
+  followUpNotificationTime?: string
   monthlyGoal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quarterlyGoal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   annualGoal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1415,6 +1454,7 @@ export type UserUncheckedCreateWithoutAssignedFollowUpsInput = {
   email: string
   passwordHash?: string | null
   title?: string | null
+  followUpNotificationTime?: string
   monthlyGoal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quarterlyGoal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   annualGoal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1459,6 +1499,7 @@ export type UserUpdateWithoutAssignedFollowUpsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followUpNotificationTime?: Prisma.StringFieldUpdateOperationsInput | string
   monthlyGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quarterlyGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   annualGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1487,6 +1528,7 @@ export type UserUncheckedUpdateWithoutAssignedFollowUpsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followUpNotificationTime?: Prisma.StringFieldUpdateOperationsInput | string
   monthlyGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quarterlyGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   annualGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1515,6 +1557,7 @@ export type UserCreateWithoutEmailTemplatesInput = {
   email: string
   passwordHash?: string | null
   title?: string | null
+  followUpNotificationTime?: string
   monthlyGoal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quarterlyGoal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   annualGoal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1543,6 +1586,7 @@ export type UserUncheckedCreateWithoutEmailTemplatesInput = {
   email: string
   passwordHash?: string | null
   title?: string | null
+  followUpNotificationTime?: string
   monthlyGoal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quarterlyGoal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   annualGoal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1587,6 +1631,7 @@ export type UserUpdateWithoutEmailTemplatesInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followUpNotificationTime?: Prisma.StringFieldUpdateOperationsInput | string
   monthlyGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quarterlyGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   annualGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1615,6 +1660,7 @@ export type UserUncheckedUpdateWithoutEmailTemplatesInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followUpNotificationTime?: Prisma.StringFieldUpdateOperationsInput | string
   monthlyGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quarterlyGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   annualGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1643,6 +1689,7 @@ export type UserCreateWithoutActivitiesInput = {
   email: string
   passwordHash?: string | null
   title?: string | null
+  followUpNotificationTime?: string
   monthlyGoal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quarterlyGoal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   annualGoal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1671,6 +1718,7 @@ export type UserUncheckedCreateWithoutActivitiesInput = {
   email: string
   passwordHash?: string | null
   title?: string | null
+  followUpNotificationTime?: string
   monthlyGoal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quarterlyGoal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   annualGoal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1715,6 +1763,7 @@ export type UserUpdateWithoutActivitiesInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followUpNotificationTime?: Prisma.StringFieldUpdateOperationsInput | string
   monthlyGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quarterlyGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   annualGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1743,6 +1792,7 @@ export type UserUncheckedUpdateWithoutActivitiesInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followUpNotificationTime?: Prisma.StringFieldUpdateOperationsInput | string
   monthlyGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quarterlyGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   annualGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1771,6 +1821,7 @@ export type UserCreateWithoutAssignedSalesInput = {
   email: string
   passwordHash?: string | null
   title?: string | null
+  followUpNotificationTime?: string
   monthlyGoal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quarterlyGoal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   annualGoal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1799,6 +1850,7 @@ export type UserUncheckedCreateWithoutAssignedSalesInput = {
   email: string
   passwordHash?: string | null
   title?: string | null
+  followUpNotificationTime?: string
   monthlyGoal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quarterlyGoal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   annualGoal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1843,6 +1895,7 @@ export type UserUpdateWithoutAssignedSalesInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followUpNotificationTime?: Prisma.StringFieldUpdateOperationsInput | string
   monthlyGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quarterlyGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   annualGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1871,6 +1924,7 @@ export type UserUncheckedUpdateWithoutAssignedSalesInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followUpNotificationTime?: Prisma.StringFieldUpdateOperationsInput | string
   monthlyGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quarterlyGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   annualGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1899,6 +1953,7 @@ export type UserCreateWithoutEstimateAssignmentsInput = {
   email: string
   passwordHash?: string | null
   title?: string | null
+  followUpNotificationTime?: string
   monthlyGoal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quarterlyGoal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   annualGoal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1927,6 +1982,7 @@ export type UserUncheckedCreateWithoutEstimateAssignmentsInput = {
   email: string
   passwordHash?: string | null
   title?: string | null
+  followUpNotificationTime?: string
   monthlyGoal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quarterlyGoal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   annualGoal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1971,6 +2027,7 @@ export type UserUpdateWithoutEstimateAssignmentsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followUpNotificationTime?: Prisma.StringFieldUpdateOperationsInput | string
   monthlyGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quarterlyGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   annualGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1999,6 +2056,7 @@ export type UserUncheckedUpdateWithoutEstimateAssignmentsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followUpNotificationTime?: Prisma.StringFieldUpdateOperationsInput | string
   monthlyGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quarterlyGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   annualGoal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -2121,6 +2179,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   email?: boolean
   passwordHash?: boolean
   title?: boolean
+  followUpNotificationTime?: boolean
   monthlyGoal?: boolean
   quarterlyGoal?: boolean
   annualGoal?: boolean
@@ -2151,6 +2210,7 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   email?: boolean
   passwordHash?: boolean
   title?: boolean
+  followUpNotificationTime?: boolean
   monthlyGoal?: boolean
   quarterlyGoal?: boolean
   annualGoal?: boolean
@@ -2171,6 +2231,7 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   email?: boolean
   passwordHash?: boolean
   title?: boolean
+  followUpNotificationTime?: boolean
   monthlyGoal?: boolean
   quarterlyGoal?: boolean
   annualGoal?: boolean
@@ -2191,6 +2252,7 @@ export type UserSelectScalar = {
   email?: boolean
   passwordHash?: boolean
   title?: boolean
+  followUpNotificationTime?: boolean
   monthlyGoal?: boolean
   quarterlyGoal?: boolean
   annualGoal?: boolean
@@ -2204,7 +2266,7 @@ export type UserSelectScalar = {
   updatedAt?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "username" | "email" | "passwordHash" | "title" | "monthlyGoal" | "quarterlyGoal" | "annualGoal" | "role" | "status" | "invitationTokenHash" | "invitationExpiresAt" | "invitedAt" | "acceptedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "username" | "email" | "passwordHash" | "title" | "followUpNotificationTime" | "monthlyGoal" | "quarterlyGoal" | "annualGoal" | "role" | "status" | "invitationTokenHash" | "invitationExpiresAt" | "invitedAt" | "acceptedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   assignedOpportunities?: boolean | Prisma.User$assignedOpportunitiesArgs<ExtArgs>
   createdOpportunities?: boolean | Prisma.User$createdOpportunitiesArgs<ExtArgs>
@@ -2240,6 +2302,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     email: string
     passwordHash: string | null
     title: string | null
+    followUpNotificationTime: string
     monthlyGoal: runtime.Decimal | null
     quarterlyGoal: runtime.Decimal | null
     annualGoal: runtime.Decimal | null
@@ -2689,6 +2752,7 @@ export interface UserFieldRefs {
   readonly email: Prisma.FieldRef<"User", 'String'>
   readonly passwordHash: Prisma.FieldRef<"User", 'String'>
   readonly title: Prisma.FieldRef<"User", 'String'>
+  readonly followUpNotificationTime: Prisma.FieldRef<"User", 'String'>
   readonly monthlyGoal: Prisma.FieldRef<"User", 'Decimal'>
   readonly quarterlyGoal: Prisma.FieldRef<"User", 'Decimal'>
   readonly annualGoal: Prisma.FieldRef<"User", 'Decimal'>

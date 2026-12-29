@@ -1,5 +1,5 @@
-export { addDays } from "@/lib/date/date-utils";
-import { getZonedDateTimeUtc } from "@/lib/date/pacific-time";
+export { addDays } from "../date/date-utils.js";
+import { getFollowUpDateTime, DEFAULT_FOLLOW_UP_TIME } from "../date/follow-up-time.js";
 
 export function parseDate(value) {
   if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
@@ -7,12 +7,12 @@ export function parseDate(value) {
   }
 
   const [year, month, day] = value.split("-").map(Number);
-  const date = new Date(year, month - 1, day);
+  const date = new Date(Date.UTC(year, month - 1, day));
 
   if (
-    date.getFullYear() !== year ||
-    date.getMonth() !== month - 1 ||
-    date.getDate() !== day
+    date.getUTCFullYear() !== year ||
+    date.getUTCMonth() !== month - 1 ||
+    date.getUTCDate() !== day
   ) {
     return null;
   }
@@ -20,7 +20,7 @@ export function parseDate(value) {
   return date;
 }
 
-export function parseManualFollowUpDate(value) {
+export function parseManualFollowUpDate(value, time = DEFAULT_FOLLOW_UP_TIME) {
   const date = parseDate(value);
 
   if (!date) {
@@ -33,7 +33,7 @@ export function parseManualFollowUpDate(value) {
     return Number.isNaN(absoluteDate.getTime()) ? null : absoluteDate;
   }
 
-  return getZonedDateTimeUtc(value, 7, 30);
+  return getFollowUpDateTime(value, time);
 }
 
 export function addHours(date, hours) {

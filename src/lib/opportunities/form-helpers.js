@@ -26,6 +26,7 @@ export function getFormValues(formData) {
     assignedToId: getFormValue(formData, "assignedToId"),
     followUpMode: getFormValue(formData, "followUpMode") || "STANDARD",
     followUpDate: getFormValue(formData, "followUpDate"),
+    followUpTime: getFormValue(formData, "followUpTime"),
   };
 }
 

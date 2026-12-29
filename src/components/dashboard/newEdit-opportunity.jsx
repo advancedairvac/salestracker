@@ -3,6 +3,7 @@
 import { useActionState, useEffect, useState } from "react";
 
 import Input from "@/components/ui/input";
+import TimePicker from "@/components/ui/time-picker";
 import DatePicker from "@/components/ui/date-picker";
 import Toggle from "@/components/ui/toggle";
 import CustomerSearch from "@/components/ui/customer-search";
@@ -58,7 +59,7 @@ function formatDateInput(value) {
 function getEarliestManualFollowUpDate() {
   const now = new Date();
   const today = getDateValueInTimeZone(now);
-  const todayAt730 = getZonedDateTimeUtc(today, 7, 30);
+  const todayAt730 = getZonedDateTimeUtc(today, 23, 59);
 
   if (todayAt730 <= now) {
     const [year, month, day] = today.split("-").map(Number);
@@ -97,6 +98,7 @@ function prepareInitialValues(today, initialValues, user) {
     location: "",
     value: "",
     followUpMode: "STANDARD",
+    followUpTime: user?.followUpNotificationTime || "07:30",
     assignedToId: user?.id || "",
     ...initialValues,
     opportunityDate: formatDateInput(initialValues?.opportunityDate || today),
@@ -181,7 +183,7 @@ export default function NewEditOpportunity({
   );
 
   const [values, setValues] = useState(() =>
-    prepareInitialValues(today, initialValues, user),
+    prepareInitialValues(today, initialValues, { ...user, followUpNotificationTime: users.find(item => item.id === user?.id)?.followUpNotificationTime || user?.followUpNotificationTime }),
   );
   const [cachedTitanCustomers, setCachedTitanCustomers] = useState([]);
   const [titanCustomerCacheVerified, setTitanCustomerCacheVerified] =
@@ -263,6 +265,7 @@ export default function NewEditOpportunity({
 
     setValues((previous) => ({
       ...previous,
+      ...(name === 'assignedToId' && !isEdit ? { followUpTime: users.find(item => item.id === value)?.followUpNotificationTime || '07:30' } : {}),
       [name]: value,
     }));
   }
@@ -371,7 +374,8 @@ export default function NewEditOpportunity({
     email: "Please enter a valid email address.",
     date: "Please select a valid opportunity date.",
     followUpDate: "Please select a valid follow-up date.",
-    followUpDatePast: "Follow-up date must be in the future.",
+    followUpDatePast: "Follow-up date and time must be in the future.",
+    followUpTime: "Select a valid Pacific time that exists on the scheduled dates." ,
     jobType: "Please enter the other job type.",
     assignment: "Please select a valid team member.",
     create: "Unable to create opportunity. Please try again.",
@@ -629,7 +633,8 @@ export default function NewEditOpportunity({
           name="followUpMode"
           value={values.followUpMode || "STANDARD"}
         />
-        <div className="flex flex-col items-start gap-2 py-1">
+        <div className="grid grid-cols-1 items-start gap-x-4 gap-y-2 py-1 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] sm:items-end">
+          <div className="flex min-w-0 flex-col items-start gap-2">
           <Toggle
             checked={values.followUpMode === "STANDARD"}
             onChange={handleFollowUpModeChange}
@@ -648,7 +653,10 @@ export default function NewEditOpportunity({
                 : "Choose a date for the manual follow-up."}
             </p>
           </div>
+          </div>
+          <TimePicker name="followUpTime" label="Follow-up notification time (Pacific)" value={values.followUpTime || ""} onChange={handleChange} required disabled={pending} />
           {values.followUpMode === "MANUAL" && (
+            <div className="sm:col-span-2">
             <DatePicker
               name="followUpDate"
               label="Select Follow-up Date"
@@ -663,8 +671,8 @@ export default function NewEditOpportunity({
               required
               showRequiredIndicator={false}
               disabled={pending}
-              hint="Follow-up time: 7:30 AM (Automatically set)"
             />
+            </div>
           )}
         </div>
 

@@ -64,6 +64,7 @@ export default async function NewOpportunityPage() {
       name: true,
       role: true,
       status: true,
+      followUpNotificationTime: true,
     },
     orderBy: {
       name: "asc",

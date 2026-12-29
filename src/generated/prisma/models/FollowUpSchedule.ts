@@ -29,6 +29,7 @@ export type FollowUpScheduleMinAggregateOutputType = {
   opportunityId: string | null
   mode: $Enums.FollowUpScheduleType | null
   isActive: boolean | null
+  notificationTime: string | null
   presentationAt: Date | null
   startedAt: Date | null
   completedAt: Date | null
@@ -41,6 +42,7 @@ export type FollowUpScheduleMaxAggregateOutputType = {
   opportunityId: string | null
   mode: $Enums.FollowUpScheduleType | null
   isActive: boolean | null
+  notificationTime: string | null
   presentationAt: Date | null
   startedAt: Date | null
   completedAt: Date | null
@@ -53,6 +55,7 @@ export type FollowUpScheduleCountAggregateOutputType = {
   opportunityId: number
   mode: number
   isActive: number
+  notificationTime: number
   presentationAt: number
   startedAt: number
   completedAt: number
@@ -67,6 +70,7 @@ export type FollowUpScheduleMinAggregateInputType = {
   opportunityId?: true
   mode?: true
   isActive?: true
+  notificationTime?: true
   presentationAt?: true
   startedAt?: true
   completedAt?: true
@@ -79,6 +83,7 @@ export type FollowUpScheduleMaxAggregateInputType = {
   opportunityId?: true
   mode?: true
   isActive?: true
+  notificationTime?: true
   presentationAt?: true
   startedAt?: true
   completedAt?: true
@@ -91,6 +96,7 @@ export type FollowUpScheduleCountAggregateInputType = {
   opportunityId?: true
   mode?: true
   isActive?: true
+  notificationTime?: true
   presentationAt?: true
   startedAt?: true
   completedAt?: true
@@ -176,6 +182,7 @@ export type FollowUpScheduleGroupByOutputType = {
   opportunityId: string
   mode: $Enums.FollowUpScheduleType
   isActive: boolean
+  notificationTime: string
   presentationAt: Date | null
   startedAt: Date | null
   completedAt: Date | null
@@ -209,6 +216,7 @@ export type FollowUpScheduleWhereInput = {
   opportunityId?: Prisma.StringFilter<"FollowUpSchedule"> | string
   mode?: Prisma.EnumFollowUpScheduleTypeFilter<"FollowUpSchedule"> | $Enums.FollowUpScheduleType
   isActive?: Prisma.BoolFilter<"FollowUpSchedule"> | boolean
+  notificationTime?: Prisma.StringFilter<"FollowUpSchedule"> | string
   presentationAt?: Prisma.DateTimeNullableFilter<"FollowUpSchedule"> | Date | string | null
   startedAt?: Prisma.DateTimeNullableFilter<"FollowUpSchedule"> | Date | string | null
   completedAt?: Prisma.DateTimeNullableFilter<"FollowUpSchedule"> | Date | string | null
@@ -224,6 +232,7 @@ export type FollowUpScheduleOrderByWithRelationInput = {
   opportunityId?: Prisma.SortOrder
   mode?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  notificationTime?: Prisma.SortOrder
   presentationAt?: Prisma.SortOrderInput | Prisma.SortOrder
   startedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   completedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -242,6 +251,7 @@ export type FollowUpScheduleWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.FollowUpScheduleWhereInput | Prisma.FollowUpScheduleWhereInput[]
   mode?: Prisma.EnumFollowUpScheduleTypeFilter<"FollowUpSchedule"> | $Enums.FollowUpScheduleType
   isActive?: Prisma.BoolFilter<"FollowUpSchedule"> | boolean
+  notificationTime?: Prisma.StringFilter<"FollowUpSchedule"> | string
   presentationAt?: Prisma.DateTimeNullableFilter<"FollowUpSchedule"> | Date | string | null
   startedAt?: Prisma.DateTimeNullableFilter<"FollowUpSchedule"> | Date | string | null
   completedAt?: Prisma.DateTimeNullableFilter<"FollowUpSchedule"> | Date | string | null
@@ -257,6 +267,7 @@ export type FollowUpScheduleOrderByWithAggregationInput = {
   opportunityId?: Prisma.SortOrder
   mode?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  notificationTime?: Prisma.SortOrder
   presentationAt?: Prisma.SortOrderInput | Prisma.SortOrder
   startedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   completedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -275,6 +286,7 @@ export type FollowUpScheduleScalarWhereWithAggregatesInput = {
   opportunityId?: Prisma.StringWithAggregatesFilter<"FollowUpSchedule"> | string
   mode?: Prisma.EnumFollowUpScheduleTypeWithAggregatesFilter<"FollowUpSchedule"> | $Enums.FollowUpScheduleType
   isActive?: Prisma.BoolWithAggregatesFilter<"FollowUpSchedule"> | boolean
+  notificationTime?: Prisma.StringWithAggregatesFilter<"FollowUpSchedule"> | string
   presentationAt?: Prisma.DateTimeNullableWithAggregatesFilter<"FollowUpSchedule"> | Date | string | null
   startedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"FollowUpSchedule"> | Date | string | null
   completedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"FollowUpSchedule"> | Date | string | null
@@ -286,6 +298,7 @@ export type FollowUpScheduleCreateInput = {
   id?: string
   mode?: $Enums.FollowUpScheduleType
   isActive?: boolean
+  notificationTime?: string
   presentationAt?: Date | string | null
   startedAt?: Date | string | null
   completedAt?: Date | string | null
@@ -301,6 +314,7 @@ export type FollowUpScheduleUncheckedCreateInput = {
   opportunityId: string
   mode?: $Enums.FollowUpScheduleType
   isActive?: boolean
+  notificationTime?: string
   presentationAt?: Date | string | null
   startedAt?: Date | string | null
   completedAt?: Date | string | null
@@ -314,6 +328,7 @@ export type FollowUpScheduleUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   mode?: Prisma.EnumFollowUpScheduleTypeFieldUpdateOperationsInput | $Enums.FollowUpScheduleType
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notificationTime?: Prisma.StringFieldUpdateOperationsInput | string
   presentationAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -329,6 +344,7 @@ export type FollowUpScheduleUncheckedUpdateInput = {
   opportunityId?: Prisma.StringFieldUpdateOperationsInput | string
   mode?: Prisma.EnumFollowUpScheduleTypeFieldUpdateOperationsInput | $Enums.FollowUpScheduleType
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notificationTime?: Prisma.StringFieldUpdateOperationsInput | string
   presentationAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -343,6 +359,7 @@ export type FollowUpScheduleCreateManyInput = {
   opportunityId: string
   mode?: $Enums.FollowUpScheduleType
   isActive?: boolean
+  notificationTime?: string
   presentationAt?: Date | string | null
   startedAt?: Date | string | null
   completedAt?: Date | string | null
@@ -354,6 +371,7 @@ export type FollowUpScheduleUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   mode?: Prisma.EnumFollowUpScheduleTypeFieldUpdateOperationsInput | $Enums.FollowUpScheduleType
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notificationTime?: Prisma.StringFieldUpdateOperationsInput | string
   presentationAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -366,6 +384,7 @@ export type FollowUpScheduleUncheckedUpdateManyInput = {
   opportunityId?: Prisma.StringFieldUpdateOperationsInput | string
   mode?: Prisma.EnumFollowUpScheduleTypeFieldUpdateOperationsInput | $Enums.FollowUpScheduleType
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notificationTime?: Prisma.StringFieldUpdateOperationsInput | string
   presentationAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -383,6 +402,7 @@ export type FollowUpScheduleCountOrderByAggregateInput = {
   opportunityId?: Prisma.SortOrder
   mode?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  notificationTime?: Prisma.SortOrder
   presentationAt?: Prisma.SortOrder
   startedAt?: Prisma.SortOrder
   completedAt?: Prisma.SortOrder
@@ -395,6 +415,7 @@ export type FollowUpScheduleMaxOrderByAggregateInput = {
   opportunityId?: Prisma.SortOrder
   mode?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  notificationTime?: Prisma.SortOrder
   presentationAt?: Prisma.SortOrder
   startedAt?: Prisma.SortOrder
   completedAt?: Prisma.SortOrder
@@ -407,6 +428,7 @@ export type FollowUpScheduleMinOrderByAggregateInput = {
   opportunityId?: Prisma.SortOrder
   mode?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  notificationTime?: Prisma.SortOrder
   presentationAt?: Prisma.SortOrder
   startedAt?: Prisma.SortOrder
   completedAt?: Prisma.SortOrder
@@ -491,6 +513,7 @@ export type FollowUpScheduleCreateWithoutOpportunityInput = {
   id?: string
   mode?: $Enums.FollowUpScheduleType
   isActive?: boolean
+  notificationTime?: string
   presentationAt?: Date | string | null
   startedAt?: Date | string | null
   completedAt?: Date | string | null
@@ -504,6 +527,7 @@ export type FollowUpScheduleUncheckedCreateWithoutOpportunityInput = {
   id?: string
   mode?: $Enums.FollowUpScheduleType
   isActive?: boolean
+  notificationTime?: string
   presentationAt?: Date | string | null
   startedAt?: Date | string | null
   completedAt?: Date | string | null
@@ -533,6 +557,7 @@ export type FollowUpScheduleUpdateWithoutOpportunityInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   mode?: Prisma.EnumFollowUpScheduleTypeFieldUpdateOperationsInput | $Enums.FollowUpScheduleType
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notificationTime?: Prisma.StringFieldUpdateOperationsInput | string
   presentationAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -546,6 +571,7 @@ export type FollowUpScheduleUncheckedUpdateWithoutOpportunityInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   mode?: Prisma.EnumFollowUpScheduleTypeFieldUpdateOperationsInput | $Enums.FollowUpScheduleType
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notificationTime?: Prisma.StringFieldUpdateOperationsInput | string
   presentationAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -559,6 +585,7 @@ export type FollowUpScheduleCreateWithoutFollowUpsInput = {
   id?: string
   mode?: $Enums.FollowUpScheduleType
   isActive?: boolean
+  notificationTime?: string
   presentationAt?: Date | string | null
   startedAt?: Date | string | null
   completedAt?: Date | string | null
@@ -573,6 +600,7 @@ export type FollowUpScheduleUncheckedCreateWithoutFollowUpsInput = {
   opportunityId: string
   mode?: $Enums.FollowUpScheduleType
   isActive?: boolean
+  notificationTime?: string
   presentationAt?: Date | string | null
   startedAt?: Date | string | null
   completedAt?: Date | string | null
@@ -601,6 +629,7 @@ export type FollowUpScheduleUpdateWithoutFollowUpsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   mode?: Prisma.EnumFollowUpScheduleTypeFieldUpdateOperationsInput | $Enums.FollowUpScheduleType
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notificationTime?: Prisma.StringFieldUpdateOperationsInput | string
   presentationAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -615,6 +644,7 @@ export type FollowUpScheduleUncheckedUpdateWithoutFollowUpsInput = {
   opportunityId?: Prisma.StringFieldUpdateOperationsInput | string
   mode?: Prisma.EnumFollowUpScheduleTypeFieldUpdateOperationsInput | $Enums.FollowUpScheduleType
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notificationTime?: Prisma.StringFieldUpdateOperationsInput | string
   presentationAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -627,6 +657,7 @@ export type FollowUpScheduleCreateWithoutNotificationLogsInput = {
   id?: string
   mode?: $Enums.FollowUpScheduleType
   isActive?: boolean
+  notificationTime?: string
   presentationAt?: Date | string | null
   startedAt?: Date | string | null
   completedAt?: Date | string | null
@@ -641,6 +672,7 @@ export type FollowUpScheduleUncheckedCreateWithoutNotificationLogsInput = {
   opportunityId: string
   mode?: $Enums.FollowUpScheduleType
   isActive?: boolean
+  notificationTime?: string
   presentationAt?: Date | string | null
   startedAt?: Date | string | null
   completedAt?: Date | string | null
@@ -669,6 +701,7 @@ export type FollowUpScheduleUpdateWithoutNotificationLogsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   mode?: Prisma.EnumFollowUpScheduleTypeFieldUpdateOperationsInput | $Enums.FollowUpScheduleType
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notificationTime?: Prisma.StringFieldUpdateOperationsInput | string
   presentationAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -683,6 +716,7 @@ export type FollowUpScheduleUncheckedUpdateWithoutNotificationLogsInput = {
   opportunityId?: Prisma.StringFieldUpdateOperationsInput | string
   mode?: Prisma.EnumFollowUpScheduleTypeFieldUpdateOperationsInput | $Enums.FollowUpScheduleType
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notificationTime?: Prisma.StringFieldUpdateOperationsInput | string
   presentationAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -736,6 +770,7 @@ export type FollowUpScheduleSelect<ExtArgs extends runtime.Types.Extensions.Inte
   opportunityId?: boolean
   mode?: boolean
   isActive?: boolean
+  notificationTime?: boolean
   presentationAt?: boolean
   startedAt?: boolean
   completedAt?: boolean
@@ -752,6 +787,7 @@ export type FollowUpScheduleSelectCreateManyAndReturn<ExtArgs extends runtime.Ty
   opportunityId?: boolean
   mode?: boolean
   isActive?: boolean
+  notificationTime?: boolean
   presentationAt?: boolean
   startedAt?: boolean
   completedAt?: boolean
@@ -765,6 +801,7 @@ export type FollowUpScheduleSelectUpdateManyAndReturn<ExtArgs extends runtime.Ty
   opportunityId?: boolean
   mode?: boolean
   isActive?: boolean
+  notificationTime?: boolean
   presentationAt?: boolean
   startedAt?: boolean
   completedAt?: boolean
@@ -778,6 +815,7 @@ export type FollowUpScheduleSelectScalar = {
   opportunityId?: boolean
   mode?: boolean
   isActive?: boolean
+  notificationTime?: boolean
   presentationAt?: boolean
   startedAt?: boolean
   completedAt?: boolean
@@ -785,7 +823,7 @@ export type FollowUpScheduleSelectScalar = {
   updatedAt?: boolean
 }
 
-export type FollowUpScheduleOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "opportunityId" | "mode" | "isActive" | "presentationAt" | "startedAt" | "completedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["followUpSchedule"]>
+export type FollowUpScheduleOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "opportunityId" | "mode" | "isActive" | "notificationTime" | "presentationAt" | "startedAt" | "completedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["followUpSchedule"]>
 export type FollowUpScheduleInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   opportunity?: boolean | Prisma.OpportunityDefaultArgs<ExtArgs>
   followUps?: boolean | Prisma.FollowUpSchedule$followUpsArgs<ExtArgs>
@@ -811,6 +849,7 @@ export type $FollowUpSchedulePayload<ExtArgs extends runtime.Types.Extensions.In
     opportunityId: string
     mode: $Enums.FollowUpScheduleType
     isActive: boolean
+    notificationTime: string
     presentationAt: Date | null
     startedAt: Date | null
     completedAt: Date | null
@@ -1246,6 +1285,7 @@ export interface FollowUpScheduleFieldRefs {
   readonly opportunityId: Prisma.FieldRef<"FollowUpSchedule", 'String'>
   readonly mode: Prisma.FieldRef<"FollowUpSchedule", 'FollowUpScheduleType'>
   readonly isActive: Prisma.FieldRef<"FollowUpSchedule", 'Boolean'>
+  readonly notificationTime: Prisma.FieldRef<"FollowUpSchedule", 'String'>
   readonly presentationAt: Prisma.FieldRef<"FollowUpSchedule", 'DateTime'>
   readonly startedAt: Prisma.FieldRef<"FollowUpSchedule", 'DateTime'>
   readonly completedAt: Prisma.FieldRef<"FollowUpSchedule", 'DateTime'>

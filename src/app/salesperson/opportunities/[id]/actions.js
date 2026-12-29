@@ -159,6 +159,7 @@ export async function updateFollowUpMode(
   opportunityId,
   mode,
   manualDateTime = "",
+  notificationTime = "",
 ) {
   const user = await getSalespersonUser();
 
@@ -174,6 +175,7 @@ export async function updateFollowUpMode(
     opportunityId,
     mode,
     manualDateTime,
+    notificationTime,
   });
 
   // No database change is made when needsDate is true.

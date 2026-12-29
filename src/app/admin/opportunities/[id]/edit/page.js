@@ -57,7 +57,7 @@ export default async function EditOpportunityPage({ params }) {
     include: {
       customer: true,
       followUpSchedule: {
-        select: { mode: true },
+        select: { mode: true, notificationTime: true },
       },
       followUps: {
         where: {
@@ -132,6 +132,7 @@ export default async function EditOpportunityPage({ params }) {
     note: opportunity.notes || "",
     noteToSelf: opportunity.noteToSelf || "",
     followUpDate: formatDateForInput(opportunity.followUps[0]?.dueAt),
+    followUpTime: opportunity.followUpSchedule?.notificationTime || '07:30',
     followUpMode: opportunity.followUpSchedule?.mode || "STANDARD",
 
     // Keep current assignee selected

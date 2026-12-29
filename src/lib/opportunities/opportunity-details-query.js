@@ -28,6 +28,7 @@ const opportunityDetailsSelect = {
     select: {
       id: true,
       mode: true,
+      notificationTime: true,
       isActive: true,
     },
   },

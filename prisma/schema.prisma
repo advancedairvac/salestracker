@@ -97,6 +97,7 @@ model User {
   email        String  @unique
   passwordHash String?
   title        String?
+  followUpNotificationTime String @default("07:30")
 
   monthlyGoal   Decimal? @db.Decimal(12, 2)
   quarterlyGoal Decimal? @db.Decimal(12, 2)
@@ -249,6 +250,8 @@ model FollowUpSchedule {
 
   mode     FollowUpScheduleType @default(STANDARD)
   isActive Boolean              @default(true)
+
+  notificationTime String @default("07:30")
 
   presentationAt DateTime?
   startedAt      DateTime?

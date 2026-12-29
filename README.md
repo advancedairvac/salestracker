@@ -117,3 +117,25 @@ Reports will distinguish total revenue production from commissionable revenue so
 **Admin Setup → Opportunity Creation or Import → Estimate & Follow-up → Won/Lost Outcome → Sale & Payment Tracking → Commission Qualification → Performance Dashboard & Reports**
 
 The goal is to provide one centralized application for managing opportunities, reminding salespeople to follow up, tracking revenue, qualifying commissions, and measuring sales performance.
+### Follow-up notification times
+
+Users can set their Pacific notification time in Settings. Saving updates their
+future, unsent follow-ups on open opportunities and sets the default for new
+opportunities assigned to them. The opportunity create/edit form and the
+follow-up controls also allow a schedule-specific time. Standard follow-ups
+retain their calculated calendar dates. Manual follow-ups use the selected date.
+Completed, attempted and in-progress notifications are not rescheduled by the
+user preference.
+
+Apply the Prisma migration with `npx prisma migrate deploy` during deployment.
+The migration defaults existing schedules to 07:30 Pacific and adjusts pending
+standard reminders to that time on their original calendar dates.
+
+The authenticated endpoint `GET /api/cron/follow-ups` must be invoked regularly
+by the deployment scheduler with `Authorization: Bearer <CRON_SECRET>`.
+Use a one-minute cadence for minute-level delivery. The endpoint only sends
+notifications whose stored due time has arrived. Delivery can be delayed by
+scheduler outages or email-provider retries. Configure `CRON_SECRET` and the
+email provider in the deployed environment.
+
+Run scheduling tests with `node --test tests/follow-up-time.test.mjs`.

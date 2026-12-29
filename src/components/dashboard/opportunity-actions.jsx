@@ -4,6 +4,8 @@
 import { useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import Input from "@/components/ui/input";
+import TimePicker from "@/components/ui/time-picker";
+import { getFollowUpDateTime } from "@/lib/date/follow-up-time";
 import DatePicker from "@/components/ui/date-picker";
 import Toggle from "@/components/ui/toggle";
 import {
@@ -53,15 +55,7 @@ function addOneCalendarDay(dateValue) {
 }
 
 function getEarliestFollowUpDate() {
-  const now = new Date();
-  const today = getDateValueInTimeZone(now);
-  const todayAt730 = getZonedDateTimeUtc(today, 7, 30);
-
-  if (todayAt730 <= now) {
-    return addOneCalendarDay(today);
-  }
-
-  return today;
+  return getDateValueInTimeZone(new Date());
 }
 
 function isOverdue(date) {
@@ -147,6 +141,7 @@ export default function OpportunityActions({
   // ============================================
 
   const [mode, setMode] = useState(schedule?.mode || "STANDARD");
+  const [notificationTime, setNotificationTime] = useState(schedule?.notificationTime || "07:30");
 
   const [savedManualDateTime, setSavedManualDateTime] = useState(
     initialManualFollowUp?.dueAt || null,
@@ -213,6 +208,8 @@ export default function OpportunityActions({
         const result = await updateFollowUpModeAction(
           opportunity.id,
           nextMode,
+          "",
+          notificationTime,
         );
 
         if (!result?.success) {
@@ -291,7 +288,7 @@ export default function OpportunityActions({
       return;
     }
 
-    const selectedDate = getZonedDateTimeUtc(manualDate, 7, 30);
+    const selectedDate = getFollowUpDateTime(manualDate, notificationTime);
 
     if (!selectedDate) {
       setError("Please select a valid follow-up date.");
@@ -300,7 +297,7 @@ export default function OpportunityActions({
 
     if (selectedDate <= new Date()) {
       setError(
-        "Please select a future date. Follow-up time is automatically set to 7:30 AM.",
+        "Please select a future follow-up date and time.",
       );
       return;
     }
@@ -314,6 +311,7 @@ export default function OpportunityActions({
           opportunity.id,
           "MANUAL",
           manualDate,
+          notificationTime,
         );
 
         if (!result?.success) {
@@ -332,7 +330,7 @@ export default function OpportunityActions({
         setNextFollowUpAt(result.nextFollowUpAt || savedDateTime);
 
         setShowEditor(false);
-        setSuccess("Manual follow-up date saved. Time: 7:30 AM.");
+        setSuccess("Manual follow-up date and time saved.");
 
         router.refresh();
       } catch (err) {
@@ -358,6 +356,7 @@ export default function OpportunityActions({
     }
 
     setManualDate(getLocalDateValue(savedManualDateTime));
+    setNotificationTime(schedule?.notificationTime || "07:30");
     setShowEditor(false);
   }
 
@@ -498,9 +497,11 @@ export default function OpportunityActions({
           </div>
 
           {isStandard && (
-            <p className="mt-2 text-xs font-medium uppercase tracking-wide text-neutral-500">
-              [24HRS / 36HRS / 1WK / 2WKS / 1MNTH]
-            </p>
+            <div className="mt-2 max-w-sm space-y-3">
+              <p className="text-xs font-medium uppercase tracking-wide text-neutral-500">[24HRS / 36HRS / 1WK / 2WKS / 1MNTH]</p>
+              <TimePicker name="standardNotificationTime" label="Notification time (Pacific)" value={notificationTime} onChange={e => setNotificationTime(e.target.value)} disabled={pending} />
+              <button type="button" disabled={pending || !notificationTime} className="text-sm underline" onClick={() => { setError(""); setSuccess(""); startTransition(async () => { try { const result = await updateFollowUpModeAction(opportunity.id, "STANDARD", "", notificationTime); if (!result?.success) { setError(result?.error || "Unable to save notification time."); return; } setNextFollowUpAt(result.nextFollowUpAt || null); setSuccess("Notification time saved."); router.refresh(); } catch { setError("Unable to save notification time."); } }); }}>Save notification time</button>
+            </div>
           )}
 
           {isManual && savedManualDateTime && !showEditor && (
@@ -543,12 +544,14 @@ export default function OpportunityActions({
                   setSuccess("");
                 }}
                 disabled={pending}
-                hint="Follow-up time: 7:30 AM (Automatically set)"
+
               />
+
+              <TimePicker name="notificationTime" label="Notification time (Pacific)" value={notificationTime} onChange={e => setNotificationTime(e.target.value)} disabled={pending} required />
 
               <button
                 type="button"
-                disabled={pending || !manualDate}
+                disabled={pending || !manualDate || !notificationTime}
                 onClick={handleManualSave}
                 className="flex h-10 w-full items-center justify-center gap-2 rounded-md bg-black px-4 text-sm font-semibold text-white transition-colors hover:bg-neutral-800 disabled:cursor-not-allowed disabled:opacity-50"
               >

@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import { prisma } from "@/lib/prisma";
 import { createOpportunity } from "./actions";
 import { getAuthenticatedUser } from "@/lib/auth";
 
@@ -47,6 +48,7 @@ export default async function NewOpportunityPage() {
   // DEFAULT DATE
   // ------------------------------------------
 
+  const preference = await prisma.user.findUnique({ where: { id: user.id }, select: { followUpNotificationTime: true } });
   const today = getTodayDate();
 
   // ------------------------------------------
@@ -69,7 +71,7 @@ export default async function NewOpportunityPage() {
       {/* New Opportunity Form */}
       <section className="mt-5 flex w-full min-w-0 flex-1 flex-col sm:mt-6">
         <NewEditOpportunity
-          user={user}
+          user={{ ...user, followUpNotificationTime: preference?.followUpNotificationTime }}
           users={[]}
           today={today}
           createAction={createOpportunity}
