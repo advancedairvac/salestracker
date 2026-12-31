@@ -100,6 +100,8 @@ export default async function EditOpportunityPage({ params }) {
 
   const customer = getOpportunityCustomer(opportunity);
   const initialValues = {
+    source: opportunity.source,
+    followUpTime: opportunity.followUpSchedule?.notificationTime || "07:30",
     opportunityDate: formatDateForInput(opportunity.opportunityDate),
 
     stCustomerId:

@@ -81,7 +81,7 @@ export default function TimePicker({
     <div ref={root} className="relative w-full min-w-0">
       <Input
         id={id || name} label={label} value={draft ?? display} floatLabel
-        disabled={disabled} required={required}
+        disabled={disabled} required={required} showRequiredIndicator={false}
         onFocus={() => { setDraft(display); setOpen(false); }}
         onChange={event => setDraft(event.target.value)}
         onBlur={finishEditing}

@@ -5,6 +5,7 @@ const opportunityDetailsSelect = {
   status: true,
   assignedToId: true,
   customerSource: true,
+  source: true,
   customerId: true,
   customerSnapshot: true,
   opportunityDate: true,

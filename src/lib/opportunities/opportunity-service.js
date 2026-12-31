@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import { isLeadSource } from "@/lib/opportunities/lead-source";
 import { isValidFollowUpTime, DEFAULT_FOLLOW_UP_TIME } from "@/lib/date/follow-up-time";
 
 import {
@@ -142,6 +143,8 @@ export async function createOpportunityService({ user, formData }) {
     return getErrorState("permission", values);
   }
 
+  if (!isLeadSource(values.source)) return getErrorState("source", values);
+
   // ============================================
   // EXTRACT FORM VALUES
   // ============================================
@@ -271,15 +274,7 @@ export async function createOpportunityService({ user, formData }) {
     return getErrorState("duplicateCustomer", values);
   }
 
-  // Existing ServiceTitan customers are company-generated. A newly entered
-  // customer is self-generated only when the creator keeps the opportunity.
-  // Admins may also be the assigned salesperson, so compare the actual owner
-  // with the creator instead of relying on the user's role.
-  const source = titanCustomer
-    ? "COMPANY"
-    : assignedToId === user.id
-      ? "SELF_GENERATED"
-      : "COMPANY";
+  const source = values.source;
 
   // ============================================
   // DATABASE TRANSACTION
@@ -425,6 +420,8 @@ export async function updateOpportunityService({ user, formData }) {
         ? user.id
         : requestedAssignedToId || user?.id || "",
   };
+
+  if (!isLeadSource(values.source)) return getErrorState("source", errorValues);
 
   // ============================================
   // ROLE VALIDATION
@@ -682,10 +679,9 @@ export async function updateOpportunityService({ user, formData }) {
           noteToSelf: noteToSelf || null,
           value: opportunityValue,
           assignedToId,
+          source: values.source,
 
-          // Preserve the original source.
-          // Editing or reassigning an opportunity must not
-          // change how the opportunity was generated.
+          // The user selects the lead source explicitly.
         },
       });
 

@@ -7,6 +7,7 @@ import TimePicker from "@/components/ui/time-picker";
 import DatePicker from "@/components/ui/date-picker";
 import Toggle from "@/components/ui/toggle";
 import CustomerSearch from "@/components/ui/customer-search";
+import { LEAD_SOURCE_OPTIONS } from "@/lib/opportunities/lead-source";
 import { getCustomerDisplayName } from "@/lib/format/customer-name";
 import {
   getDateValueInTimeZone,
@@ -97,6 +98,7 @@ function prepareInitialValues(today, initialValues, user) {
     phone: "",
     location: "",
     value: "",
+    source: "",
     followUpMode: "STANDARD",
     followUpTime: user?.followUpNotificationTime || "07:30",
     assignedToId: user?.id || "",
@@ -376,6 +378,7 @@ export default function NewEditOpportunity({
     followUpDate: "Please select a valid follow-up date.",
     followUpDatePast: "Follow-up date and time must be in the future.",
     followUpTime: "Select a valid Pacific time that exists on the scheduled dates." ,
+    source: "Please select who generated the opportunity.",
     jobType: "Please enter the other job type.",
     assignment: "Please select a valid team member.",
     create: "Unable to create opportunity. Please try again.",
@@ -511,6 +514,21 @@ export default function NewEditOpportunity({
             showRequiredIndicator={false}
           />
         )}
+
+        <Input
+          as="select"
+          name="source"
+          label="Who Generated?"
+          value={values.source || ""}
+          onChange={handleChange}
+          required
+          showRequiredIndicator={false}
+          disabled={pending}
+        >
+          {LEAD_SOURCE_OPTIONS.map(({ value, label }) => (
+            <option key={value} value={value}>{label}</option>
+          ))}
+        </Input>
 
         {/* EMAIL */}
 

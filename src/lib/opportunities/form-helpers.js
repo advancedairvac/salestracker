@@ -24,6 +24,7 @@ export function getFormValues(formData) {
     location: getFormValue(formData, "location"),
     value: getFormValue(formData, "value"),
     assignedToId: getFormValue(formData, "assignedToId"),
+    source: getFormValue(formData, "source"),
     followUpMode: getFormValue(formData, "followUpMode") || "STANDARD",
     followUpDate: getFormValue(formData, "followUpDate"),
     followUpTime: getFormValue(formData, "followUpTime"),

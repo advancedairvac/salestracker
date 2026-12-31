@@ -111,6 +111,7 @@ export default async function EditOpportunityPage({ params }) {
   // Prepare initial form values
   const customer = getOpportunityCustomer(opportunity);
   const initialValues = {
+    source: opportunity.source,
     opportunityDate: formatDateForInput(opportunity.opportunityDate),
 
     stCustomerId:
